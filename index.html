@@ -609,7 +609,7 @@ input[type=month],input[type=email],input[type=week]{width:100%;min-height:44px;
 .hbsub{color:var(--mute);margin:8px 0 18px;font-size:16px}
 .areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .area{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid transparent;border-radius:20px;padding:18px 18px;cursor:pointer;font:inherit;color:#fff;box-shadow:0 10px 24px rgba(46,43,39,.12);transition:transform .15s,box-shadow .15s,opacity .15s}
-.area.cli{background:var(--cli)}.area.cons{background:var(--cons)}
+.area.a-cli{background:var(--cli)}.area.a-cons{background:var(--cons)}
 .area[aria-selected="false"]{opacity:.62;box-shadow:none}
 .area[aria-selected="true"]{transform:translateY(-1px);border-color:rgba(255,255,255,.55)}
 .area:hover{opacity:1}
@@ -624,9 +624,9 @@ input[type=month],input[type=email],input[type=week]{width:100%;min-height:44px;
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0 6px}
 .tile{display:grid;gap:6px;justify-items:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--sh);transition:transform .12s,border-color .12s}
 .tile:hover{transform:translateY(-2px)}
-.tiles.cli .tile:hover{border-color:var(--cli)}.tiles.cons .tile:hover{border-color:var(--cons)}
+.tiles.t-cli .tile:hover{border-color:var(--cli)}.tiles.t-cons .tile:hover{border-color:var(--cons)}
 .tic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:4px}
-.tiles.cli .tic{background:var(--clibg);color:var(--clid)}.tiles.cons .tic{background:var(--consbg);color:var(--consd)}
+.tiles.t-cli .tic{background:var(--clibg);color:var(--clid)}.tiles.t-cons .tic{background:var(--consbg);color:var(--consd)}
 .tic svg.i{width:23px;height:23px}
 .tile b{font:600 16px/1.2 var(--disp)}
 .tile small{color:var(--mute);font-size:13px;line-height:1.35}
@@ -659,6 +659,19 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
 .anal b{display:block;margin-bottom:2px}.anal ul{margin:0;padding-left:18px}
 .cural{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--bad);line-height:1.35}
 @media (max-width:600px){.anchk{grid-template-columns:minmax(0,1fr)}.ansn{grid-template-columns:minmax(0,1fr)}.ansg{justify-self:start}}
+
+.tiles{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}
+@media (max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.anml{display:grid;gap:8px;margin-top:12px}
+.anmr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;font:inherit;color:var(--ink)}
+.anmr:hover{border-color:var(--cons)}
+.anmr>span:first-child{flex:1;min-width:0;display:grid}
+.anmr small{color:var(--mute)}
+.anmt{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tgv{background:var(--soft);color:var(--mute)}
+.tga{background:var(--badbg);color:var(--bad);font-weight:600}
+#anm-f{margin-bottom:12px}
+@media (max-width:600px){.anmr{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.anmr>svg{grid-column:2;grid-row:1/span 2}.anmt{grid-column:1;justify-content:flex-start}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -713,6 +726,7 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
   </div>
   <div class="admbar">
    <div class="tabs atabs" role="tablist" aria-label="Área administrativa">
+    <button type="button" role="tab" id="tab-adm" data-pg="adm" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span class="lg">Início</span><span class="sh">Início</span></button>
     <button type="button" role="tab" id="atab-pac" data-pg="pac" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span class="lg">Novo atendimento</span><span class="sh">Atender</span></button>
     <button type="button" role="tab" id="tab-odo" data-pg="odo" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-tooth"/></svg><span class="lg">Odontograma</span><span class="sh">Odonto</span></button>
     <button type="button" role="tab" id="tab-cad" data-pg="cad" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span class="lg">Pacientes salvos</span><span class="sh">Pacientes</span><span id="cadn"></span></button>
@@ -730,8 +744,8 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
    <h1 id="hhi">Olá</h1>
    <p class="hbsub">Escolha a área</p>
    <div class="areas" role="tablist" aria-label="Áreas do site">
-    <button type="button" class="area cli" role="tab" data-area="cli" aria-selected="true"><span class="aic"><svg class="i" aria-hidden="true"><use href="#i-steth"/></svg></span><span class="atx"><b>Atendimento clínico</b><small>Receita, pós-operatório, atestados, interações e sedação</small></span><svg class="i ago" aria-hidden="true"><use href="#i-go"/></svg></button>
-    <button type="button" class="area cons" role="tab" data-area="cons" aria-selected="false"><span class="aic"><svg class="i" aria-hidden="true"><use href="#i-clinic"/></svg></span><span class="atx"><b>Consultório</b><small>Pacientes, odontograma, anamnese, contador e resumo</small></span><svg class="i ago" aria-hidden="true"><use href="#i-go"/></svg></button>
+    <button type="button" class="area a-cli" role="tab" data-area="cli" aria-selected="true"><span class="aic"><svg class="i" aria-hidden="true"><use href="#i-steth"/></svg></span><span class="atx"><b>Atendimento clínico</b><small>Receita, pós-operatório, atestados, interações e sedação</small></span><svg class="i ago" aria-hidden="true"><use href="#i-go"/></svg></button>
+    <button type="button" class="area a-cons" role="tab" data-area="cons" aria-selected="false"><span class="aic"><svg class="i" aria-hidden="true"><use href="#i-clinic"/></svg></span><span class="atx"><b>Consultório</b><small>Pacientes, odontograma, anamnese, contador e resumo</small></span><svg class="i ago" aria-hidden="true"><use href="#i-go"/></svg></button>
    </div>
   </div>
  </section>
@@ -828,6 +842,14 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
   <section class="card obar" id="odo-pbar" aria-live="polite"></section>
   <div id="odo-host"></div>
   <p class="priv"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span>O rascunho sem paciente e os odontogramas ficam no banco de dados deste site, que só as contas autorizadas conseguem ver.</span></p>
+ </div>
+
+ <div id="anmp" hidden>
+  <div class="admhead"><div><h1>Anamnese</h1><p>Escolha o paciente ou cadastre um novo.</p></div><button type="button" class="btn" id="anm-nv" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-pac"/></svg>Novo paciente</button></div>
+  <div id="anm-state" class="al" role="status" hidden></div>
+  <section class="card" id="anm-f" hidden></section>
+  <label class="srch"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="anm-q" placeholder="Buscar paciente" aria-label="Buscar paciente" autocomplete="off"></label>
+  <div id="anm-l" class="anml"></div>
  </div>
 
  <div id="cadp" hidden>
@@ -4013,6 +4035,7 @@ const CAD=(()=>{
   if(S.open)edRemote();
   if(!g("resp").hidden)RES.render();
   if(!g("odop").hidden)ODO.render();
+  if(!g("anmp").hidden)ANM.render();
   if(!g("ctdp").hidden)CTD.render();
   if(!g("homep").hidden){RET.renderHome();BKP.renderHome();homeAprov()}
   if(document.body.dataset.area==="cli")CUR.render();
@@ -5691,6 +5714,61 @@ const BKP=(()=>{
  }
  return{render,renderHome,exportar};
 })();
+/* ---------- Anamnese: escolher o paciente (ou cadastrar um novo) e abrir a ficha na aba Anamnese ---------- */
+const ANM=(()=>{
+ const g=id=>document.getElementById(id);
+ const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+ const S={q:"",novo:false,msg:"",ini:false,ocup:false};
+ const brD=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||"");return m?m[3]+"/"+m[2]+"/"+m[1]:""};
+ function abrir(id){CAD.ui.open=id;CAD.ui.tabIni="anam";showPage("cad")}
+ function show(){CAD.start();if(!S.ini){S.ini=true;
+   g("anm-q").oninput=e=>{S.q=e.target.value;lista()};
+   g("anm-q").onkeydown=e=>{if(e.key==="Enter"){const f=g("anm-l").querySelector("[data-id]");if(f)f.click()}};
+   g("anm-nv").onclick=()=>{S.novo=!S.novo;S.msg="";form();if(S.novo)g("anm-nome").focus()}}
+  form();render()}
+ function form(){
+  const f=g("anm-f");f.hidden=!S.novo;g("anm-nv").setAttribute("aria-expanded",String(S.novo));
+  if(!S.novo){f.innerHTML="";return}
+  if(g("anm-nome"))return;
+  f.innerHTML=`<div class="pf"><div class="full"><label for="anm-nome">Nome</label><input type="text" id="anm-nome" autocomplete="off"></div>
+   <div><label for="anm-cpf">CPF (opcional)</label><input type="text" id="anm-cpf" inputmode="numeric" autocomplete="off"></div>
+   <div><label for="anm-fone">WhatsApp (opcional)</label><input type="tel" id="anm-fone" inputmode="tel" autocomplete="off"></div></div>
+   <div class="prow"><button type="button" class="btn" id="anm-ok">Cadastrar e abrir a anamnese</button><button type="button" class="btn sec" id="anm-no">Cancelar</button></div>
+   <p class="ph" id="anm-st" role="status"></p>`;
+  g("anm-no").onclick=()=>{S.novo=false;form()};
+  g("anm-ok").onclick=salvar;
+  g("anm-cpf").onblur=e=>{if(e.target.value.trim())e.target.value=PAC.fmtCPF(e.target.value)};
+  g("anm-fone").onblur=e=>{if(e.target.value.trim())e.target.value=PAC.fmtFone(e.target.value)};
+ }
+ async function salvar(){
+  if(S.ocup)return;const st=g("anm-st"),nome=PAC.nomeProprio(g("anm-nome").value.trim()),cpfIn=g("anm-cpf").value.trim(),cpfd=PAC.soDigitos(PAC.fmtCPF(cpfIn));
+  if(!nome){st.textContent="Escreva o nome do paciente.";st.className="ph warn";g("anm-nome").focus();return}
+  if(cpfIn&&!PAC.cpfValido(cpfd)){st.textContent="O CPF está inválido. Corrija ou apague.";st.className="ph bad";return}
+  if(cpfd.length===11)for(const[id,p]of CAD.state.map)if(p.cpfd===cpfd){st.innerHTML=`Este CPF já é de ${esc(p.nome||"um paciente")}. <button type="button" class="lnk2" id="anm-dup">Abrir a anamnese</button>`;st.className="ph warn";g("anm-dup").onclick=()=>abrir(id);return}
+  if(!CAD.state.db){st.textContent=CAD.errMsg({code:"not_granted"});st.className="ph bad";return}
+  S.ocup=true;st.textContent="Salvando…";st.className="ph";
+  const now=new Date().toISOString(),fone=g("anm-fone").value.trim();
+  try{const ref=CAD.state.db.collection("pacientes").doc();
+   await CAD.gravarPaciente(ref.id,{nome,cpf:cpfd.length===11?PAC.fmtCPF(cpfd):"",cpfd:cpfd.length===11?cpfd:"",endereco:"",fone:fone?PAC.fmtFone(fone):"",atend:[],retorno:"",retMotivo:"",criado:now,atual:now});
+   S.ocup=false;S.novo=false;form();
+   const espera=Date.now();const vai=()=>{if(CAD.state.map.has(ref.id)||Date.now()-espera>4000)abrir(ref.id);else setTimeout(vai,120)};vai();
+  }catch(e){S.ocup=false;st.textContent=CAD.errMsg(e);st.className="ph bad"}
+ }
+ function render(){if(g("anmp").hidden)return;const es=CAD.estado(),s=g("anm-state");if(es){s.hidden=false;s.className="al "+(es[0]||"");s.textContent=es[1]}else s.hidden=true;lista()}
+ function lista(){
+  const box=g("anm-l");if(!box)return;
+  const q=norm(S.q).trim(),qd=PAC.soDigitos(S.q);
+  let L=[...CAD.state.map];
+  if(q)L=L.filter(([,p])=>norm(p.nome).includes(q)||(qd.length>=3&&(String(p.cpfd||"").includes(qd)||PAC.soDigitos(p.fone).includes(qd))));
+  L.sort((a,b)=>String(b[1].atual||"").localeCompare(String(a[1].atual||"")));
+  const n=L.length;L=L.slice(0,30);
+  box.innerHTML=L.length?L.map(([id,p])=>{const a=p.anamnese,al=a?anamAlertas(a).length:0;
+   return`<button type="button" class="anmr" data-id="${esc(id)}"><span><b>${esc(p.nome||"Sem nome")}</b><small>${esc(p.cpf?"CPF "+p.cpf:"Sem CPF")}</small></span><span class="anmt">${a&&a.data?`<span class="tg">Anamnese de ${esc(brD(a.data))}</span>`:`<span class="tg tgv">Sem anamnese</span>`}${al?`<span class="tg tga">${al===1?"1 alerta":al+" alertas"}</span>`:""}</span><svg class="i" aria-hidden="true"><use href="#i-go"/></svg></button>`}).join("")+(n>30?`<p class="ph">Mostrando 30 de ${n}. Busque pelo nome para achar.</p>`:"")
+   :`<p class="hint" style="margin:8px 0">${CAD.state.map.size?"Nenhum paciente encontrado.":"Nenhum paciente salvo ainda. Use Novo paciente."}</p>`;
+  box.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>abrir(b.dataset.id));
+ }
+ return{show,render};
+})();
 
 /* ---------- Início ---------- */
 const MODS=[
@@ -5702,46 +5780,47 @@ const MODS=[
 ];
 const TILES={
  cli:[["rx","rx","Prescrição","Receita por procedimento"],["po","po","Pós-operatório","Orientações por cirurgia"],["at","at","Atestados e termos","Comparecimento, afastamento"],["ix","ix","Interações","Remédios que o paciente usa"],["sd","sd","Sedação","Benzodiazepínico oral"]],
- cons:[["pac","mic","Novo atendimento","Ditar e salvar"],["odo","tooth","Odontograma","Por voz ou toque"],["cad","list","Pacientes","Ficha, anamnese, plano"],["ctd","send","Contador","Dados da nota fiscal"],["res","chart","Resumo","Valores e cópia de segurança"]]};
+ cons:[["pac","mic","Novo atendimento","Ditar e salvar"],["odo","tooth","Odontograma","Por voz ou toque"],["anm","anam","Anamnese","Saúde do paciente"],["cad","list","Pacientes","Ficha, plano, evolução"],["ctd","send","Contador","Dados da nota fiscal"],["res","chart","Resumo","Valores e cópia de segurança"]]};
 let AREA="cli";try{AREA=localStorage.getItem("home_area")==="cons"?"cons":"cli"}catch(e){}
 function renderHome(){
  const h=new Date().getHours(),nm=(PF&&PF.nome||"").trim();
  $("hhi").textContent=(h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+(nm?", "+nm:"");
  let dt="";try{dt=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}catch(e){}
  $("hdate").textContent=dt?dt[0].toUpperCase()+dt.slice(1):"Início";
- document.querySelectorAll(".areas .area").forEach(b=>{b.setAttribute("aria-selected",String(b.dataset.area===AREA));b.onclick=()=>{AREA=b.dataset.area;try{localStorage.setItem("home_area",AREA)}catch(e){}renderHome()}});
- const t=$("tiles");t.className="tiles "+AREA;
+ document.querySelectorAll(".areas .area").forEach(b=>{b.setAttribute("aria-selected",String(b.dataset.area===AREA));b.onclick=()=>showPage(b.dataset.area==="cons"?"adm":"home")});
+ const t=$("tiles");t.className="tiles t-"+AREA;
  t.innerHTML=TILES[AREA].map(([pg,ic,ti,d])=>`<button type="button" class="tile" data-go="${pg}"><span class="tic"><svg class="i" aria-hidden="true"><use href="#i-${ic}"/></svg></span><b>${esc(ti)}</b><small>${esc(d)}</small></button>`).join("");
  t.querySelectorAll(".tile").forEach(b=>b.onclick=()=>showPage(b.dataset.go));
 }
 
 /* ---------- Páginas ---------- */
-const PG_={home:{h:"inicio",el:"homep"},rx:{h:"prescricao",el:"rxpage"},po:{h:"orientacoes",el:"po"},at:{h:"atestados",el:"atp"},ix:{h:"interacoes",el:"ixp"},sd:{h:"sedacao",el:"sdp"},pac:{h:"pacientes",el:"pacp"},odo:{h:"odontograma",el:"odop"},cad:{h:"cadastro",el:"cadp"},res:{h:"resumo",el:"resp"},ctd:{h:"contador",el:"ctdp"}};
+const PG_={home:{h:"inicio",el:"homep"},adm:{h:"consultorio",el:"homep"},rx:{h:"prescricao",el:"rxpage"},po:{h:"orientacoes",el:"po"},at:{h:"atestados",el:"atp"},ix:{h:"interacoes",el:"ixp"},sd:{h:"sedacao",el:"sdp"},pac:{h:"pacientes",el:"pacp"},odo:{h:"odontograma",el:"odop"},anm:{h:"anamnese",el:"anmp"},cad:{h:"cadastro",el:"cadp"},res:{h:"resumo",el:"resp"},ctd:{h:"contador",el:"ctdp"}};
 function showPage(n){
  if(!PG_[n])n="home";
  try{PRT.sair();PRS.sair()}catch(e){}
  Object.keys(PG_).forEach(k=>{
-  $(PG_[k].el).hidden=k!==n;
+  $(PG_[k].el).hidden=PG_[k].el!==PG_[n].el;
   const t=$("tab-"+k);if(!t)return;
   if(t.getAttribute("role")==="tab")t.setAttribute("aria-selected",k===n?"true":"false");
   else if(k===n)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current");
  });
- document.body.dataset.area=["pac","odo","cad","res","ctd"].includes(n)?"adm":"cli";
+ document.body.dataset.area=["adm","pac","odo","anm","cad","res","ctd"].includes(n)?"adm":"cli";
  document.querySelectorAll(".atabs [data-pg]").forEach(t=>t.setAttribute("aria-selected",t.dataset.pg===n?"true":"false"));
  document.body.dataset.page=n;
  const md=MODS.find(m=>m.k===n);if(md){$("ptt").textContent=md.t;$("pts").textContent=md.d}
  if(["rx","po","at","ix","sd"].includes(n)){CAD.start();CUR.render()}
- if(n==="home"){renderHome();CAD.start();RET.renderHome();BKP.renderHome();CAD.homeAprov()}else if(n==="po")renderPO();else if(n==="at"){if(!ATS.tpl)atSelect(ATS.id);renderAT()}else if(n==="ix")renderIX();else if(n==="sd")renderSD();else if(n==="pac"){PAC.init();CAD.initPac()}else if(n==="odo"){PAC.init();CAD.initPac();ODO.show()}else if(n==="cad"){PAC.init();CAD.initPac();CAD.show()}else if(n==="res"){PAC.init();CAD.initPac();RES.show();BKP.render()}else if(n==="ctd"){PAC.init();CAD.initPac();CTD.show()}
+ if(n==="home"||n==="adm"){AREA=n==="adm"?"cons":"cli";try{localStorage.setItem("home_area",AREA)}catch(e){}renderHome();CAD.start();RET.renderHome();BKP.renderHome();CAD.homeAprov()}else if(n==="po")renderPO();else if(n==="at"){if(!ATS.tpl)atSelect(ATS.id);renderAT()}else if(n==="ix")renderIX();else if(n==="sd")renderSD();else if(n==="pac"){PAC.init();CAD.initPac()}else if(n==="anm"){PAC.init();CAD.initPac();ANM.show()}else if(n==="odo"){PAC.init();CAD.initPac();ODO.show()}else if(n==="cad"){PAC.init();CAD.initPac();CAD.show()}else if(n==="res"){PAC.init();CAD.initPac();RES.show();BKP.render()}else if(n==="ctd"){PAC.init();CAD.initPac();CTD.show()}
  try{const h="#"+PG_[n].h;if(location.hash!==h)location.hash=PG_[n].h}catch(e){}
  window.scrollTo(0,0);
- try{const t=$("tab-"+n);if(t&&!["pac","odo","cad","res","ctd"].includes(n))t.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}
+ try{const t=$("tab-"+n);if(t&&!["adm","pac","odo","anm","cad","res","ctd"].includes(n))t.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}
 }
 const pageFromHash=()=>Object.keys(PG_).find(k=>"#"+PG_[k].h===location.hash)||"home";
 Object.keys(PG_).forEach(k=>{const t=$("tab-"+k);if(t)t.onclick=()=>showPage(k)});
 $("backcli").onclick=()=>showPage("home");
 $("atab-pac").onclick=()=>showPage("pac");
-$("brand").onclick=e=>{e.preventDefault();showPage("home")};
-window.addEventListener("hashchange",()=>{const k=pageFromHash();const cur=Object.keys(PG_).find(x=>!$(PG_[x].el).hidden);if(k!==cur)showPage(k)});
+$("brand").onclick=e=>{e.preventDefault();showPage(document.body.dataset.area==="adm"?"adm":"home")};
+window.addEventListener("hashchange",()=>{const k=pageFromHash();const cur=document.body.dataset.page;if(k!==cur)showPage(k)});
+$("tab-pac").onclick=()=>showPage("adm");
 
 render();
 showPage(pageFromHash());
