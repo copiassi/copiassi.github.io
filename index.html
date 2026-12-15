@@ -141,7 +141,7 @@ html.fbtrava,html.fbtrava body{overflow:hidden}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* Layout: cabeçalho claro com a marca; área clínica em coluna de leitura; área administrativa com cabeçalho grafite, separada. Tom único, claro, bege acinzentado. */
-:root{color-scheme:light;
+:root{color-scheme:light;--cli:#2f6f7e;--clid:#21505b;--clibg:#e0eef0;--cons:#a8603f;--consd:#7a4128;--consbg:#f7e8df;
  --bg:#e8e4dd;--bg2:#ddd6cb;--card:#fbfaf7;--field:#fff;--soft:#f2efea;--ink:#2a2723;--mute:#68625a;--line:#d8d1c6;
  --ac:#2f5f6e;--acd:#244b57;--acbg:#e1eaeb;--char:#2e2b27;--charl:#f1ece4;
  --bad:#a1372d;--badbg:#f7e5e1;--warn:#7a5a12;--warnbg:#f5ebd5;--ok:#2e6a49;--okbg:#e2eee6;
@@ -600,6 +600,65 @@ input[type=month],input[type=email],input[type=week]{width:100%;min-height:44px;
 .tago{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink);border:1px solid var(--line);margin-top:3px;justify-self:start}
 .ctx.vz{color:var(--mute);font-style:italic;background:var(--soft)}
 .exps{margin-top:16px;align-items:stretch}
+
+/* início em duas áreas */
+.hb{background:linear-gradient(170deg,#f1ede7 0%,#e5ddd2 100%);border-bottom:1px solid var(--line)}
+.hbin{padding-block:clamp(22px,4vw,40px) clamp(20px,3vw,30px)}
+.hb .dt{color:var(--mute);margin:0 0 4px;font-weight:500}
+.hb h1{font:600 clamp(32px,5vw,46px)/1.05 var(--disp);letter-spacing:-.02em;margin:0}
+.hbsub{color:var(--mute);margin:8px 0 18px;font-size:16px}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.area{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid transparent;border-radius:20px;padding:18px 18px;cursor:pointer;font:inherit;color:#fff;box-shadow:0 10px 24px rgba(46,43,39,.12);transition:transform .15s,box-shadow .15s,opacity .15s}
+.area.cli{background:var(--cli)}.area.cons{background:var(--cons)}
+.area[aria-selected="false"]{opacity:.62;box-shadow:none}
+.area[aria-selected="true"]{transform:translateY(-1px);border-color:rgba(255,255,255,.55)}
+.area:hover{opacity:1}
+.area:focus-visible{outline:3px solid #1d1b18;outline-offset:2px}
+.aic{width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.aic svg.i{width:27px;height:27px}
+.atx{min-width:0;display:grid;gap:3px;flex:1}
+.atx b{font:600 20px/1.2 var(--disp)}
+.atx small{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.35}
+.ago{opacity:.8;flex:none}
+.area[aria-selected="true"] .ago{transform:rotate(90deg)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0 6px}
+.tile{display:grid;gap:6px;justify-items:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--sh);transition:transform .12s,border-color .12s}
+.tile:hover{transform:translateY(-2px)}
+.tiles.cli .tile:hover{border-color:var(--cli)}.tiles.cons .tile:hover{border-color:var(--cons)}
+.tic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:4px}
+.tiles.cli .tic{background:var(--clibg);color:var(--clid)}.tiles.cons .tic{background:var(--consbg);color:var(--consd)}
+.tic svg.i{width:23px;height:23px}
+.tile b{font:600 16px/1.2 var(--disp)}
+.tile small{color:var(--mute);font-size:13px;line-height:1.35}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.areas{grid-template-columns:minmax(0,1fr);gap:10px}.area{padding:14px 16px;border-radius:18px}.aic{width:44px;height:44px}.atx b{font-size:18px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.tile{padding:14px}.hbsub{margin-bottom:14px}}
+/* cor por área: clínica azul-petróleo, consultório terracota */
+body[data-area="adm"] .stp i{background:var(--cons);color:#fff}
+body[data-area="cli"] .stp i{background:var(--cli);color:#fff}
+.kpi.main{background:var(--cons)!important;border-color:var(--cons)!important}
+.kpi.main span,.kpi.main small{color:#f6e2d6!important}
+body[data-area="adm"] .atabs button[aria-selected="true"]{border-bottom-color:#e9a888}
+.ptitle h1{display:flex;align-items:center;gap:12px}
+.ptitle h1::before{content:"";width:10px;height:30px;border-radius:6px;background:var(--cli);flex:none}
+body[data-area="adm"] .admhead h1{display:flex;align-items:center;gap:12px}
+body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;border-radius:6px;background:var(--cons);flex:none}
+
+/* anamnese */
+.anform{display:grid;gap:4px;margin-top:6px}
+.ansec{margin:18px 0 4px;font:600 16px var(--disp);color:var(--consd);padding-top:12px;border-top:1px solid var(--line)}
+.anform .ansec:first-child{border-top:0;padding-top:0;margin-top:4px}
+.anq{display:grid;gap:6px;padding:8px 0}
+.anq>label,.anql{font-weight:500;font-size:15px}
+.antx{min-height:76px!important;font:15px/1.5 var(--sans)!important;padding:10px 12px!important}
+.ansn{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+.ansn .andet{grid-column:1/-1;margin-top:2px}
+.ansg button{min-width:64px}
+.anchk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.anchk .chk{margin:3px 0;font-weight:400}
+.anal{background:var(--badbg);border:1px solid #efc9bf;color:#7a2e1f;border-radius:14px;padding:10px 14px;margin:6px 0 4px}
+.anal b{display:block;margin-bottom:2px}.anal ul{margin:0;padding-left:18px}
+.cural{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--bad);line-height:1.35}
+@media (max-width:600px){.anchk{grid-template-columns:minmax(0,1fr)}.ansn{grid-template-columns:minmax(0,1fr)}.ansg{justify-self:start}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -627,6 +686,9 @@ input[type=month],input[type=email],input[type=week]{width:100%;min-height:44px;
  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/></symbol>
  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></symbol>
  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/><path d="m11 13 9-9"/></symbol>
+ <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="1.6"/></symbol>
+ <symbol id="i-clinic" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-5h6v5"/><path d="M12 8v4M10 10h4"/></symbol>
+ <symbol id="i-anam" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6M9 18h3"/></symbol>
  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/></symbol>
 </svg>
 
@@ -662,59 +724,23 @@ input[type=month],input[type=email],input[type=week]{width:100%;min-height:44px;
 </header>
 
 <div id="homep">
- <section class="hero">
-  <div class="wrap heroin">
-   <div>
-    <p class="dt" id="hdate">Área clínica</p>
-    <h1 id="hhi">Olá</h1>
-    <p class="lead">Receitas, orientações, atestados, interações e sedação do consultório num só lugar, com a fonte de cada dose à vista.</p>
-    <div class="acts">
-     <button type="button" class="btn" id="go-rx"><svg class="i" aria-hidden="true"><use href="#i-rx"/></svg>Nova receita</button>
-     <button type="button" class="btn sec" id="go-odo2"><svg class="i" aria-hidden="true"><use href="#i-tooth"/></svg>Odontograma</button>
-     <button type="button" class="btn sec" id="go-pac"><svg class="i" aria-hidden="true"><use href="#i-pac"/></svg>Anotar paciente</button>
-    </div>
+ <section class="hb">
+  <div class="wrap hbin">
+   <p class="dt" id="hdate">Início</p>
+   <h1 id="hhi">Olá</h1>
+   <p class="hbsub">Escolha a área</p>
+   <div class="areas" role="tablist" aria-label="Áreas do site">
+    <button type="button" class="area cli" role="tab" data-area="cli" aria-selected="true"><span class="aic"><svg class="i" aria-hidden="true"><use href="#i-steth"/></svg></span><span class="atx"><b>Atendimento clínico</b><small>Receita, pós-operatório, atestados, interações e sedação</small></span><svg class="i ago" aria-hidden="true"><use href="#i-go"/></svg></button>
+    <button type="button" class="area cons" role="tab" data-area="cons" aria-selected="false"><span class="aic"><svg class="i" aria-hidden="true"><use href="#i-clinic"/></svg></span><span class="atx"><b>Consultório</b><small>Pacientes, odontograma, anamnese, contador e resumo</small></span><svg class="i ago" aria-hidden="true"><use href="#i-go"/></svg></button>
    </div>
-   <svg class="ill" viewBox="0 0 520 380" role="img" aria-label="Ilustração de um dente com um espelho clínico">
-    <defs>
-     <clipPath id="tclip"><path transform="translate(141.6 13.4) scale(6.6)" d="M24 13.2c-3.1-2.6-6.6-3.6-10-2.6-4.3 1.3-6.5 5.6-5.8 10.9.5 3.6 2 6 3 9.4.9 3.2 1.1 7 2.6 9.3 1.3 2 3.6 1.7 4.5-.6.8-2.1 1-5.3 1.9-7.5.7-1.7 2.1-2.6 3.8-2.6s3.1.9 3.8 2.6c.9 2.2 1.1 5.4 1.9 7.5.9 2.3 3.2 2.6 4.5.6 1.5-2.3 1.7-6.1 2.6-9.3 1-3.4 2.5-5.8 3-9.4.7-5.3-1.5-9.6-5.8-10.9-3.4-1-6.9 0-10 2.6z"/></clipPath>
-     <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef4f5"/><stop offset="1" stop-color="#9fbcc4"/></linearGradient>
-     <linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9cdcf"/><stop offset="1" stop-color="#8d9498"/></linearGradient>
-     <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4640"/><stop offset="1" stop-color="#2e2b27"/></linearGradient>
-     <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e3da"/><stop offset="1" stop-color="#d3c9bb"/></linearGradient>
-    </defs>
-    <circle cx="300" cy="190" r="172" fill="#e6e0d7"/>
-    <circle cx="300" cy="198" r="130" fill="url(#gb)"/>
-    <ellipse cx="304" cy="318" rx="96" ry="13" fill="#bfb3a3" opacity=".55"/>
-    <g clip-path="url(#tclip)">
-     <rect x="130" y="0" width="340" height="340" fill="#fdfcfa"/>
-     <ellipse cx="392" cy="210" rx="78" ry="170" fill="#e9e2d8"/>
-     <path d="M210 150c2 20 9 34 16 52" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
-    </g>
-    <g transform="translate(168 262) rotate(28)">
-     <rect x="-9" y="6" width="18" height="108" rx="9" fill="url(#gh)"/>
-     <rect x="-9" y="6" width="5" height="108" rx="2.5" fill="#6a645c" opacity=".6"/>
-     <rect x="-3.2" y="-40" width="6.4" height="50" rx="3" fill="url(#gr)"/>
-     <circle cx="0" cy="-74" r="36" fill="url(#gr)"/>
-     <circle cx="0" cy="-74" r="29" fill="url(#gm)"/>
-     <path d="M-17 -88a22 22 0 0 1 18-9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
-    </g>
-    <g fill="#2f5f6e"><path d="M430 74l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M462 128l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".7"/><path d="M162 92l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".55"/></g>
-   </svg>
   </div>
  </section>
  <div class="wrap">
+  <div class="tiles" id="tiles" role="tabpanel"></div>
   <div class="hbkp" id="hbkp" role="status" hidden></div>
   <section class="card hretc" id="hapr" hidden><div class="hreth"><h2>Tratamentos aprovados para fazer</h2><p id="hapr-n"></p></div><div id="hapr-l"></div></section>
   <section class="card hretc" id="hret" hidden><div class="hreth"><h2>Retornos</h2><p id="hret-n"></p></div><div id="hret-l"></div></section>
-  <div class="sech"><h2>Área clínica</h2><p>Base: Andrade (org.), <i>Terapêutica medicamentosa em odontologia</i>, 3ª ed., 2014</p></div>
-  <div class="mods" id="mods"></div>
-  <div class="sech"><h2>Área administrativa</h2><p>Separada da área clínica</p></div>
-  <div class="admcard">
-   <span class="ic"><svg class="i" style="width:28px;height:28px" aria-hidden="true"><use href="#i-pac"/></svg></span>
-   <div><b>Pacientes</b><p>Atendimentos, odontograma, plano de tratamento, evolução e envio ao contador.</p></div>
-   <div class="prow" style="margin:0"><button type="button" class="btn" id="go-pac2">Abrir pacientes<svg class="i" aria-hidden="true"><use href="#i-go"/></svg></button><button type="button" class="btn sec" id="go-odo">Odontograma<svg class="i" aria-hidden="true"><use href="#i-go"/></svg></button></div>
-  </div>
-  <div class="homeft"><span>Centro Odontológico Piassi · uso interno</span><span>Protótipo para validação: confira doses na bula e nas normas atuais.</span></div>
+  <div class="homeft"><span>Centro Odontológico Piassi · uso interno</span><span>Base clínica: Andrade, <i>Terapêutica medicamentosa em odontologia</i>, 2014.</span></div>
  </div>
 </div>
 
@@ -4519,11 +4545,12 @@ const CUR=(()=>{
   const c=atual();
   if(sel&&!c&&P.ready)sel=null;
   if(c){
-   if(box.dataset.m==="sel"&&box.dataset.id===c.id){g("cur-n").textContent=c.nome||"Sem nome";g("cur-d").textContent=[c.cpf?"CPF "+c.cpf:"Sem CPF",c.endereco||"sem endereço"].join(" · ");return}
+   const al=()=>{const e=g("cur-al");if(!e)return;const p=CAD.state.map.get(c.id)||{},L=anamAlertas(p.anamnese);e.hidden=!L.length;e.textContent=L.length?"Anamnese: "+L.join(" · "):""};
+   if(box.dataset.m==="sel"&&box.dataset.id===c.id){g("cur-n").textContent=c.nome||"Sem nome";g("cur-d").textContent=[c.cpf?"CPF "+c.cpf:"Sem CPF",c.endereco||"sem endereço"].join(" · ");al();return}
    box.dataset.m="sel";box.dataset.id=c.id;
-   box.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-pac"/></svg><span class="curt"><small>Paciente desta consulta</small><b id="cur-n"></b><small id="cur-d"></small></span><button type="button" class="btn sec rbtn" id="cur-x">Trocar</button>`;
+   box.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-pac"/></svg><span class="curt"><small>Paciente desta consulta</small><b id="cur-n"></b><small id="cur-d"></small><span class="cural" id="cur-al" hidden></span></span><button type="button" class="btn sec rbtn" id="cur-x">Trocar</button>`;
    g("cur-n").textContent=c.nome||"Sem nome";g("cur-d").textContent=[c.cpf?"CPF "+c.cpf:"Sem CPF",c.endereco||"sem endereço"].join(" · ");
-   g("cur-x").onclick=()=>escolher(null);
+   g("cur-x").onclick=()=>escolher(null);al();
    return;
   }
   if(box.dataset.m==="busca")return;
@@ -4563,6 +4590,42 @@ const CUR=(()=>{
 /* ---------- Página do paciente: odontograma (com voz), plano de tratamento e evolução clínica ---------- */
 /* Banco: no documento do paciente, "odonto" {dent,t:{"16":{f:{O:"c"},m:["canal"],n:""}}} e "plano" [{id,dente,faces,proc,valor,st,feitoEm,lanc}];
    a evolução fica na subcoleção pacientes/<id>/evol (um documento por lançamento). */
+/* ---------- Anamnese: perguntas e alertas (usados na ficha e na área clínica) ---------- */
+const ANQ=[
+ {sec:"Queixa e saúde geral"},
+ {k:"queixa",t:"txt",q:"Queixa principal (motivo da consulta)"},
+ {k:"trat",t:"sn",q:"Está em tratamento médico?",d:"Qual e com quem?"},
+ {k:"meds",t:"txt",q:"Remédios que usa (nome e dose)"},
+ {k:"alergia",t:"sn",q:"Tem alergia a remédio, anestésico, látex ou alimento?",d:"A quê? Qual reação?",al:"Alergia"},
+ {k:"doencas",t:"chk",q:"Tem ou já teve",op:["Pressão alta","Diabetes","Problema no coração","Válvula cardíaca, prótese de válvula ou marca-passo","Endocardite ou febre reumática","Problema de coagulação ou sangramento","Usa anticoagulante (ex.: varfarina, rivaroxabana)","Anemia","Asma ou bronquite","Epilepsia ou convulsões","Doença do fígado ou hepatite","Doença nos rins","Problema de tireoide","Osteoporose ou usa bisfosfonato (ex.: alendronato)","Câncer, quimioterapia ou radioterapia de cabeça e pescoço","HIV","Gastrite ou úlcera","AVC (derrame)","Ansiedade ou depressão"]},
+ {k:"outras",t:"txt",q:"Outras doenças ou observações de saúde"},
+ {sec:"Cirurgias e tratamentos anteriores"},
+ {k:"cirurgia",t:"sn",q:"Já fez cirurgia ou ficou internado?",d:"Qual e quando?"},
+ {k:"anest",t:"sn",q:"Já passou mal com anestesia de dentista?",d:"O que aconteceu?",al:"Reação à anestesia"},
+ {k:"sangra",t:"sn",q:"Já sangrou muito depois de extração ou corte?",d:"Quando?",al:"Sangramento prolongado"},
+ {k:"cicatriz",t:"sn",q:"Tem dificuldade de cicatrização?",al:"Cicatrização difícil"},
+ {sec:"Situação atual"},
+ {k:"gest",t:"sn",q:"Está grávida ou amamentando?",d:"Semanas de gestação ou observação",al:"Gestante ou amamentando"},
+ {k:"fuma",t:"sn",q:"Fuma?",d:"Quanto por dia?",al:"Fumante"},
+ {k:"alcool",t:"sn",q:"Bebe álcool com frequência?"},
+ {k:"pa",t:"curto",q:"Pressão arterial aferida hoje (mmHg)",ph:"Ex.: 120x80"},
+ {sec:"Hábitos e saúde bucal"},
+ {k:"habitos",t:"chk",q:"Marque o que se aplica",op:["Range ou aperta os dentes (bruxismo)","Rói unhas ou objetos","Respira pela boca","Dor ou estalo na articulação da mandíbula","Gengiva sangra ao escovar","Sensibilidade nos dentes"]},
+ {k:"ultima",t:"curto",q:"Última consulta ao dentista",ph:"Ex.: há 1 ano"},
+ {k:"medo",t:"sn",q:"Tem medo ou ansiedade com tratamento odontológico?",al:"Ansiedade odontológica"},
+ {sec:"Do dentista"},
+ {k:"obs",t:"txt",q:"Observações do dentista"}
+];
+const ANQK=Object.fromEntries(ANQ.filter(x=>x.k).map(x=>[x.k,x]));
+/* lista curta do que pede atenção antes de prescrever ou operar */
+function anamAlertas(a){
+ const r=(a&&a.r)||{},L=[];
+ ANQ.forEach(x=>{if(x.t==="sn"&&x.al&&r[x.k]&&r[x.k].v==="s")L.push(x.al+(r[x.k].d?": "+r[x.k].d:""))});
+ (r.doencas||[]).forEach(d=>L.push(d));
+ if(r.meds&&String(r.meds).trim())L.push("Usa: "+String(r.meds).trim());
+ const m=/(\d{2,3})\s*[x\/×]\s*(\d{2,3})/.exec(String(r.pa||""));if(m&&(+m[1]>=140||+m[2]>=90))L.push("Pressão elevada hoje ("+m[1]+"x"+m[2]+")");
+ return L;
+}
 const mkPRT=(PFX,SOLO)=>{
  const g=id=>document.getElementById(PFX+id);
  const nid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
@@ -4612,13 +4675,14 @@ const mkPRT=(PFX,SOLO)=>{
   const id=ST.id,o={atual:new Date().toISOString()};
   if(ST.dirty.has("odonto")){limpaVazios();o.odonto=clone(ST.od)}
   if(ST.dirty.has("plano"))o.plano=clone(ST.plano);
+  if(ST.dirty.has("anamnese"))o.anamnese=clone(ST.anam);
   ST.dirty.clear();ST.writing=true;
   try{await CAD.state.db.doc("pacientes/"+id).update(o);status("Salvo","ok")}
-  catch(e){(o.odonto&&ST.dirty.add("odonto"));(o.plano&&ST.dirty.add("plano"));status(CAD.errMsg(e),"bad")}
+  catch(e){(o.odonto&&ST.dirty.add("odonto"));(o.plano&&ST.dirty.add("plano"));(o.anamnese&&ST.dirty.add("anamnese"));status(CAD.errMsg(e),"bad")}
   ST.writing=false;
   if(ST.dirty.size&&ST.id===id)ST.timer=setTimeout(flush,400);
  }
- function status(t,c){["odo-sv","pl-sv"].forEach(i=>{const e=g(i);if(e){e.textContent=t;e.className="svst "+(c||"")}})}
+ function status(t,c){["odo-sv","pl-sv","an-sv"].forEach(i=>{const e=g(i);if(e){e.textContent=t;e.className="svst "+(c||"")}})}
 
  /* ----- desenho do odontograma ----- */
  const S36=36,GAP=6,MID=14;
@@ -5159,15 +5223,102 @@ const mkPRT=(PFX,SOLO)=>{
    s.textContent="PDF pronto: "+nome+". Abra o arquivo e mande imprimir (no computador, Ctrl+P; no celular, Compartilhar e depois Imprimir).";s.className="ph ok";
   }catch(e){s.textContent=e&&e.code==="sem"?"Não deu para baixar arquivos aqui. Tente pelo Chrome ou pelo Safari.":e&&e.message==="pdf"?"Não consegui carregar o gerador de PDF. Confira a internet e tente de novo.":"O PDF não foi baixado. Tente de novo.";s.className="ph bad"}
  }
+ /* ----- anamnese ----- */
+ function anField(x){
+  const r=ST.anam.r||{},id=PFX+"an-"+x.k;
+  if(x.sec)return`<h3 class="ansec">${esc(x.sec)}</h3>`;
+  if(x.t==="txt")return`<div class="anq"><label for="${id}">${esc(x.q)}</label><textarea class="antx" id="${id}" data-k="${x.k}" data-t="txt">${esc(r[x.k]||"")}</textarea></div>`;
+  if(x.t==="curto")return`<div class="anq"><label for="${id}">${esc(x.q)}</label><input type="text" id="${id}" data-k="${x.k}" data-t="curto" value="${esc(r[x.k]||"")}" placeholder="${esc(x.ph||"")}" autocomplete="off"></div>`;
+  if(x.t==="sn"){const o=r[x.k]||{};
+   return`<div class="anq ansn"><span class="anql">${esc(x.q)}</span><span class="seg ansg" role="radiogroup" aria-label="${esc(x.q)}">${[["s","Sim"],["n","Não"]].map(([v,l])=>`<button type="button" role="radio" data-k="${x.k}" data-t="sn" data-v="${v}" aria-checked="${o.v===v}">${l}</button>`).join("")}</span>
+    ${x.d?`<input type="text" class="andet" data-k="${x.k}" data-t="snd" placeholder="${esc(x.d)}" value="${esc(o.d||"")}" autocomplete="off" aria-label="${esc(x.d)}" ${o.v==="s"?"":"hidden"}>`:""}</div>`}
+  if(x.t==="chk"){const s=new Set(r[x.k]||[]);
+   return`<div class="anq"><span class="anql">${esc(x.q)}</span><div class="anchk">${x.op.map((o,i)=>`<label class="chk"><input type="checkbox" data-k="${x.k}" data-t="chk" value="${esc(o)}" ${s.has(o)?"checked":""}> ${esc(o)}</label>`).join("")}</div></div>`}
+  return"";
+ }
+ function anAlertUI(){
+  const e=g("an-al");if(!e)return;const L=anamAlertas(ST.anam);
+  e.innerHTML=L.length?`<div class="anal"><b>Atenção</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
+  const m=g("an-meta");if(m){const a=ST.anam;m.textContent=a.data?"Anamnese de "+br(a.data)+(a.atual&&a.atual.slice(0,10)!==a.data?" · alterada em "+br(a.atual.slice(0,10)):""):"Ainda não preenchida."}
+ }
+ function renderAnam(){
+  const box=g("pt-anam");if(!box)return;
+  if(!ST.anam.r)ST.anam.r={};
+  box.innerHTML=`<section class="card"><div class="odh"><h2 style="margin:0">Anamnese</h2><span class="svst" id="${PFX}an-sv"></span></div>
+   <p class="ph" id="${PFX}an-meta"></p><div id="${PFX}an-al"></div>
+   <div class="anform">${ANQ.map(anField).join("")}</div>
+   <div class="anq"><label class="chk"><input type="checkbox" data-k="conf" data-t="conf" ${ST.anam.conf?"checked":""}> Paciente (ou responsável) confirmou as respostas</label></div>
+   <div class="prow"><button type="button" class="btn" id="${PFX}an-pdf"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>PDF para assinar</button></div>
+   <p class="ph" id="${PFX}an-st" role="status"></p>
+   <p class="ph">Salva sozinha a cada resposta. Imprima e peça a assinatura do paciente para guardar com o prontuário.</p></section>`;
+  anAlertUI();
+  g("an-pdf").onclick=gerarAnamPDF;
+ }
+ function anMuda(e){
+  const t=e.target.closest("[data-t]");if(!t)return;const k=t.dataset.k,ty=t.dataset.t;
+  const a=ST.anam;a.r=a.r||{};
+  if(ty==="txt"||ty==="curto")a.r[k]=t.value;
+  else if(ty==="sn"){if(e.type!=="click")return;const o=a.r[k]||{};o.v=o.v===t.dataset.v?"":t.dataset.v;a.r[k]=o;
+   t.parentElement.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.v===o.v)));
+   const d=t.closest(".ansn").querySelector(".andet");if(d){d.hidden=o.v!=="s";if(o.v==="s")d.focus()}}
+  else if(ty==="snd"){const o=a.r[k]||{};o.d=t.value;a.r[k]=o}
+  else if(ty==="chk"){const s=new Set(a.r[k]||[]);t.checked?s.add(t.value):s.delete(t.value);a.r[k]=ANQK[k].op.filter(x=>s.has(x))}
+  else if(ty==="conf")a.conf=t.checked;
+  else return;
+  const now=new Date().toISOString();if(!a.data)a.data=hojeISO();a.atual=now;
+  salvar("anamnese");anAlertUI();
+ }
+ async function gerarAnamPDF(){
+  const s=g("an-st");s.textContent="Preparando o PDF…";s.className="ph";
+  let dl=null;try{dl=window.claude&&claude.use?await claude.use("downloads"):null}catch(e){}
+  try{
+   const JS=await carregaPDF(),doc=new JS({unit:"mm",format:"a4"}),W=210,M=14,CW=W-2*M,HMAX=297-18;
+   const p=(ST.id&&CAD.state.map.get(ST.id))||{},r=ST.anam.r||{};let y=M;
+   const fonte=(t,sz)=>{doc.setFont("helvetica",t);doc.setFontSize(sz)};
+   const quebra=h=>{if(y+h>HMAX){doc.addPage();y=M}};
+   fonte("bold",15);doc.setTextColor(46,43,39);doc.text("Centro Odontológico Piassi",M,y+5);
+   fonte("normal",9);doc.setTextColor(110,104,96);doc.text("Emitido em "+br(hojeISO()),W-M,y+5,{align:"right"});
+   y+=9;doc.setDrawColor(47,95,110);doc.setLineWidth(0.6);doc.line(M,y,W-M,y);y+=7;
+   fonte("bold",13);doc.setTextColor(46,43,39);doc.text("Anamnese",M,y);y+=7;fonte("normal",10.5);
+   doc.text("Paciente: "+(p.nome||"________________________________"),M,y);if(p.cpf)doc.text("CPF: "+p.cpf,W-M,y,{align:"right"});y+=5;
+   if(ST.anam.data){doc.text("Data da anamnese: "+br(ST.anam.data),M,y);y+=5}
+   y+=2;
+   const L=anamAlertas(ST.anam);
+   if(L.length){fonte("bold",10);doc.setTextColor(162,64,47);doc.text("Atenção",M,y);y+=4.6;fonte("normal",9.5);
+    L.forEach(x=>{const t=doc.splitTextToSize("• "+x,CW);quebra(t.length*4.3);doc.text(t,M,y);y+=t.length*4.3});doc.setTextColor(46,43,39);y+=2}
+   ANQ.forEach(x=>{
+    if(x.sec){quebra(12);y+=3;fonte("bold",11);doc.setTextColor(47,95,110);doc.text(x.sec,M,y);y+=1.8;doc.setDrawColor(214,208,198);doc.setLineWidth(0.25);doc.line(M,y,W-M,y);y+=5;doc.setTextColor(46,43,39);return}
+    let ans="";
+    if(x.t==="sn"){const o=r[x.k]||{};ans=o.v==="s"?"Sim"+(o.d?" – "+o.d:""):o.v==="n"?"Não":"—"}
+    else if(x.t==="chk"){const v=r[x.k]||[];ans=v.length?v.join("; "):"Nenhum"}
+    else ans=String(r[x.k]||"").trim()||"—";
+    fonte("bold",9.5);const q=doc.splitTextToSize(x.q,CW);fonte("normal",9.5);const a2=doc.splitTextToSize(ans,CW-4);
+    quebra((q.length+a2.length)*4.3+2);
+    fonte("bold",9.5);doc.text(q,M,y);y+=q.length*4.3;fonte("normal",9.5);doc.text(a2,M+4,y);y+=a2.length*4.3+2;
+   });
+   quebra(46);y+=6;fonte("normal",9.5);
+   const dec=doc.splitTextToSize("Declaro que as informações acima são verdadeiras e que avisarei o dentista sobre qualquer mudança na minha saúde ou nos remédios que uso.",CW);
+   doc.text(dec,M,y);y+=dec.length*4.3+18;
+   const w2=(CW-16)/2;doc.setDrawColor(46,43,39);doc.setLineWidth(0.25);doc.line(M,y,M+w2,y);doc.line(W-M-w2,y,W-M,y);
+   fonte("normal",8.5);doc.setTextColor(110,104,96);doc.text("Paciente ou responsável",M+w2/2,y+4,{align:"center"});doc.text("Cirurgião-dentista",W-M-w2/2,y+4,{align:"center"});
+   doc.text("Data: ____/____/________",M,y+12);
+   const np=doc.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);fonte("normal",7.5);doc.setTextColor(110,104,96);doc.text((p.nome?p.nome+" · ":"")+"Anamnese · Página "+i+" de "+np,W-M,297-8,{align:"right"})}
+   const nome="anamnese-"+slug(p.nome||"paciente")+"-"+hojeISO()+".pdf";
+   if(!dl)throw{code:"sem"};
+   await dl.save({filename:nome,data:doc.output("blob")});
+   s.textContent="PDF pronto: "+nome+". Abra, imprima e peça a assinatura.";s.className="ph ok";
+  }catch(e){s.textContent=e&&e.code==="sem"?"Não deu para baixar arquivos aqui.":e&&e.message==="pdf"?"Não consegui carregar o gerador de PDF. Confira a internet.":"O PDF não foi baixado. Tente de novo.";s.className="ph bad"}
+ }
  /* ----- montagem da página ----- */
  const ALVO_OD={final:t=>{g("odo-live").textContent="";comando(t,"voz")},partial:t=>{g("odo-live").textContent=t?"… "+t:""}};
  const ALVO_EV={final:t=>{const a=g("ev-tx");a.value=(a.value.trim()?a.value.trim()+" ":"")+t;g("ev-live").textContent=""},partial:t=>{g("ev-live").textContent=t?"… "+t:""}};
- const ABAS=()=>SOLO?(ST.id?["odo","plano","evol"]:["odo","plano"]):["dados","odo","plano","evol"];
- const ROT={dados:"Dados e atendimentos",odo:"Odontograma",plano:"Plano de tratamento",evol:"Evolução"};
+ const ABAS=()=>SOLO?(ST.id?["odo","plano","anam","evol"]:["odo","plano"]):["dados","anam","odo","plano","evol"];
+ const ROT={anam:"Anamnese",dados:"Dados e atendimentos",odo:"Odontograma",plano:"Plano de tratamento",evol:"Evolução"};
  function shell(){return shell0().replace(/ (id|for)="/g,' $1="'+PFX)}
  function shell0(){
   return`<div class="ptabs" role="tablist" aria-label="${SOLO?"Odontograma e plano":"Página do paciente"}">${ABAS().map(k=>[k,ROT[k]]).map(([k,l])=>`<button type="button" role="tab" data-t="${k}" aria-selected="${ST.tab===k}">${l}</button>`).join("")}</div>
   ${SOLO?"":`<div id="pt-dados"></div>`}
+  <div id="pt-anam" hidden></div>
   <div id="pt-odo" hidden>
    <section class="card">
     <div class="odh"><h2 style="margin:0">Odontograma</h2><div class="odht"><span class="svst" id="odo-sv"></span><select id="odo-dent" aria-label="Dentição"><option value="perm">Permanente</option><option value="dec">Decídua</option><option value="mista">Mista</option></select></div></div>
@@ -5234,8 +5385,8 @@ const mkPRT=(PFX,SOLO)=>{
   setTimeout(()=>{if(t==="odo")renderChart()},0);
   if(!ABAS().includes(t))t="odo";
   ST.tab=t;ST.host.querySelectorAll(".ptabs [data-t]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===t)));
-  ["dados","odo","plano","evol"].forEach(k=>{const e=g("pt-"+k);if(e)e.hidden=k!==t});
-  if(g("pt-pdf"))g("pt-pdf").hidden=t==="dados";
+  ["dados","anam","odo","plano","evol"].forEach(k=>{const e=g("pt-"+k);if(e)e.hidden=k!==t});
+  if(g("pt-pdf"))g("pt-pdf").hidden=t==="dados"||t==="anam";
   if(t!=="odo")PAC.parar(ALVO_OD);if(t!=="evol")PAC.parar(ALVO_EV);
  }
  function montar(ed){
@@ -5253,6 +5404,7 @@ const mkPRT=(PFX,SOLO)=>{
   g("odo-kbclr").onclick=()=>{autoLimpa();g("odo-av").hidden=true;g("odo-cmd").focus()};
   g("odo-cmd").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();g("odo-ok").click()}};
   g("odo-undo").onclick=desfazer;
+  if(g("pt-anam")){g("pt-anam").addEventListener("input",anMuda);g("pt-anam").addEventListener("change",e=>{if(e.target.type==="checkbox")anMuda(e)});g("pt-anam").addEventListener("click",e=>{if(e.target.closest('[data-t="sn"]'))anMuda(e)})}
   g("pdf-ficha").onclick=()=>gerarPDF(false);g("pdf-orc").onclick=()=>gerarPDF(true);
   g("odo-mic").onclick=()=>PAC.ouvir(ALVO_OD);
   /* plano */
@@ -5289,10 +5441,10 @@ const mkPRT=(PFX,SOLO)=>{
   if(ST.evUnsub){try{ST.evUnsub()}catch(e){}ST.evUnsub=null}
   pararVoz();clearTimeout(ST.timer);if(ST.dirty.size&&(ST.id||ST.rasc))flush();
   const p=rasc||(id&&CAD.state.map.get(id))||{};
-  Object.assign(ST,{id:id||null,rasc:!id&&SOLO,ativo:true,od:clone(p.odonto||{dent:"perm",t:{}}),plano:clone(p.plano||[]),evp:clone(p.evp||[]),hist:[],sel:null,evol:[],log:[],pend:"",evDel:"",planDel:"",tab:ST.keepTab||(SOLO?(ST.tab&&ST.tab!=="dados"?ST.tab:"odo"):"dados")});ST.keepTab="";
+  Object.assign(ST,{id:id||null,rasc:!id&&SOLO,ativo:true,od:clone(p.odonto||{dent:"perm",t:{}}),plano:clone(p.plano||[]),evp:clone(p.evp||[]),anam:clone(p.anamnese||{}),hist:[],sel:null,evol:[],log:[],pend:"",evDel:"",planDel:"",tab:ST.keepTab||(SOLO?(ST.tab&&ST.tab!=="dados"?ST.tab:"odo"):"dados")});ST.keepTab="";
   if(!ST.od.t)ST.od.t={};
   montar(ed);aba(ST.tab);
-  try{if(ST.ro)ST.ro.disconnect();ST.ro=new ResizeObserver(()=>{const w=g("odo-chart")&&g("odo-chart").clientWidth;if(!w)return;const m=w<560?"n":"w";if(m!==modo)renderChart()});ST.ro.observe(g("odo-chart"))}catch(e){}renderChart();renderEd();renderLog();renderPlano();renderEvol();
+  try{if(ST.ro)ST.ro.disconnect();ST.ro=new ResizeObserver(()=>{const w=g("odo-chart")&&g("odo-chart").clientWidth;if(!w)return;const m=w<560?"n":"w";if(m!==modo)renderChart()});ST.ro.observe(g("odo-chart"))}catch(e){}renderChart();renderEd();renderLog();renderPlano();renderEvol();renderAnam();
   if(id)try{ST.evUnsub=CAD.state.db.collection("pacientes/"+id+"/evol").onSnapshot(s=>{ST.evol=s.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},d.data()));renderEvol()},()=>{})}catch(e){}
  }
  function pararVoz(){PAC.parar(ALVO_OD);PAC.parar(ALVO_EV)}
@@ -5310,6 +5462,7 @@ const mkPRT=(PFX,SOLO)=>{
   const od=p.odonto||{dent:"perm",t:{}};if(canon(od)!==canon(ST.od)){ST.od=clone(od);if(!ST.od.t)ST.od.t={};if(g("odo-dent"))g("odo-dent").value=ST.od.dent||"perm";renderChart();renderEd()}
   const pl=p.plano||[];if(canon(pl)!==canon(ST.plano)){const foco=document.activeElement&&g("pl-rows")&&g("pl-rows").contains(document.activeElement);if(!foco){ST.plano=clone(pl);renderPlano()}}
   else renderPlano();
+  const an=p.anamnese||{};if(canon(an)!==canon(ST.anam)){const foco=document.activeElement&&g("pt-anam")&&g("pt-anam").contains(document.activeElement);if(!foco){ST.anam=clone(an);renderAnam()}}
  }
  async function apagarTudo(id){try{const s=await CAD.state.db.collection("pacientes/"+id+"/evol").get();for(const d of s.docs)await CAD.state.db.doc("pacientes/"+id+"/evol/"+d.id).delete()}catch(e){}}
  return{open,close,remote,apagarTudo,interpretar,aplicar,state:ST,refreshPrecos:()=>{if(g("pl-tab")){precosUI();renderPlano()}},dados,carregarRasc,pararVoz,vazio:rascVazio,sair:()=>{pararVoz();if(ST.dirty.size){clearTimeout(ST.timer);flush()}}};
@@ -5547,14 +5700,19 @@ const MODS=[
  {k:"ix",t:"Interações",d:"Os remédios que o paciente já usa, conferidos contra o que você vai prescrever.",n:()=>`${IXR.length} interações na lista`},
  {k:"sd",t:"Sedação",d:"Sedação mínima oral com benzodiazepínico: escolha, dose, horário, receita azul e checklist.",n:()=>`${SDD.length} remédios, por perfil`}
 ];
+const TILES={
+ cli:[["rx","rx","Prescrição","Receita por procedimento"],["po","po","Pós-operatório","Orientações por cirurgia"],["at","at","Atestados e termos","Comparecimento, afastamento"],["ix","ix","Interações","Remédios que o paciente usa"],["sd","sd","Sedação","Benzodiazepínico oral"]],
+ cons:[["pac","mic","Novo atendimento","Ditar e salvar"],["odo","tooth","Odontograma","Por voz ou toque"],["cad","list","Pacientes","Ficha, anamnese, plano"],["ctd","send","Contador","Dados da nota fiscal"],["res","chart","Resumo","Valores e cópia de segurança"]]};
+let AREA="cli";try{AREA=localStorage.getItem("home_area")==="cons"?"cons":"cli"}catch(e){}
 function renderHome(){
  const h=new Date().getHours(),nm=(PF&&PF.nome||"").trim();
  $("hhi").textContent=(h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+(nm?", "+nm:"");
- let dt="";try{dt=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch(e){}
- $("hdate").textContent=dt?dt[0].toUpperCase()+dt.slice(1):"Área clínica";
- $("mods").innerHTML=MODS.map(m=>{let n="";try{n=m.n()}catch(e){}
-  return`<button type="button" class="mod" data-go="${m.k}"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-${m.k}"/></svg></span><b>${esc(m.t)}</b><span class="d">${esc(m.d)}</span><span class="k">${esc(n)}<svg class="i" aria-hidden="true"><use href="#i-go"/></svg></span></button>`}).join("");
- $("mods").querySelectorAll(".mod").forEach(b=>b.onclick=()=>showPage(b.dataset.go));
+ let dt="";try{dt=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}catch(e){}
+ $("hdate").textContent=dt?dt[0].toUpperCase()+dt.slice(1):"Início";
+ document.querySelectorAll(".areas .area").forEach(b=>{b.setAttribute("aria-selected",String(b.dataset.area===AREA));b.onclick=()=>{AREA=b.dataset.area;try{localStorage.setItem("home_area",AREA)}catch(e){}renderHome()}});
+ const t=$("tiles");t.className="tiles "+AREA;
+ t.innerHTML=TILES[AREA].map(([pg,ic,ti,d])=>`<button type="button" class="tile" data-go="${pg}"><span class="tic"><svg class="i" aria-hidden="true"><use href="#i-${ic}"/></svg></span><b>${esc(ti)}</b><small>${esc(d)}</small></button>`).join("");
+ t.querySelectorAll(".tile").forEach(b=>b.onclick=()=>showPage(b.dataset.go));
 }
 
 /* ---------- Páginas ---------- */
@@ -5582,9 +5740,6 @@ const pageFromHash=()=>Object.keys(PG_).find(k=>"#"+PG_[k].h===location.hash)||"
 Object.keys(PG_).forEach(k=>{const t=$("tab-"+k);if(t)t.onclick=()=>showPage(k)});
 $("backcli").onclick=()=>showPage("home");
 $("atab-pac").onclick=()=>showPage("pac");
-$("go-rx").onclick=()=>showPage("rx");
-$("go-odo").onclick=$("go-odo2").onclick=()=>showPage("odo");
-$("go-pac").onclick=$("go-pac2").onclick=()=>showPage("pac");
 $("brand").onclick=e=>{e.preventDefault();showPage("home")};
 window.addEventListener("hashchange",()=>{const k=pageFromHash();const cur=Object.keys(PG_).find(x=>!$(PG_[x].el).hidden);if(k!==cur)showPage(k)});
 
