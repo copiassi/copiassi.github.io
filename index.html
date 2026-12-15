@@ -672,6 +672,8 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
 .tga{background:var(--badbg);color:var(--bad);font-weight:600}
 #anm-f{margin-bottom:12px}
 @media (max-width:600px){.anmr{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.anmr>svg{grid-column:2;grid-row:1/span 2}.anmt{grid-column:1;justify-content:flex-start}}
+.tgd{display:inline-block;font-size:11.5px;font-weight:600;padding:0 7px;border-radius:999px;background:var(--consbg);color:var(--consd);margin-right:4px}
+.cadbar select{width:auto}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -816,6 +818,7 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
       <div><label for="pa-tratamento">Tratamento</label><input type="text" id="pa-tratamento" autocomplete="off"></div>
       <div><label for="pa-valor">Valor (R$)</label><input type="text" id="pa-valor" inputmode="decimal" autocomplete="off"></div>
       <div><label for="pa-data">Data do atendimento</label><input type="date" id="pa-data"></div>
+      <div><label for="pa-dent">Dentista</label><select id="pa-dent"><option value="">Não definido</option><option value="Alexandre">Dr. Alexandre</option><option value="Matheus">Dr. Matheus</option></select></div>
      </div>
     </section>
    </div>
@@ -857,7 +860,7 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
    <div class="admhead"><div><h1>Pacientes salvos</h1><p id="cad-sub">Pacientes salvos a partir do anotador</p></div><button type="button" class="btn" id="cad-novo"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg>Novo atendimento</button></div>
    <div class="cadbar">
     <label class="srch"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="cad-busca" placeholder="Buscar paciente" aria-label="Buscar paciente" autocomplete="off"></label>
-    <select id="cad-ord" aria-label="Ordem da lista"><option value="rec">Alterados por último</option><option value="nome">Nome (A a Z)</option><option value="ret">Retorno mais próximo</option></select>
+    <select id="cad-dent" aria-label="Dentista"><option value="">Todos os dentistas</option><option value="Alexandre">Dr. Alexandre</option><option value="Matheus">Dr. Matheus</option><option value="-">Sem dentista</option></select><select id="cad-ord" aria-label="Ordem da lista"><option value="rec">Alterados por último</option><option value="nome">Nome (A a Z)</option><option value="ret">Retorno mais próximo</option></select>
    </div>
    <div id="cad-state" class="al" role="status" hidden></div>
    <div id="cad-rows"></div>
@@ -3566,6 +3569,12 @@ function renderSD(){
  $("sdal").onclick=()=>{ATS.v.proc=sdMed();atSelect("alc");showPage("at")};
  sdCmp();
 }
+/* dentistas da clínica (o campo "dentista" do paciente guarda o primeiro nome) */
+const DENTS=["Alexandre","Matheus"];
+const dentNome=d=>d?"Dr. "+d:"";
+const dentSel=(id,v,vazio)=>`<select id="${id}"><option value="">${vazio||"Não definido"}</option>${DENTS.map(d=>`<option value="${d}" ${v===d?"selected":""}>Dr. ${d}</option>`).join("")}</select>`;
+let DENT_ULT="";try{DENT_ULT=localStorage.getItem("dent_ult")||""}catch(e){}
+const dentLembra=d=>{DENT_ULT=d||"";try{localStorage.setItem("dent_ult",DENT_ULT)}catch(e){}};
 
 /* ---------- Área administrativa: pacientes (anotador) ---------- */
 /* Os dados do paciente ficam só nos campos da tela até o clique em Salvar paciente. */
@@ -4050,7 +4059,7 @@ const CAD=(()=>{
  }
 
  /* ----- salvar a partir do anotador ----- */
- const F=["nome","cpf","endereco","tratamento","valor","fone","data","ret","retm"];
+ const F=["nome","cpf","endereco","tratamento","valor","fone","data","ret","retm","dent"];
  const val=k=>{const e=g("pa-"+k);return e?String(e.value).trim():""};
  const sig=()=>JSON.stringify([F.map(val),S.paExt]);
  function saveUI(){
@@ -4067,7 +4076,7 @@ const CAD=(()=>{
  function bodyFromForm(){
   const cpf=val("cpf"),cpfd=PAC.soDigitos(PAC.fmtCPF(cpf)),v=PAC.parseValor(val("valor")),t=val("tratamento");
   const at=(t||v!=null)?[Object.assign({id:nid(),data:val("data")||hojeISO(),tratamento:t,valor:v},extToAt(S.paExt),{pago:S.paExt.pago||val("data")||hojeISO()})]:[];
-  return{nome:PAC.nomeProprio(val("nome")),cpf:cpfd.length===11?PAC.fmtCPF(cpfd):cpf,cpfd:cpfd.length===11?cpfd:"",endereco:val("endereco"),fone:val("fone"),atend:at,retorno:val("ret"),retMotivo:val("retm")};
+  return{nome:PAC.nomeProprio(val("nome")),cpf:cpfd.length===11?PAC.fmtCPF(cpfd):cpf,cpfd:cpfd.length===11?cpfd:"",endereco:val("endereco"),fone:val("fone"),dentista:val("dent"),atend:at,retorno:val("ret"),retMotivo:val("retm")};
  }
  function porCPF(d,exceto){if(!d||d.length!==11)return null;for(const[id,p]of P.map)if(id!==exceto&&p.cpfd===d)return[id,p];return null}
  async function salvar(modo){
@@ -4080,7 +4089,7 @@ const CAD=(()=>{
    const outro=porCPF(nb.cpfd,S.savedId);
    if(outro){st.textContent="Outro cadastro já usa este CPF ("+(outro[1].nome||"sem nome")+"). Corrija o CPF ou use Limpar tudo para começar outro atendimento.";st.className="ph bad";return}
    const id=S.savedId,now=new Date().toISOString(),body=JSON.parse(JSON.stringify(P.map.get(id)));
-   ["nome","cpf","cpfd","endereco","fone"].forEach(k=>{if(nb[k]||k==="cpf"||k==="cpfd")body[k]=nb[k]});body.retorno=nb.retorno;body.retMotivo=nb.retMotivo;
+   ["nome","cpf","cpfd","endereco","fone","dentista"].forEach(k=>{if(nb[k]||k==="cpf"||k==="cpfd")body[k]=nb[k]});body.retorno=nb.retorno;body.retMotivo=nb.retMotivo;
    const novo=nb.atend[0];body.atend=body.atend||[];
    const i=body.atend.findIndex(a=>a.id===S.savedAid);
    if(novo){if(i>=0){novo.id=S.savedAid;body.atend[i]=novo}else{body.atend.push(novo);S.savedAid=novo.id}}else if(i>=0)body.atend.splice(i,1);
@@ -4107,7 +4116,7 @@ const CAD=(()=>{
    if(dup&&modo==="add"){
     const [did,p]=dup;id=did;
     const body=JSON.parse(JSON.stringify(p));
-    if(g("pa-dupupd")&&g("pa-dupupd").checked){["nome","endereco","fone"].forEach(k=>{if(nb[k])body[k]=nb[k]})}
+    if(g("pa-dupupd")&&g("pa-dupupd").checked){["nome","endereco","fone"].forEach(k=>{if(nb[k])body[k]=nb[k]})}if(nb.dentista)body.dentista=nb.dentista;
     body.atend=(body.atend||[]).concat(nb.atend);body.atual=now;if(nb.retorno){body.retorno=nb.retorno;body.retMotivo=nb.retMotivo}
     await write(P.db.doc("pacientes/"+did),body);
    }else{
@@ -4121,7 +4130,7 @@ const CAD=(()=>{
   saveUI();
  }
  function initSave(){
-  g("pa-data").value=hojeISO();
+  g("pa-data").value=hojeISO();g("pa-dent").value=DENT_ULT;g("pa-dent").addEventListener("change",e=>dentLembra(e.target.value));
   g("pa-retbox").innerHTML=RET.campos("pa");S.paRet=RET.ligar("pa",()=>val("data"),()=>{g("pa-dup").hidden=true;const st=g("pa-saveStatus");if(st.dataset.keep&&S.lastSig!==sig()){st.dataset.keep="";st.textContent=""}saveUI()});
   S.paRec=REC.mount("pr",g("pa-rec"),3,{get:()=>({nome:val("nome"),cpf:val("cpf"),endereco:val("endereco"),valor:PAC.parseValor(val("valor")),tratamento:val("tratamento"),data:val("data"),fone:val("fone")}),ext:()=>S.paExt,change:e=>{S.paExt=e;g("pa-dup").hidden=true;saveUI()}});
   F.forEach(k=>g("pa-"+k).addEventListener("input",()=>S.paRec.refresh()));
@@ -4129,7 +4138,7 @@ const CAD=(()=>{
   g("pa-salvar").onclick=()=>salvar("");
   g("pa-vercad").onclick=()=>showPage("cad");
   F.forEach(k=>g("pa-"+k).addEventListener("input",()=>{g("pa-dup").hidden=true;const st=g("pa-saveStatus");if(st.dataset.keep&&S.lastSig!==sig()){st.dataset.keep="";st.textContent=""}saveUI()}));
-  g("pa-limpar").addEventListener("click",()=>{g("pa-data").value=hojeISO();g("pa-dup").hidden=true;S.lastSig="";S.savedId="";S.savedAid="";S.paExt=REC.vazio();g("pa-ret").value="";g("pa-retm").value="";S.paRet.lbl();S.paRec.reset();const st=g("pa-saveStatus");st.dataset.keep="";st.textContent="";saveUI()});
+  g("pa-limpar").addEventListener("click",()=>{g("pa-data").value=hojeISO();g("pa-dent").value=DENT_ULT;g("pa-dup").hidden=true;S.lastSig="";S.savedId="";S.savedAid="";S.paExt=REC.vazio();g("pa-ret").value="";g("pa-retm").value="";S.paRet.lbl();S.paRec.reset();const st=g("pa-saveStatus");st.dataset.keep="";st.textContent="";saveUI()});
   ["pa-simples","pa-extrair"].forEach(id=>g(id).addEventListener("click",()=>setTimeout(()=>{saveUI();S.paRec.refresh()},50)));
   saveUI();
  }
@@ -4138,6 +4147,7 @@ const CAD=(()=>{
  function lista(){
   const q=norm(S.busca).trim(),qd=PAC.soDigitos(S.busca);
   let L=[...P.map].map(([id,p])=>({id,p}));
+  if(S.dent)L=L.filter(({p})=>S.dent==="-"?!p.dentista:p.dentista===S.dent);
   if(q)L=L.filter(({p})=>{const h=norm([p.nome,p.endereco,(p.atend||[]).map(a=>a.tratamento).join(" ")].join(" "));return h.includes(q)||(qd.length>=3&&(String(p.cpfd||"").includes(qd)||PAC.soDigitos(p.fone).includes(qd)))});
   const rk=p=>p.retorno?p.retorno:"9999";
   if(S.ord==="ret")L.sort((a,b)=>rk(a.p).localeCompare(rk(b.p))||String(a.p.nome||"").localeCompare(String(b.p.nome||""),"pt-BR"));else L.sort(S.ord==="nome"?(a,b)=>String(a.p.nome||"").localeCompare(String(b.p.nome||""),"pt-BR"):(a,b)=>String(b.p.atual||"").localeCompare(String(a.p.atual||"")));
@@ -4152,9 +4162,9 @@ const CAD=(()=>{
   const L=lista(),box=g("cad-rows");
   if(!n&&P.ready){box.innerHTML=`<div class="empty"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-pac"/></svg></span><b>Nenhum paciente salvo ainda</b><p>No anotador, confira os dados e toque em <b>Salvar paciente</b>. O cadastro aparece aqui, para consultar e editar.</p><button type="button" class="btn" id="cad-novo2">Novo atendimento</button></div>`;g("cad-novo2").onclick=()=>showPage("pac");return}
   if(!n){box.innerHTML="";return}
-  if(!L.length){box.innerHTML=`<p class="hint" style="margin:8px 0">Nenhum paciente encontrado para “${esc(S.busca)}”.</p>`;return}
+  if(!L.length){box.innerHTML=`<p class="hint" style="margin:8px 0">Nenhum paciente encontrado${S.busca?" para “"+esc(S.busca)+"”":" com esse filtro"}.</p>`;return}
   box.innerHTML=`<div class="crh" aria-hidden="true"><span>Paciente</span><span>Último atendimento</span><span>Valor</span><span></span></div>`+L.map(({id,p})=>{const u=ultimo(p);
-   return`<button type="button" class="cr" data-id="${esc(id)}"><span class="cn"><b>${esc(p.nome||"Sem nome")}</b><small>${esc(p.cpf?"CPF "+p.cpf:"Sem CPF")}${p.fone?" · "+esc(p.fone):""}</small>${p.retorno?`<span class="tagr ${RET.dias(p.retorno)<0?"late":""}">Retorno: ${esc(RET.rotulo(p.retorno))}</span>`:""}${aFazer(p)?`<span class="tago">Plano: ${esc(money(aFazer(p)))} a fazer</span>`:""}${pend(p)?`<span class="tagp">${pend(p)===1?"1 não enviado ao contador":pend(p)+" não enviados ao contador"}</span>`:""}</span><span class="cl">${u?`<small>${esc(brData(u.data))}</small>${esc(u.tratamento||"Sem tratamento anotado")}`:`<small>—</small>Nenhum atendimento`}</span><span class="cv">${u?esc(money(u.valor)):""}</span><svg class="i" aria-hidden="true"><use href="#i-go"/></svg></button>`}).join("");
+   return`<button type="button" class="cr" data-id="${esc(id)}"><span class="cn"><b>${esc(p.nome||"Sem nome")}</b><small>${p.dentista?`<span class="tgd">${esc(dentNome(p.dentista))}</span> `:""}${esc(p.cpf?"CPF "+p.cpf:"Sem CPF")}${p.fone?" · "+esc(p.fone):""}</small>${p.retorno?`<span class="tagr ${RET.dias(p.retorno)<0?"late":""}">Retorno: ${esc(RET.rotulo(p.retorno))}</span>`:""}${aFazer(p)?`<span class="tago">Plano: ${esc(money(aFazer(p)))} a fazer</span>`:""}${pend(p)?`<span class="tagp">${pend(p)===1?"1 não enviado ao contador":pend(p)+" não enviados ao contador"}</span>`:""}</span><span class="cl">${u?`<small>${esc(brData(u.data))}</small>${esc(u.tratamento||"Sem tratamento anotado")}`:`<small>—</small>Nenhum atendimento`}</span><span class="cv">${u?esc(money(u.valor)):""}</span><svg class="i" aria-hidden="true"><use href="#i-go"/></svg></button>`}).join("");
   box.querySelectorAll(".cr").forEach(b=>b.onclick=()=>abrir(b.dataset.id));
  }
 
@@ -4168,7 +4178,7 @@ const CAD=(()=>{
   const f=S.form,p=P.map.get(S.open)||{};
   S.ext={};(f.atend||[]).forEach(a=>{S.ext[a.id]=atToExt(a)});S.recAid="";S.edRec=null;
   g("cad-list").hidden=true;g("cad-ed").hidden=false;
-  g("ed-h").textContent=f.nome||"Sem nome";g("ed-meta").textContent=(p.criado?"Cadastrado em "+brStamp(p.criado):"")+(p.atual?" · alterado em "+brStamp(p.atual):"");
+  g("ed-h").textContent=f.nome||"Sem nome";g("ed-meta").textContent=(p.dentista?dentNome(p.dentista)+" · ":"")+(p.criado?"Cadastrado em "+brStamp(p.criado):"")+(p.atual?" · alterado em "+brStamp(p.atual):"");
   const ed=g("pt-dados");
   ed.innerHTML=`<div id="ed-remote" class="al warn" hidden></div>
   <div class="pgrid"><div>
@@ -4177,6 +4187,7 @@ const CAD=(()=>{
      <div class="full"><label for="ed-nome">Nome</label><input type="text" id="ed-nome" autocomplete="off" value="${esc(f.nome||"")}"></div>
      <div><label for="ed-cpf">CPF</label><input type="text" id="ed-cpf" inputmode="numeric" autocomplete="off" value="${esc(f.cpf||"")}"><div class="ph" id="ed-cpfHint"></div></div>
      <div><label for="ed-fone">WhatsApp</label><input type="tel" id="ed-fone" inputmode="tel" autocomplete="off" value="${esc(f.fone||"")}"></div>
+     <div><label for="ed-dent">Dentista</label>${dentSel("ed-dent",f.dentista||"")}</div>
      <div class="full"><label for="ed-endereco">Endereço</label><input type="text" id="ed-endereco" autocomplete="off" value="${esc(f.endereco||"")}"></div>
     </div>
    </section>
@@ -4196,6 +4207,7 @@ const CAD=(()=>{
   <div id="ed-conf" class="al" hidden></div>
   <p class="ph" id="ed-st" role="status"></p>`;
   const mark=S.mark=()=>{S.dirty=true;g("ed-save").disabled=false;g("ed-undo").disabled=false;g("ed-st").textContent="";upd()};
+  g("ed-dent").addEventListener("change",()=>mark());
   ["nome","cpf","fone","endereco"].forEach(k=>g("ed-"+k).addEventListener("input",()=>{mark();if(S.edRec&&S.recAid)S.edRec.refresh()}));
   g("ed-ret").value=f.retorno||"";g("ed-retm").value=f.retMotivo||"";
   const rl=RET.ligar("ed",()=>{const at=lerForm().atend.map(a=>a.data).filter(Boolean).sort();return at.pop()||hojeISO()},()=>{mark()});rl.lbl();
@@ -4237,7 +4249,7 @@ const CAD=(()=>{
  function flash(t){const s=g("cad-state");s.hidden=false;s.className="al ok";s.textContent=t;setTimeout(()=>{if(s.textContent===t)renderList()},4000)}
  function lerForm(){
   const at=[...g("ed-at").querySelectorAll(".atr")].map(r=>{const v=r.querySelector('[data-k="valor"]').value.trim();return Object.assign({id:r.dataset.aid,data:r.querySelector('[data-k="data"]').value,tratamento:r.querySelector('[data-k="tratamento"]').value.trim(),valor:v?PAC.parseValor(v):null,_v:v},extToAt(Object.assign(REC.vazio(),S.ext[r.dataset.aid]||{},{env:r.querySelector('[data-k="env"]').checked?((S.ext[r.dataset.aid]||{}).env||hojeISO()):"",nf:r.querySelector('[data-k="nf"]').checked})))});
-  return{nome:g("ed-nome").value.trim(),cpf:g("ed-cpf").value.trim(),fone:g("ed-fone").value.trim(),endereco:g("ed-endereco").value.trim(),atend:at,retorno:g("ed-ret")?g("ed-ret").value:"",retMotivo:g("ed-retm")?g("ed-retm").value.trim():""};
+  return{nome:g("ed-nome").value.trim(),cpf:g("ed-cpf").value.trim(),fone:g("ed-fone").value.trim(),endereco:g("ed-endereco").value.trim(),dentista:g("ed-dent")?g("ed-dent").value:"",atend:at,retorno:g("ed-ret")?g("ed-ret").value:"",retMotivo:g("ed-retm")?g("ed-retm").value.trim():""};
  }
  function upd(){
   const f=lerForm();g("ed-h").textContent=f.nome||"Sem nome";
@@ -4259,7 +4271,7 @@ const CAD=(()=>{
   const ruim=f.atend.findIndex(a=>a._v&&a.valor==null);
   if(ruim>=0){st.textContent="O valor do atendimento "+(ruim+1)+" não é um número. Use, por exemplo, 450 ou 1.250,50.";st.className="ph bad";return false}
   const old=P.map.get(S.open)||S.form||{};
-  const body=Object.assign(JSON.parse(JSON.stringify(old)),{nome:PAC.nomeProprio(f.nome),cpf:d.length===11?PAC.fmtCPF(d):f.cpf,cpfd:d.length===11?d:"",endereco:f.endereco,fone:f.fone,
+  const body=Object.assign(JSON.parse(JSON.stringify(old)),{nome:PAC.nomeProprio(f.nome),cpf:d.length===11?PAC.fmtCPF(d):f.cpf,cpfd:d.length===11?d:"",endereco:f.endereco,fone:f.fone,dentista:f.dentista,
    atend:f.atend.map(({_v,...a})=>a),retorno:f.retorno,retMotivo:f.retMotivo,criado:old.criado||new Date().toISOString(),atual:new Date().toISOString()});
   st.textContent="Salvando…";st.className="ph";g("ed-save").disabled=true;
   try{await write(P.db.doc("pacientes/"+S.open),body);S.dirty=false;S.form=JSON.parse(JSON.stringify(body));S.remote="";g("ed-remote").hidden=true;g("ed-undo").disabled=true;g("ed-conf").hidden=true;
@@ -4272,7 +4284,7 @@ const CAD=(()=>{
   const p=P.map.get(S.open);
   if(!p){if(P.ready){fechar();flash("Este cadastro foi excluído.")}return}
   PRT.remote(p);
-  const DK=["nome","cpf","cpfd","endereco","fone","atend","retorno","retMotivo"],dd=o=>canon(Object.fromEntries(DK.map(k=>[k,o&&o[k]!==undefined?o[k]:null])));
+  const DK=["nome","cpf","cpfd","endereco","fone","dentista","atend","retorno","retMotivo"],dd=o=>canon(Object.fromEntries(DK.map(k=>[k,o&&o[k]!==undefined?o[k]:null])));
   if(dd(p)===dd(S.form))return;
   const foco=document.activeElement&&g("pt-dados")&&g("pt-dados").contains(document.activeElement);
   if(!S.dirty&&!foco){S.form=JSON.parse(JSON.stringify(p));edRender()}
@@ -4283,6 +4295,7 @@ const CAD=(()=>{
  function initList(){
   g("cad-busca").addEventListener("input",e=>{S.busca=e.target.value;renderList()});
   g("cad-ord").addEventListener("change",e=>{S.ord=e.target.value;renderList()});
+  g("cad-dent").addEventListener("change",e=>{S.dent=e.target.value;renderList()});
   g("cad-novo").onclick=()=>showPage("pac");
  }
  let iniciado=false;
@@ -4352,9 +4365,9 @@ const RES=(()=>{
  /* ----- planilha ----- */
  function tabelas(mes,lista){
   const L=(lista||linhas().filter(x=>!mes||x.dia.slice(0,7)===mes)).slice().sort((a,b)=>String(a.dia||"").localeCompare(String(b.dia||"")));
-  const A=L.map(x=>({"Data do atendimento":br(x.a.data),"Data do pagamento":br(x.a.pago||x.a.data),"Paciente":x.p.nome||"","CPF do paciente":x.p.cpf||"","Endereço":x.p.endereco||"","WhatsApp":x.p.fone||"","Tratamento":x.a.tratamento||"","Valor (R$)":typeof x.a.valor==="number"?x.a.valor:"","Forma de pagamento":x.a.forma||"","Quem pagou":x.a.pagador?x.a.pagador.nome||"":(x.p.nome||""),"CPF de quem pagou":x.a.pagador?x.a.pagador.cpf||"":(x.p.cpf||""),"Enviado ao contador":x.a.env?br(x.a.env):"Não","Nota fiscal emitida":(x.a.nf||x.a.recibo)?"Sim":"Não"}));
+  const A=L.map(x=>({"Data do atendimento":br(x.a.data),"Data do pagamento":br(x.a.pago||x.a.data),"Paciente":x.p.nome||"","Dentista":dentNome(x.p.dentista),"CPF do paciente":x.p.cpf||"","Endereço":x.p.endereco||"","WhatsApp":x.p.fone||"","Tratamento":x.a.tratamento||"","Valor (R$)":typeof x.a.valor==="number"?x.a.valor:"","Forma de pagamento":x.a.forma||"","Quem pagou":x.a.pagador?x.a.pagador.nome||"":(x.p.nome||""),"CPF de quem pagou":x.a.pagador?x.a.pagador.cpf||"":(x.p.cpf||""),"Enviado ao contador":x.a.env?br(x.a.env):"Não","Nota fiscal emitida":(x.a.nf||x.a.recibo)?"Sim":"Não"}));
   const ids=(mes||lista)?new Set(L.map(x=>x.id)):null;
-  const Pc=[...CAD.state.map].filter(([id])=>!ids||ids.has(id)).map(([id,p])=>{const at=p.atend||[],u=at.map(a=>a.data||"").sort().pop()||"";return{"Nome":p.nome||"","CPF":p.cpf||"","WhatsApp":p.fone||"","Endereço":p.endereco||"","Atendimentos":at.length,"Total (R$)":at.reduce((s,a)=>s+(typeof a.valor==="number"?a.valor:0),0),"Último atendimento":br(u),"Não enviados ao contador":at.filter(a=>typeof a.valor==="number"&&a.valor>0&&!a.env).length,"Cadastrado em":brs(p.criado)}}).sort((a,b)=>a.Nome.localeCompare(b.Nome,"pt-BR"));
+  const Pc=[...CAD.state.map].filter(([id])=>!ids||ids.has(id)).map(([id,p])=>{const at=p.atend||[],u=at.map(a=>a.data||"").sort().pop()||"";return{"Nome":p.nome||"","Dentista":dentNome(p.dentista),"CPF":p.cpf||"","WhatsApp":p.fone||"","Endereço":p.endereco||"","Atendimentos":at.length,"Total (R$)":at.reduce((s,a)=>s+(typeof a.valor==="number"?a.valor:0),0),"Último atendimento":br(u),"Não enviados ao contador":at.filter(a=>typeof a.valor==="number"&&a.valor>0&&!a.env).length,"Cadastrado em":brs(p.criado)}}).sort((a,b)=>a.Nome.localeCompare(b.Nome,"pt-BR"));
   return{A,Pc};
  }
  let xl=null;
@@ -5528,7 +5541,7 @@ const ODO=(()=>{
   const b=g("odo-pbar");
   let h=es?`<div class="al ${es[0]||""}" style="margin:0">${esc(es[1])}</div>`:"";
   if(S.pid){
-   h+=`<div class="obh"><div class="obw"><span class="ey">Paciente</span><b>${esc(p&&p.nome||"Carregando…")}</b><small>${esc([p&&p.cpf?"CPF "+p.cpf:"",p&&p.fone||""].filter(Boolean).join(" · "))}</small></div>
+   h+=`<div class="obh"><div class="obw"><span class="ey">Paciente</span><b>${esc(p&&p.nome||"Carregando…")}</b><small>${esc([p&&p.dentista?dentNome(p.dentista):"",p&&p.cpf?"CPF "+p.cpf:"",p&&p.fone||""].filter(Boolean).join(" · "))}</small></div>
     <div class="obbt"><button type="button" class="btn sec rbtn" id="ob-ficha">Ficha completa</button><button type="button" class="btn sec rbtn" id="ob-troca">Outro paciente</button><button type="button" class="btn sec rbtn" id="ob-novo0">Novo odontograma sem paciente</button></div></div>`;
   }else{
    h+=`<div class="obh"><div class="obw rasc"><span class="ey">Paciente</span><b>Sem paciente ainda</b><small>Pode marcar à vontade. Fica guardado como rascunho até você escolher o paciente.</small></div>
@@ -5543,6 +5556,7 @@ const ODO=(()=>{
     <div class="full"><label for="ob-nome">Nome</label><input type="text" id="ob-nome" autocomplete="off" value="${esc(f.nome)}"></div>
     <div><label for="ob-cpf">CPF</label><input type="text" id="ob-cpf" inputmode="numeric" autocomplete="off" value="${esc(f.cpf)}"></div>
     <div><label for="ob-fone">WhatsApp</label><input type="tel" id="ob-fone" inputmode="tel" autocomplete="off" value="${esc(f.fone)}"></div>
+    <div><label for="ob-dent">Dentista</label>${dentSel("ob-dent",f.dent!==undefined?f.dent:DENT_ULT)}</div>
     <div class="full"><label for="ob-end">Endereço</label><input type="text" id="ob-end" autocomplete="off" value="${esc(f.endereco)}"></div></div>
     ${S.dup?`<div class="al warn"><b>Este CPF já está salvo, no cadastro de ${esc((CAD.state.map.get(S.dup)||{}).nome||"paciente sem nome")}.</b><div class="prow"><button type="button" class="btn rbtn" id="ob-usadup">Usar esse cadastro</button></div></div>`:""}
     <div class="prow"><button type="button" class="btn" id="ob-salva"${S.ocupado?" disabled":""}><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Salvar paciente com este odontograma</button><button type="button" class="btn sec" id="ob-fecha">Cancelar</button></div>
@@ -5570,6 +5584,7 @@ const ODO=(()=>{
   on("ob-usadup",()=>{const id=S.dup;S.dup=null;S.modo="";escolher(id)});
   on("ob-salva",novo);
   ["nome","cpf","fone","end"].forEach(k=>{const e=g("ob-"+k);if(e)e.oninput=()=>{S.form[k==="end"?"endereco":k]=e.value;if(S.dup){S.dup=null;render();const n=g("ob-"+k);n.focus();try{n.setSelectionRange(n.value.length,n.value.length)}catch(x){}}}});
+  const dn=g("ob-dent");if(dn)dn.onchange=()=>{S.form.dent=dn.value;dentLembra(dn.value)};
   const cpf=g("ob-cpf");if(cpf)cpf.onblur=()=>{const v=cpf.value.trim();if(v){cpf.value=PAC.fmtCPF(v);S.form.cpf=cpf.value}};
   const fo=g("ob-fone");if(fo)fo.onblur=()=>{const v=fo.value.trim();if(v){fo.value=PAC.fmtFone(v);S.form.fone=fo.value}};
   const bu=g("ob-busca");if(bu){bu.oninput=()=>{S.busca=bu.value;resultados()};bu.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const f=g("ob-res").querySelector("[data-id]");if(f)f.click()}}}
@@ -5620,12 +5635,12 @@ const ODO=(()=>{
   if(!CAD.state.db){msg(CAD.errMsg({code:"not_granted"}),"bad");render();return}
   S.ocupado=true;msg("Salvando…","");render();
   await esperar();const d=PRS.dados(),now=new Date().toISOString();
-  const body={nome,cpf:cpfd.length===11?PAC.fmtCPF(cpfd):"",cpfd:cpfd.length===11?cpfd:"",endereco:String(f.endereco||"").trim(),fone:String(f.fone||"").trim()?PAC.fmtFone(f.fone):"",atend:[],retorno:"",retMotivo:"",odonto:d.odonto,plano:d.plano,criado:now,atual:now};
+  const body={nome,cpf:cpfd.length===11?PAC.fmtCPF(cpfd):"",cpfd:cpfd.length===11?cpfd:"",endereco:String(f.endereco||"").trim(),fone:String(f.fone||"").trim()?PAC.fmtFone(f.fone):"",dentista:(g("ob-dent")&&g("ob-dent").value)||"",atend:[],retorno:"",retMotivo:"",odonto:d.odonto,plano:d.plano,criado:now,atual:now};
   try{
    const ref=CAD.state.db.collection("pacientes").doc();
    await CAD.gravarPaciente(ref.id,body);
    await gravarEvol(ref.id,d.evp);await apagaRasc();
-   S.pid=ref.id;S.visto=false;S.modo="";S.ocupado=false;S.form={nome:"",cpf:"",fone:"",endereco:""};
+   S.pid=ref.id;S.visto=false;S.modo="";S.ocupado=false;S.form={nome:"",cpf:"",fone:"",endereco:""};delete S.form.dent;
    msg("Cadastro de "+nome+" salvo com este odontograma. Ele também aparece em Pacientes salvos.");
    montar(true,body);render();
   }catch(e){S.ocupado=false;PRS.carregarRasc(Object.assign({},d));msg(CAD.errMsg(e),"bad");render()}
@@ -5732,9 +5747,11 @@ const ANM=(()=>{
   if(g("anm-nome"))return;
   f.innerHTML=`<div class="pf"><div class="full"><label for="anm-nome">Nome</label><input type="text" id="anm-nome" autocomplete="off"></div>
    <div><label for="anm-cpf">CPF (opcional)</label><input type="text" id="anm-cpf" inputmode="numeric" autocomplete="off"></div>
-   <div><label for="anm-fone">WhatsApp (opcional)</label><input type="tel" id="anm-fone" inputmode="tel" autocomplete="off"></div></div>
+   <div><label for="anm-fone">WhatsApp (opcional)</label><input type="tel" id="anm-fone" inputmode="tel" autocomplete="off"></div>
+   <div><label for="anm-dent">Dentista</label>${dentSel("anm-dent",DENT_ULT)}</div></div>
    <div class="prow"><button type="button" class="btn" id="anm-ok">Cadastrar e abrir a anamnese</button><button type="button" class="btn sec" id="anm-no">Cancelar</button></div>
    <p class="ph" id="anm-st" role="status"></p>`;
+  g("anm-dent").onchange=e=>dentLembra(e.target.value);
   g("anm-no").onclick=()=>{S.novo=false;form()};
   g("anm-ok").onclick=salvar;
   g("anm-cpf").onblur=e=>{if(e.target.value.trim())e.target.value=PAC.fmtCPF(e.target.value)};
@@ -5749,7 +5766,7 @@ const ANM=(()=>{
   S.ocup=true;st.textContent="Salvando…";st.className="ph";
   const now=new Date().toISOString(),fone=g("anm-fone").value.trim();
   try{const ref=CAD.state.db.collection("pacientes").doc();
-   await CAD.gravarPaciente(ref.id,{nome,cpf:cpfd.length===11?PAC.fmtCPF(cpfd):"",cpfd:cpfd.length===11?cpfd:"",endereco:"",fone:fone?PAC.fmtFone(fone):"",atend:[],retorno:"",retMotivo:"",criado:now,atual:now});
+   await CAD.gravarPaciente(ref.id,{nome,cpf:cpfd.length===11?PAC.fmtCPF(cpfd):"",cpfd:cpfd.length===11?cpfd:"",endereco:"",fone:fone?PAC.fmtFone(fone):"",dentista:g("anm-dent").value,atend:[],retorno:"",retMotivo:"",criado:now,atual:now});
    S.ocup=false;S.novo=false;form();
    const espera=Date.now();const vai=()=>{if(CAD.state.map.has(ref.id)||Date.now()-espera>4000)abrir(ref.id);else setTimeout(vai,120)};vai();
   }catch(e){S.ocup=false;st.textContent=CAD.errMsg(e);st.className="ph bad"}
@@ -5763,7 +5780,7 @@ const ANM=(()=>{
   L.sort((a,b)=>String(b[1].atual||"").localeCompare(String(a[1].atual||"")));
   const n=L.length;L=L.slice(0,30);
   box.innerHTML=L.length?L.map(([id,p])=>{const a=p.anamnese,al=a?anamAlertas(a).length:0;
-   return`<button type="button" class="anmr" data-id="${esc(id)}"><span><b>${esc(p.nome||"Sem nome")}</b><small>${esc(p.cpf?"CPF "+p.cpf:"Sem CPF")}</small></span><span class="anmt">${a&&a.data?`<span class="tg">Anamnese de ${esc(brD(a.data))}</span>`:`<span class="tg tgv">Sem anamnese</span>`}${al?`<span class="tg tga">${al===1?"1 alerta":al+" alertas"}</span>`:""}</span><svg class="i" aria-hidden="true"><use href="#i-go"/></svg></button>`}).join("")+(n>30?`<p class="ph">Mostrando 30 de ${n}. Busque pelo nome para achar.</p>`:"")
+   return`<button type="button" class="anmr" data-id="${esc(id)}"><span><b>${esc(p.nome||"Sem nome")}</b><small>${p.dentista?`<span class="tgd">${esc(dentNome(p.dentista))}</span> `:""}${esc(p.cpf?"CPF "+p.cpf:"Sem CPF")}</small></span><span class="anmt">${a&&a.data?`<span class="tg">Anamnese de ${esc(brD(a.data))}</span>`:`<span class="tg tgv">Sem anamnese</span>`}${al?`<span class="tg tga">${al===1?"1 alerta":al+" alertas"}</span>`:""}</span><svg class="i" aria-hidden="true"><use href="#i-go"/></svg></button>`}).join("")+(n>30?`<p class="ph">Mostrando 30 de ${n}. Busque pelo nome para achar.</p>`:"")
    :`<p class="hint" style="margin:8px 0">${CAD.state.map.size?"Nenhum paciente encontrado.":"Nenhum paciente salvo ainda. Use Novo paciente."}</p>`;
   box.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>abrir(b.dataset.id));
  }
