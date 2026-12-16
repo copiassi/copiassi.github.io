@@ -136,7 +136,7 @@ html.fbtrava,html.fbtrava body{overflow:hidden}
 </style>
 </head><body>
 <title>Centro Odontológico Piassi</title>
-<meta name="claude:search" content="Sistema interno de um consultório odontológico, em tons claros de bege acinzentado. Na área clínica, monta rascunhos de receita por procedimento com doses por peso, orientações pós-operatórias, atestados e termos, verificador de interações e sedação oral com benzodiazepínicos, com base no livro Terapêutica medicamentosa em odontologia. Numa área administrativa separada, anota nome, CPF, endereço, tratamento e valor do atendimento monta a mensagem para o WhatsApp e guarda um cadastro de pacientes para buscar e editar.">
+<meta name="claude:search" content="Sistema interno de um consultório odontológico, em tons claros de bege com áreas em azul-petróleo e terracota. Na área clínica, monta receitas por procedimento, orientações pós-operatórias, atestados, interações e sedação oral. No consultório, tem agenda dos dois dentistas por dia e semana, anotador de atendimentos por voz, odontograma, anamnese, fichas de pacientes, dados para o contador, resumo financeiro e cópia de segurança. Um comando de voz navega pelo site e responde falando.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -674,6 +674,235 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
 @media (max-width:600px){.anmr{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.anmr>svg{grid-column:2;grid-row:1/span 2}.anmt{grid-column:1;justify-content:flex-start}}
 .tgd{display:inline-block;font-size:11.5px;font-weight:600;padding:0 7px;border-radius:999px;background:var(--consbg);color:var(--consd);margin-right:4px}
 .cadbar select{width:auto}
+
+/* ---------- agenda ---------- */
+.aghead{margin-bottom:14px}
+.agbar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:0 0 14px}
+.agnav{display:flex;align-items:center;gap:8px;min-width:0}
+.aglab{min-width:0}.aglab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.agsegs{display:flex;gap:8px;flex-wrap:wrap}
+.aglay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.agmain{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:clip}
+.agside{min-width:0;display:grid;gap:0}
+.agside .card{margin-bottom:12px}
+.agcard h2{font-size:18px;margin:0}
+.agcard .odh{margin-bottom:4px}
+.agscroll.sem{overflow-x:auto;border-radius:18px}
+.aggrid{display:grid;grid-template-columns:50px repeat(var(--n),minmax(0,1fr))}
+.aggrid.sem.dois{min-width:760px}
+.agcorner{background:var(--card);border-bottom:1px solid var(--line);border-radius:18px 0 0 0;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.agch,.agdh{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);border-left:1px solid var(--line);min-width:0}
+.agch{display:flex;align-items:center;gap:8px;padding:10px 12px;flex-wrap:wrap}
+.agch b{font:600 16px/1.2 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.agch small{color:var(--mute);font-size:13px;flex-basis:100%;padding-left:32px;margin-top:-4px}
+.agch.sm{padding:5px 6px;justify-content:center;gap:5px}
+.agch.sm b{font:600 12.5px var(--sans)}
+.aggrid.dois .agdh{border-bottom:0}
+.agdh{display:grid;justify-items:center;gap:0;padding:8px 4px;border-top:0;border-right:0;font:inherit;color:var(--ink);cursor:pointer;text-align:center}
+.agdh b{font:600 15px/1.2 var(--disp)}.agdh small{font-size:12px;color:var(--mute)}
+.agdh:hover b{color:var(--consd)}
+.agdh.hj b{color:#fff;background:var(--cons);border-radius:999px;padding:1px 10px}
+.agdot{width:24px;height:24px;border-radius:50%;background:var(--char);color:var(--charl);display:inline-grid;place-items:center;font:700 12px var(--sans);flex:none}
+.agch.sm .agdot{width:18px;height:18px;font-size:10px}
+.aghrs{position:relative}
+.aghrs span{position:absolute;right:8px;transform:translateY(-50%);font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;background:var(--card);padding:0 2px}
+.aghrs span:first-child{transform:translateY(2px)}
+.agcol{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(135deg,#ede8e0 0 6px,#f3efe9 6px 12px);min-width:0}
+.agcol::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% var(--hr);pointer-events:none;z-index:1;opacity:.85}
+.agwk{position:absolute;left:0;right:0;background:var(--card)}
+.agfree{position:absolute;left:3px;right:3px;border:0;border-radius:8px;background:transparent;color:transparent;font:500 12px var(--sans);text-align:left;padding:2px 8px;cursor:pointer;z-index:2}
+.agfree:hover,.agfree:focus-visible{background:var(--consbg);color:var(--consd)}
+@media (pointer:coarse){.agfree span{color:#c9c0b4}}
+.agblq{position:absolute;left:0;right:0;z-index:2;background:repeating-linear-gradient(135deg,rgba(161,55,45,.07) 0 6px,rgba(161,55,45,.14) 6px 12px);display:flex;justify-content:center;align-items:flex-start;padding-top:4px;pointer-events:none}
+.agblq span{font-size:12px;font-weight:600;color:var(--bad);background:var(--card);padding:0 8px;border-radius:999px;max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.agnow{position:absolute;left:0;right:0;height:2px;background:var(--bad);z-index:4;pointer-events:none}
+.agnow::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--bad)}
+.agev{position:absolute;z-index:3;display:flex;flex-direction:column;gap:1px;text-align:left;padding:4px 7px 4px 8px;border:0;border-left:4px solid var(--c);border-radius:9px;background:var(--cbg);color:var(--ink);font:500 13px/1.25 var(--sans);overflow:hidden;cursor:pointer;box-shadow:0 1px 2px rgba(40,30,20,.14)}
+.agev:hover{box-shadow:0 4px 12px -4px rgba(40,30,20,.4);z-index:4}
+.agl1{display:flex;align-items:center;gap:5px;min-width:0}
+.agl1 b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.agh{font-variant-numeric:tabular-nums;color:var(--ct);font-weight:600;font-size:12px;flex:none}
+.agl2{font-size:12px;color:var(--ct);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agev.curto{padding-block:2px;justify-content:center}.agev.curto .agl2{display:none}
+svg.agal{width:15px;height:15px;color:var(--bad);stroke-width:2.2;flex:none}
+.agst{position:absolute;right:4px;top:3px;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:999px;background:var(--card);color:var(--mute);line-height:1.6}
+.agev.curto .agst{display:none}
+.aggrid.sem .agh{display:none}
+.aggrid.sem .agst{top:auto;bottom:3px;font-size:10px}
+.agdet .tgd{font-size:13px;padding:3px 10px;margin:0}
+.agev.st-ch,.agli.st-ch{box-shadow:inset 0 0 0 2px var(--ok)}
+.st-ch .agst{background:var(--ok);color:#fff}
+.agev.st-at,.agli.st-at{opacity:.62}
+.st-at .agst{background:var(--acbg);color:var(--acd)}
+.agev.st-fa{background:repeating-linear-gradient(135deg,var(--cbg) 0 6px,var(--card) 6px 12px)}
+.st-fa .agst{background:var(--bad);color:#fff}
+.agev.st-fa b,.agli.st-fa b,.agev.st-de b,.agli.st-de b{text-decoration:line-through}
+.agev.st-de,.agli.st-de{opacity:.45;border-left-style:dashed}
+.st-de .agst{background:var(--warnbg);color:var(--warn)}
+/* celular: semana em lista */
+.agls{padding:10px}
+.agld{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;background:var(--field)}
+.agld.hj{border-color:var(--cons);box-shadow:0 0 0 1px var(--cons)}
+.agldh{display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;background:var(--soft);border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.agldh b{flex:1;font:600 15.5px var(--disp)}.agldh small{color:var(--mute);font-size:13px}
+.agldh svg.i{width:18px;height:18px;color:var(--mute)}
+.agli{position:relative;display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;border:0;border-top:1px solid var(--line);border-left:4px solid var(--c);background:var(--field);font:inherit;color:var(--ink);cursor:pointer}
+.agli .agt{display:grid;font-weight:600;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.2}.agli .agt small{font-weight:400;color:var(--mute);font-size:12.5px}
+.agli .agn{display:grid;min-width:0}.agli .agn b{display:flex;align-items:center;gap:5px;overflow-wrap:anywhere}.agli .agn small{color:var(--mute);font-size:13px}
+.agli .agst{position:static}
+/* lado */
+.agesp{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.agesp>span:first-child{display:grid;min-width:0}
+.agesp small{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.agesp small.late{color:var(--bad);font-weight:600}.agesp small.okt{color:var(--ok);font-weight:600}
+.agespb{display:flex;gap:6px;align-items:center;flex:none}
+.agtools{display:grid;gap:8px;margin-top:6px}
+.agtools .btn{justify-content:flex-start}
+.agleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:14px;font-size:13px;color:var(--mute)}
+.agleg span{display:inline-flex;align-items:center;gap:6px}
+.agleg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+/* janela */
+.sheet{position:fixed;inset:0;z-index:60;display:grid;align-items:end;justify-items:center}
+.sheet[hidden]{display:none!important}
+.shbg{position:absolute;inset:0;background:rgba(30,26,22,.45);animation:shf .18s ease-out}
+.shp{position:relative;width:min(560px,100%);max-height:94%;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(30,26,22,.28);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));animation:shu .22s ease-out}
+.shp.larga{width:min(780px,100%)}
+@keyframes shu{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes shf{from{opacity:0}to{opacity:1}}
+@media (min-width:700px){.sheet{align-items:center;padding:24px}.shp{border-radius:22px;max-height:calc(100vh - 48px)}}
+html.shopen{overflow:hidden}
+.shh{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px max(20px,env(safe-area-inset-left,0px)) 12px;background:var(--card);border-bottom:1px solid var(--line);border-top:6px solid var(--c,var(--cons))}
+.shh h2{margin:0;font-size:22px;outline:none}.shh p{margin:3px 0 0;color:var(--mute);font-size:14.5px}
+.shb{padding:14px max(20px,env(safe-area-inset-left,0px)) 4px max(20px,env(safe-area-inset-right,0px))}
+.agdet{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.agdet .tgd,.agdet .tg{margin:0}
+.agtp{display:inline-flex;align-items:center;padding:3px 11px;border-radius:999px;background:var(--cbg);color:var(--ink);border:1px solid var(--c);font-weight:600;font-size:13.5px}
+.agtel{margin:8px 0 0}.agobs{margin:8px 0 0;background:var(--soft);border-radius:12px;padding:10px 12px}
+.agsts{display:flex;flex-wrap:wrap;gap:6px}
+.agsts button{min-height:42px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--field);font:500 14.5px var(--sans);color:var(--mute);cursor:pointer}
+.agsts button[aria-checked="true"]{color:#fff;font-weight:600}
+.agsts .ags-ag[aria-checked="true"]{background:var(--char);border-color:var(--char)}
+.agsts .ags-ch[aria-checked="true"]{background:var(--ok);border-color:var(--ok)}
+.agsts .ags-at[aria-checked="true"]{background:var(--ac);border-color:var(--ac)}
+.agsts .ags-fa[aria-checked="true"]{background:var(--bad);border-color:var(--bad)}
+.agsts .ags-de[aria-checked="true"]{background:var(--warn);border-color:var(--warn)}
+.agdbt{margin-top:16px}
+.agf .plab{margin-top:4px}
+.agseg{display:flex;width:100%}.agseg button{flex:1 1 0}
+.agpac{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:4px}
+.agpac>span{display:grid;min-width:0}.agpac small{color:var(--mute);font-size:13px}
+.ajr{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1.25fr);gap:6px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ajt{display:flex;align-items:center;gap:6px;min-width:0}.ajt input[type=time]{margin:0;min-width:0;flex:1 1 0;padding-inline:8px}
+.ajt>span{color:var(--mute);font-size:13px}
+.chk.sm{font-size:13px;margin:0;font-weight:500;color:var(--mute);gap:6px}.chk.sm input{width:16px;height:16px;margin-top:2px}
+.ajr .chk{margin:0}
+.ajtp{display:grid;grid-template-columns:46px minmax(0,1fr) 8.5em 44px;gap:8px;margin:6px 0;align-items:center}
+.ajtp input,.ajtp select{margin:0}
+input[type=color]{width:46px;height:44px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--field);cursor:pointer}
+.agfal{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.agfl{width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;padding:10px 2px}
+.agfl:hover b{color:var(--consd)}
+.agstt{font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.agstt.st-ch{background:var(--okbg);color:var(--ok)}.agstt.st-at{background:var(--acbg);color:var(--acd)}.agstt.st-fa{background:var(--badbg);color:var(--bad)}.agstt.st-de{background:var(--warnbg);color:var(--warn)}
+#ed-cons h3{margin:12px 0 0}
+/* início: agenda de hoje */
+.hage{margin-top:22px}
+.hage .hreth{align-items:center}
+.hagr{display:grid;grid-template-columns:auto minmax(0,1fr) auto 20px;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 2px;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--ink);cursor:pointer}
+.hagr:hover b{color:var(--consd)}
+.hagr .agdot{width:34px;height:34px;font-size:15px;background:var(--consbg);color:var(--consd)}
+.hagt{display:grid;min-width:0}.hagt b{font-weight:600}.hagt small{color:var(--mute);font-size:13.5px}
+.hagp{display:grid;text-align:right}.hagp small{color:var(--mute);font-size:12.5px}.hagp b{font-variant-numeric:tabular-nums;font-size:14.5px}
+.hagr>svg.i{width:18px;height:18px;color:var(--mute)}
+@media (max-width:1000px){.aglay{grid-template-columns:minmax(0,1fr)}.agside{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px}}
+@media (max-width:699px){
+ .agbar{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+ .agnav>.xbtn{flex:none}.agnav #age-hoje{flex:none;padding-inline:10px}
+ .agnav .aglab{flex:1 1 auto;justify-content:center}
+ .agsegs{display:grid;grid-template-columns:minmax(0,1fr)}
+ .agsegs .seg{width:100%}.agsegs .seg button{flex:1 1 0;padding-inline:8px}
+ #age-dent{min-width:0}
+ .agch{padding:8px 8px}.agch b{font-size:14.5px}.agch small{padding-left:0;margin-top:0}
+ .aggrid{grid-template-columns:42px repeat(var(--n),minmax(0,1fr))}
+ .aghrs span{right:4px;font-size:11.5px}
+ .agev{font-size:12.5px;padding-inline:6px 5px}
+ .agst{top:auto;bottom:3px;font-size:10px}
+ .agside{grid-template-columns:minmax(0,1fr)}
+ .ajr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ajr>.chk{grid-column:1/-1}
+ .ajtp{grid-template-columns:46px minmax(0,1fr) 44px}.ajtp select{grid-column:2/4}
+ .hagr{grid-template-columns:auto minmax(0,1fr) 18px}.hagp{grid-column:2;grid-row:2;text-align:left;display:flex;gap:6px;align-items:baseline}
+ .hagr>svg.i{grid-column:3;grid-row:1/span 2}
+}
+
+/* celular: aba "Mais" com Anamnese, Contador e Resumo */
+#tab-mais{display:none}
+.admbar{position:relative}
+.maism{position:absolute;right:0;top:100%;z-index:30;display:grid;min-width:210px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px -12px rgba(30,24,18,.45);padding:6px;margin-top:2px}
+.maism[hidden]{display:none}
+.maism button{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border:0;border-radius:10px;background:none;font:500 16px var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.maism button:hover,.maism button[aria-current="page"]{background:var(--consbg);color:var(--consd)}
+.maism svg.i{width:20px;height:20px}
+@media (max-width:600px){#tab-mais{display:flex}#tab-ctd,#tab-res{display:none!important}}
+
+/* ---------- comando de voz ---------- */
+.vzfab{position:fixed;z-index:50;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 18px 10px 14px;border:0;border-radius:999px;background:var(--char);color:var(--charl);font:600 15px var(--sans);cursor:pointer;box-shadow:0 10px 26px -8px rgba(30,24,18,.55),0 0 0 3px rgba(255,255,255,.5)}
+.vzfab:hover{background:#1d1b18}
+.vzfab svg.i{width:22px;height:22px}
+.vzfab.on{background:var(--cons)}
+body.vzaberto .vzfab{display:none}
+body.vzaberto{padding-bottom:var(--vzh,220px)}
+.vzp{position:fixed;z-index:70;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 32px));max-height:min(78vh,640px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 60px -16px rgba(30,24,18,.5);padding:12px 14px 14px;animation:shu .2s ease-out}
+.vzp[hidden]{display:none}
+.vzh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vzst{display:inline-flex;align-items:center;gap:9px;min-width:0;font-size:14.5px}
+.vzst i{width:12px;height:12px;border-radius:50%;background:#b4aa9c;flex:none}
+.vzst.ouvindo i{background:#2e8a55;box-shadow:0 0 0 0 rgba(46,138,85,.55);animation:vzpulse 1.4s infinite}
+.vzst.falando i{background:var(--cli);animation:vzpulse2 .9s infinite}
+.vzst.semmic i{background:var(--bad)}
+.vzst b{font-weight:600}
+@keyframes vzpulse{0%{box-shadow:0 0 0 0 rgba(46,138,85,.55)}70%{box-shadow:0 0 0 10px rgba(46,138,85,0)}100%{box-shadow:0 0 0 0 rgba(46,138,85,0)}}
+@keyframes vzpulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.vzhb{display:flex;gap:4px;flex:none}
+.vzb{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.vzb:hover{color:var(--ink);border-color:#bfb6a8}
+.vzb[aria-pressed="false"]{color:var(--bad)}
+.vzb svg.i{width:20px;height:20px}
+.vzouv{margin:10px 0 0;color:var(--mute);font-size:14.5px;font-style:italic;min-height:1.3em;overflow-wrap:anywhere}
+.vzouv.parc{color:#9a9086}
+.vzres{margin:6px 0 0;font:500 17px/1.45 var(--sans);color:var(--ink);overflow-wrap:anywhere;min-height:1.4em}
+.vzops{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.vzops .btn{justify-content:flex-start;text-align:left;min-height:42px}
+.vzops .btn b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--char);color:var(--charl);font-size:13px;flex:none}
+.vzrow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.vzmic{width:56px;height:56px;border-radius:50%;border:0;background:var(--char);color:var(--charl);display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 6px 16px -6px rgba(30,24,18,.5)}
+.vzmic.on{background:var(--bad)}
+.vzmic svg.i{width:26px;height:26px}
+.vzin{display:flex;gap:6px;flex:1;min-width:0}
+.vzin input{margin:0;min-width:0;flex:1}
+.vzaj{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px;font-size:14px}
+.vzaj ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
+.vzaj li{margin:2px 0}
+.vzaj[hidden]{display:none}
+@media (max-width:600px){
+ .vzfab span{display:none}.vzfab{padding:0;width:58px;height:58px;justify-content:center}
+ .vzp{left:0;right:0;bottom:0;width:100%;border-radius:22px 22px 0 0;border-width:1px 0 0;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px));max-height:70vh}
+}
+@media print{.vzfab,.vzp{display:none!important}}
+
+/* tamanho do texto */
+.fsz{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;flex:none;font:700 17px/1 var(--disp)}
+.fsz span{display:inline-flex;align-items:baseline;gap:1px}.fsz small{font-size:12px}
+.fsz[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+body[data-area="adm"] .fsz{background:transparent;color:var(--charl);border-color:#6b645b}
+body[data-area="adm"] .fsz[aria-pressed="true"]{background:var(--charl);color:var(--char)}
+html.grande body{zoom:1.15}
+@media (max-width:370px){html.grande body{zoom:1.08}}
+@media (max-width:600px){.fsz{width:40px;height:40px;font-size:15px}}
+
+#backcli .sh{display:none}
+@media (max-width:600px){#backcli .lg{display:none}#backcli .sh{display:inline}.topin{gap:8px 10px}.toptools{gap:8px}.brand{gap:10px}}
+
+@media (max-width:380px){.brand>span:last-child{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -704,6 +933,15 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="1.6"/></symbol>
  <symbol id="i-clinic" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-5h6v5"/><path d="M12 8v4M10 10h4"/></symbol>
  <symbol id="i-anam" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6M9 18h3"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M8 14h2.5M13.5 14H16M8 17.2h2.5"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></symbol>
+ <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+ <symbol id="i-volx" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.4M12 16.8v.2"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol>
  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/></symbol>
 </svg>
 
@@ -712,9 +950,10 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
   <a class="brand" href="#inicio" id="brand" aria-label="Centro Odontológico Piassi, início"><span class="mk"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-tooth"/></svg></span><span><small>Centro Odontológico</small><b>Piassi</b></span></a>
   <div class="toptools">
    
+   <button type="button" class="fsz" id="fsz" aria-pressed="false" aria-label="Aumentar o texto"><span aria-hidden="true">A<small>A</small></span></button>
    <button type="button" class="admbtn" id="tab-pac"><svg class="i" aria-hidden="true"><use href="#i-pac"/></svg><span>Pacientes<small>Área administrativa</small></span></button>
    <span class="admtag"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Área administrativa</span>
-   <button type="button" class="lnk" id="backcli"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Área clínica</button>
+   <button type="button" class="lnk" id="backcli"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span class="lg">Área clínica</span><span class="sh">Clínica</span></button>
   </div>
  </div>
  <div class="wrap">
@@ -729,12 +968,15 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
   <div class="admbar">
    <div class="tabs atabs" role="tablist" aria-label="Área administrativa">
     <button type="button" role="tab" id="tab-adm" data-pg="adm" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span class="lg">Início</span><span class="sh">Início</span></button>
+    <button type="button" role="tab" id="tab-age" data-pg="age" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span class="lg">Agenda</span><span class="sh">Agenda</span></button>
     <button type="button" role="tab" id="atab-pac" data-pg="pac" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span class="lg">Novo atendimento</span><span class="sh">Atender</span></button>
     <button type="button" role="tab" id="tab-odo" data-pg="odo" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-tooth"/></svg><span class="lg">Odontograma</span><span class="sh">Odonto</span></button>
     <button type="button" role="tab" id="tab-cad" data-pg="cad" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span class="lg">Pacientes salvos</span><span class="sh">Pacientes</span><span id="cadn"></span></button>
     <button type="button" role="tab" id="tab-ctd" data-pg="ctd" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg><span class="lg">Contador</span><span class="sh">Contador</span></button>
     <button type="button" role="tab" id="tab-res" data-pg="res" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span class="lg">Resumo</span><span class="sh">Resumo</span></button>
+    <button type="button" id="tab-mais" aria-haspopup="true" aria-expanded="false" aria-controls="mais-menu"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg><span class="lg">Mais</span><span class="sh">Mais</span></button>
    </div>
+   <div class="maism" id="mais-menu" hidden><button type="button" data-go="anm"><svg class="i" aria-hidden="true"><use href="#i-anam"/></svg>Anamnese</button><button type="button" data-go="ctd"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Contador</button><button type="button" data-go="res"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>Resumo e cópia de segurança</button></div>
   </div>
  </div>
 </header>
@@ -752,6 +994,7 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
   </div>
  </section>
  <div class="wrap">
+  <section class="card hretc hage" id="hage" hidden></section>
   <div class="tiles" id="tiles" role="tabpanel"></div>
   <div class="hbkp" id="hbkp" role="status" hidden></div>
   <section class="card hretc" id="hapr" hidden><div class="hreth"><h2>Tratamentos aprovados para fazer</h2><p id="hapr-n"></p></div><div id="hapr-l"></div></section>
@@ -774,10 +1017,24 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
   <footer class="ft"><b>Centro Odontológico Piassi · uso interno</b>As páginas citadas são as impressas no livro. Esta versão cobre a medicação de trinta e duas situações em adultos (cirurgia bucal e suas intercorrências, periodontia, endodontia, implantodontia e doenças de tecidos moles da boca) e, em crianças, os protocolos do capítulo 14 (procedimentos de menor e de maior complexidade e abscesso endodôntico) mais alveolite, pericoronarite, hemorragia e estomatite herpética primária, com doses por peso. A calculadora de anestésico usa as doses conservadoras da Tabela 5.2 para pacientes saudáveis e os limites de volume do livro por doença. Ficam de fora: a profilaxia de endocardite e a disfunção temporomandibular. A aba de sedação cobre só a sedação mínima por via oral; a regra do CFO sobre quem pode sedar mudou em 2026 (Resolução 295/2026), depois do livro, e a tela avisa. Onde o livro (2014) diverge de fonte mais recente, a tela avisa. A página de orientações pós-operatórias parte das folhas do livro (p. 103 e 104) e dos cuidados de cada protocolo, em linguagem para o paciente; o que não está no livro vem de fontes externas e aparece marcado. Os atestados são modelos próprios, com as regras do Código de Ética Odontológica e da Lei 5.081/1966. O verificador de interações usa o capítulo 8 do livro (p. 78 a 91) e, quando indicado, o guia SDCEP e uma bula. A aba de sedação usa o capítulo 4 (p. 23 a 28), a Resolução CFO 295/2026, a Portaria 344/98 e, onde aparece "fora do livro", fontes externas citadas na própria aba.</footer>
  </div>
 
+ <div id="agep" hidden>
+  <div class="admhead aghead"><div><h1>Agenda</h1><p id="age-sub">Consultas do Dr. Alexandre e do Dr. Matheus</p></div><button type="button" class="btn" id="age-novo"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Novo horário</button></div>
+  <div class="agbar">
+   <div class="agnav"><button type="button" class="xbtn" id="age-prev" aria-label="Dia anterior"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><label class="mlab aglab"><span id="age-dt"></span><input type="date" id="age-dia" aria-label="Escolher o dia"></label><button type="button" class="xbtn" id="age-next" aria-label="Próximo dia"><svg class="i" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-back"/></svg></button><button type="button" class="btn sec rbtn" id="age-hoje">Hoje</button></div>
+   <div class="agsegs"><div class="seg" id="age-modo" role="radiogroup" aria-label="Ver por"><button type="button" role="radio" data-m="dia" aria-checked="true">Dia</button><button type="button" role="radio" data-m="semana" aria-checked="false">Semana</button></div>
+   <div class="seg" id="age-dent" role="radiogroup" aria-label="Dentista"><button type="button" role="radio" data-d="ambos" aria-checked="true">Os dois</button><button type="button" role="radio" data-d="Alexandre" aria-checked="false">Alexandre</button><button type="button" role="radio" data-d="Matheus" aria-checked="false">Matheus</button></div></div>
+  </div>
+  <div id="age-state" class="al" role="status" hidden></div>
+  <div class="aglay"><div class="agmain" id="age-grade"></div><aside class="agside" id="age-side" aria-label="Lista de espera, retornos e ferramentas"></aside></div>
+  <p class="priv"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span>A agenda fica no banco de dados do site, junto com o cadastro. Só as contas autorizadas veem.</span></p>
+  <div class="sheet" id="age-sheet" hidden><div class="shbg"></div><div class="shp" id="age-shp" role="dialog" aria-modal="true" aria-labelledby="age-sht"><div id="age-shc"></div></div></div>
+ </div>
+
  <div id="pacp" hidden>
   <div class="admhead">
    <div><h1>Novo atendimento</h1><p>Dite o atendimento, confira os dados e salve.</p></div>
   </div>
+  <div id="pa-age" class="al ok" role="status" hidden></div>
   <div class="pgrid">
    <div>
     <section class="card">
@@ -935,6 +1192,17 @@ body[data-area="adm"] .admhead h1::before{content:"";width:10px;height:30px;bord
   </div>
  </div>
 </main>
+
+<button type="button" class="vzfab" id="vz-fab" aria-expanded="false" aria-controls="vz-p"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>Comando de voz</span></button>
+<section class="vzp" id="vz-p" hidden aria-label="Comando de voz">
+ <div class="vzh"><span class="vzst off" id="vz-st"><i aria-hidden="true"></i><b id="vz-stt" role="status">Desligado</b></span>
+  <span class="vzhb"><button type="button" class="vzb" id="vz-narr" aria-pressed="true" aria-label="Voz que responde"><svg class="i" aria-hidden="true"><use href="#i-vol"/></svg></button><button type="button" class="vzb" id="vz-aj" aria-expanded="false" aria-controls="vz-ajuda" aria-label="O que posso dizer"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></button><button type="button" class="vzb" id="vz-x" aria-label="Fechar o comando de voz"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></span></div>
+ <p class="vzouv" id="vz-ouv"></p>
+ <p class="vzres" id="vz-res" aria-live="polite"></p>
+ <div class="vzops" id="vz-ops" hidden></div>
+ <div class="vzrow"><button type="button" class="vzmic" id="vz-mic" aria-label="Ligar o microfone"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></button><form class="vzin" id="vz-form" autocomplete="off"><input type="text" id="vz-txt" placeholder="Ou digite um comando" aria-label="Digite um comando" enterkeyhint="send"><button type="submit" class="btn sec rbtn">Enviar</button></form></div>
+ <div class="vzaj" id="vz-ajuda" hidden></div>
+</section>
 
 <script>
 "use strict";
@@ -3706,7 +3974,7 @@ const PAC=(()=>{
   {k:"fone",l:"WhatsApp do paciente",ex:"Opcional. Fale o DDD e o número. Ex.: 11 91234 5678",cap:"off",opc:true}
  ];
  function fmtFone(s){const d=soDigitos(palavrasDigitos(s));if(d.length===11)return"("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);if(d.length===10)return"("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);return d||String(s||"").trim()}
- let ppi=0,modo="partes",D=null,ouvindo=false,ALVO=null;const DICUI=new Set();
+ let ppi=0,modo="partes",D=null,ouvindo=false,ALVO=null,parando=false,retomar=null,iniciando=false;const DICUI=new Set();
  const dicNotify=()=>DICUI.forEach(f=>{try{f({ok:!!D,ouvindo,alvo:ALVO})}catch(e){}});
  function setField(k,v){const e=q(k);if(e.value!==v){e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}))}}
  function ppSteps(){
@@ -3801,7 +4069,7 @@ const PAC=(()=>{
    d.onPartial(({text})=>{if(ALVO){ALVO.partial&&ALVO.partial(text);return}q(modo==="partes"?"pplive":"live").textContent=text?("… "+text):""});
    d.onFinal(({text})=>{if(ALVO){ALVO.final(text);return}q("live").textContent="";q("pplive").textContent="";
     if(modo==="partes")ppFinal(text);else{const f=q("fala");f.value=(f.value?f.value.trim()+" ":"")+text}});
-   d.onState(({state,reason})=>{ouvindo=state==="listening";if(!ouvindo)ALVO=null;micAll();
+   d.onState(({state,reason})=>{ouvindo=state==="listening";iniciando=false;if(!ouvindo){ALVO=null;parando=false;if(retomar&&reason!=="not_granted"){const a=retomar;retomar=null;ALVO=a;iniciando=true;D.start().catch(e=>{iniciando=false;const c=e&&e.code||e;if(c==="not_granted")semMic()})}else retomar=null}micAll();
     if(!ouvindo&&reason==="not_granted")semMic()});
    ["mic","ppmic"].forEach(id=>q(id).addEventListener("click",()=>{
     if(!D)return;
@@ -3820,10 +4088,29 @@ const PAC=(()=>{
   if(ouvindo){micAll();return true}
   D.start().catch(e=>{const c=e&&e.code||e;if(c==="not_granted")semMic()});micAll();return true;
  }
- function parar(alvo){if(ouvindo&&(!alvo||ALVO===alvo))D.stop().catch(()=>{})}
+ function parar(alvo){if(retomar&&(!alvo||retomar===alvo))retomar=null;if(ouvindo&&(!alvo||ALVO===alvo)){parando=true;D.stop().catch(()=>{})}}
+ /* liga o microfone para um alvo sem alternar (usado pelo comando de voz); espera o desligamento terminar, se houver */
+ function garantir(alvo){
+  if(!D)return false;
+  if(parando){retomar=alvo;return true}
+  ALVO=alvo;
+  if(!ouvindo&&!iniciando){iniciando=true;D.start().catch(e=>{iniciando=false;const c=e&&e.code||e;if(c==="not_granted")semMic()})}
+  micAll();return true;
+ }
+ /* texto ditado entra no anotador como se viesse do botão Gravar */
+ function ditar(t){if(modo==="partes")ppFinal(t);else{const f=q("fala");f.value=(f.value?f.value.trim()+" ":"")+t}}
+ /* atendimento vindo da agenda: preenche os dados do paciente */
+ function atender(d){
+  preencher({nome:d.nome,cpf:d.cpf,endereco:d.endereco,tratamento:d.tratamento,fone:d.fone});
+  const ds=document.getElementById("pa-dent");if(ds&&d.dent)ds.value=d.dent;
+  const dt=document.getElementById("pa-data");if(dt)dt.value=hojeISO();
+  CAMPOS.concat(["fone"]).forEach(k=>q(k).dispatchEvent(new Event("input",{bubbles:true})));
+  if(modo==="partes"){const i=PP.findIndex(f=>!f.opc&&!q(f.k).value.trim());ppShow(i>=0?i:PP.length-1,false)}
+ }
+ function limpar(){q("limpar").click()}
  function onDic(f){DICUI.add(f);f({ok:!!D,ouvindo,alvo:ALVO})}
  const waLink=(fone,txt)=>{let f=soDigitos(fone);if(f&&f.length<=11)f="55"+f;return"https://wa.me/"+f+"?text="+encodeURIComponent(txt)};
- return{init,ouvir,parar,onDic,fmtFone,numExtenso,leituraSimples,fmtCPF,cpfValido,parseValor,fmtValor,soDigitos,montarMsg,montarMsgObj,waLink,nomeProprio,validarCPF,refazerMsg};
+ return{init,ouvir,parar,garantir,ditar,atender,limpar,modo:()=>modo,setModo,dic:()=>({ok:!!D,ouvindo,alvo:ALVO}),onDic,fmtFone,numExtenso,leituraSimples,fmtCPF,cpfValido,parseValor,fmtValor,soDigitos,montarMsg,montarMsgObj,waLink,nomeProprio,validarCPF,refazerMsg};
 })();
 
 /* ---------- Recibo da empresa e dados para o contador (nota fiscal) ---------- */
@@ -4024,7 +4311,7 @@ const CAD=(()=>{
   P.timer=setTimeout(()=>{if(!P.ready){P.slow=true;emit()}},10000);
   let db=null;try{db=window.claude&&claude.use?await claude.use("db"):null}catch(e){}
   if(!db){P.ok=false;clearTimeout(P.timer);emit();return}
-  P.db=db;P.ok=true;
+  P.db=db;P.ok=true;try{AGE.iniciar()}catch(e){}
   try{const u=await claude.use("user");if(u){const c=await u.canEdit();if(c===false)P.denied=true}}catch(e){}
   db.doc("config/empresa").onSnapshot(s=>{P.cfg=s.exists?s.data():null;P.cfgOk=!s.metadata.fromCache||!!P.cfg;
    try{S.paRec&&S.paRec.refresh();S.edRec&&S.recAid&&S.edRec.refresh();if(!g("ctdp").hidden)CTD.render()}catch(e){}},()=>{});
@@ -4048,6 +4335,7 @@ const CAD=(()=>{
   if(!g("ctdp").hidden)CTD.render();
   if(!g("homep").hidden){RET.renderHome();BKP.renderHome();homeAprov()}
   if(document.body.dataset.area==="cli")CUR.render();
+  try{AGE.cadMudou()}catch(e){}
  }
  function estado(){
   if(P.ok===false)return["bad","Entre com a sua conta Google autorizada para ver o cadastro."];
@@ -4094,7 +4382,7 @@ const CAD=(()=>{
    const i=body.atend.findIndex(a=>a.id===S.savedAid);
    if(novo){if(i>=0){novo.id=S.savedAid;body.atend[i]=novo}else{body.atend.push(novo);S.savedAid=novo.id}}else if(i>=0)body.atend.splice(i,1);
    body.atual=now;g("pa-salvar").disabled=true;st.textContent="Salvando…";st.className="ph";
-   try{await write(P.db.doc("pacientes/"+id),body);S.lastSig=sig();st.innerHTML=`Cadastro atualizado. <button type="button" class="lnk2" id="pa-abrircad">Ver o cadastro</button>`;st.className="ph ok";st.dataset.keep="1";g("pa-abrircad").onclick=()=>{S.open=id;showPage("cad")}}
+   try{await write(P.db.doc("pacientes/"+id),body);S.lastSig=sig();try{AGE.salvouPaciente(id)}catch(e){}st.innerHTML=`Cadastro atualizado. <button type="button" class="lnk2" id="pa-abrircad">Ver o cadastro</button>`;st.className="ph ok";st.dataset.keep="1";g("pa-abrircad").onclick=()=>{S.open=id;showPage("cad")}}
    catch(e){st.textContent=errMsg(e);st.className="ph bad"}
    saveUI();return;
   }
@@ -4123,7 +4411,7 @@ const CAD=(()=>{
     const ref=P.db.collection("pacientes").doc();id=ref.id;
     await write(ref,Object.assign(nb,{criado:now,atual:now}));
    }
-   S.lastSig=sig();S.savedId=id;S.savedAid=nb.atend[0]?nb.atend[0].id:"";
+   S.lastSig=sig();S.savedId=id;S.savedAid=nb.atend[0]?nb.atend[0].id:"";try{AGE.salvouPaciente(id)}catch(e){}
    st.innerHTML=`${dup&&modo==="add"?"Atendimento adicionado ao cadastro.":"Paciente salvo."} <button type="button" class="lnk2" id="pa-abrircad">Ver o cadastro</button>`;st.className="ph ok";st.dataset.keep="1";
    g("pa-abrircad").onclick=()=>{S.open=id;showPage("cad")};
   }catch(e){st.textContent=errMsg(e);st.className="ph bad"}
@@ -4138,7 +4426,7 @@ const CAD=(()=>{
   g("pa-salvar").onclick=()=>salvar("");
   g("pa-vercad").onclick=()=>showPage("cad");
   F.forEach(k=>g("pa-"+k).addEventListener("input",()=>{g("pa-dup").hidden=true;const st=g("pa-saveStatus");if(st.dataset.keep&&S.lastSig!==sig()){st.dataset.keep="";st.textContent=""}saveUI()}));
-  g("pa-limpar").addEventListener("click",()=>{g("pa-data").value=hojeISO();g("pa-dent").value=DENT_ULT;g("pa-dup").hidden=true;S.lastSig="";S.savedId="";S.savedAid="";S.paExt=REC.vazio();g("pa-ret").value="";g("pa-retm").value="";S.paRet.lbl();S.paRec.reset();const st=g("pa-saveStatus");st.dataset.keep="";st.textContent="";saveUI()});
+  g("pa-limpar").addEventListener("click",()=>{g("pa-data").value=hojeISO();g("pa-dent").value=DENT_ULT;g("pa-dup").hidden=true;S.lastSig="";S.savedId="";S.savedAid="";S.paExt=REC.vazio();g("pa-ret").value="";g("pa-retm").value="";S.paRet.lbl();S.paRec.reset();try{AGE.limpouAnotador()}catch(e){}const st=g("pa-saveStatus");st.dataset.keep="";st.textContent="";saveUI()});
   ["pa-simples","pa-extrair"].forEach(id=>g(id).addEventListener("click",()=>setTimeout(()=>{saveUI();S.paRec.refresh()},50)));
   saveUI();
  }
@@ -4201,6 +4489,7 @@ const CAD=(()=>{
     <p class="hint" id="ed-at0" ${(f.atend||[]).length?"hidden":""}>Nenhum atendimento anotado.</p>
     <div class="attot"><button type="button" class="btn sec" id="ed-add">Adicionar atendimento</button><span id="ed-tot"></span></div>
    </section>
+   <section class="card" id="ed-cons"></section>
    <section class="card" id="ed-rec" hidden></section>
   </div></div>
   <div class="savebar"><div class="prow" style="margin:0"><button type="button" class="btn" id="ed-save" disabled>Salvar alterações</button><button type="button" class="btn sec" id="ed-undo" disabled>Descartar alterações</button></div><button type="button" class="btn sec dang" id="ed-del">Excluir paciente</button></div>
@@ -4227,6 +4516,7 @@ const CAD=(()=>{
   g("ed-save").onclick=edSave;
   g("ed-del").onclick=()=>conf("del");
   cpfHint();upd();
+  try{AGE.ficha(S.open,g("ed-cons"))}catch(e){}
  }
  function abrirRec(aid){
   S.recAid=aid;const el=g("ed-rec");el.hidden=false;
@@ -4971,7 +5261,7 @@ const mkPRT=(PFX,SOLO)=>{
   return{acts,resto};
  }
  function comando(txt,origem){
-  txt=String(txt||"").trim();if(!txt)return;
+  txt=String(txt||"").trim();if(!txt)return null;
   const r=interpretar(txt),av=g("odo-av");
   const msgs=aplicar(r.acts,origem);
   ST.pend=r.resto.length?txt:"";
@@ -4980,6 +5270,7 @@ const mkPRT=(PFX,SOLO)=>{
    av.innerHTML=`${msgs.length?"Marquei: "+esc(msgs.join("; "))+". ":""}${dicas.length?esc(dicas.join("; ").replace(/^./,c=>c.toUpperCase()))+". ":""}${dicas.length===r.resto.length&&r.resto.length?"":`Não entendi ${r.acts.length?"uma parte":"o comando"}: “${esc(txt)}”.`}${dicas.length===r.resto.length&&r.resto.length?"":CLA?` <button type="button" class="lnk2" id="${PFX}odo-cla">Interpretar com Claude</button>`:" Tente como nos exemplos."}`;
    if(g("odo-cla"))g("odo-cla").onclick=()=>comClaude(txt);
   }else av.hidden=true;
+  return{msgs,resto:r.resto,acts:r.acts.length};
  }
  let CLA=null;
  async function comClaude(txt){
@@ -5501,7 +5792,8 @@ const mkPRT=(PFX,SOLO)=>{
   const an=p.anamnese||{};if(canon(an)!==canon(ST.anam)){const foco=document.activeElement&&g("pt-anam")&&g("pt-anam").contains(document.activeElement);if(!foco){ST.anam=clone(an);renderAnam()}}
  }
  async function apagarTudo(id){try{const s=await CAD.state.db.collection("pacientes/"+id+"/evol").get();for(const d of s.docs)await CAD.state.db.doc("pacientes/"+id+"/evol/"+d.id).delete()}catch(e){}}
- return{open,close,remote,apagarTudo,interpretar,aplicar,state:ST,refreshPrecos:()=>{if(g("pl-tab")){precosUI();renderPlano()}},dados,carregarRasc,pararVoz,vazio:rascVazio,sair:()=>{pararVoz();if(ST.dirty.size){clearTimeout(ST.timer);flush()}}};
+ return{voz:t=>{if(ST.tab==="evol"){ALVO_EV.final(t);return{ev:true}}return comando(t,"voz")},aba:t=>{if(ST.host&&ST.ativo&&ABAS().includes(t)){aba(t);return true}return false},tab:()=>ST.tab,abas:()=>ABAS(),evAdd:()=>{const b=g("ev-add");if(b)b.click()},desfazer:()=>desfazer(),
+  open,close,remote,apagarTudo,interpretar,aplicar,state:ST,refreshPrecos:()=>{if(g("pl-tab")){precosUI();renderPlano()}},dados,carregarRasc,pararVoz,vazio:rascVazio,sair:()=>{pararVoz();if(ST.dirty.size){clearTimeout(ST.timer);flush()}}};
 };
 const PRT=mkPRT("",false),PRS=mkPRT("s-",true);
 /* ---------- Odontograma avulso (área administrativa) ----------
@@ -5649,7 +5941,7 @@ const ODO=(()=>{
  return{show,render,abrirPaciente,state:S};
 })();
 /* ---------- Cópia de segurança: exporta e restaura tudo do banco do site ----------
-   Arquivo JSON {app,versao,gerado,pacientes:[{id,...,evol:[{id,...}]}],config:{empresa,precos,odorasc}}.
+   Arquivo JSON {app,versao,gerado,pacientes:[{id,...,evol:[{id,...}]}],agenda:[{id,...}],config:{empresa,precos,odorasc,agenda,espera}}.
    Serve também para levar os dados para outro sistema (domínio próprio). */
 const BKP=(()=>{
  const g=id=>document.getElementById(id);
@@ -5658,6 +5950,7 @@ const BKP=(()=>{
  const dataBR=iso=>{try{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("pt-BR")+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}catch(e){return""}};
  const diasDesde=iso=>{const d=new Date(iso);return isNaN(d)?null:Math.floor((Date.now()-d.getTime())/864e5)};
  async function lerEvol(db,id){try{const s=await db.collection("pacientes/"+id+"/evol").get();return s.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},clone(d.data())))}catch(e){return[]}}
+ async function lerAgenda(db){try{const s=await db.collection("agenda").get();return s.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},clone(d.data())))}catch(e){return[]}}
  async function lerDoc(db,p){try{const s=await db.doc(p).get();return s.exists?clone(s.data()):null}catch(e){return null}}
  async function exportar(){
   const st=g("bkp-st"),P=CAD.state;if(S.ocupado)return;
@@ -5666,14 +5959,15 @@ const BKP=(()=>{
   try{
    const ids=[...P.map.keys()],pac=[];let i=0;
    for(const id of ids){const d=Object.assign({id},clone(P.map.get(id)));d.evol=await lerEvol(P.db,id);pac.push(d);i++;if(i%10===0)st.textContent="Juntando os dados… "+i+" de "+ids.length}
-   const cfg={empresa:await lerDoc(P.db,"config/empresa"),precos:await lerDoc(P.db,"config/precos"),odorasc:await lerDoc(P.db,"config/odorasc")};
-   const now=new Date().toISOString(),obj={app:"Centro Odontológico Piassi",versao:1,gerado:now,pacientes:pac,config:cfg};
+   const cfg={empresa:await lerDoc(P.db,"config/empresa"),precos:await lerDoc(P.db,"config/precos"),odorasc:await lerDoc(P.db,"config/odorasc"),agenda:await lerDoc(P.db,"config/agenda"),espera:await lerDoc(P.db,"config/espera")};
+   const agenda=await lerAgenda(P.db);
+   const now=new Date().toISOString(),obj={app:"Centro Odontológico Piassi",versao:1,gerado:now,pacientes:pac,agenda,config:cfg};
    const nome="copia-de-seguranca-piassi-"+hojeISO()+".json";
    let dl=null;try{dl=window.claude&&claude.use?await claude.use("downloads"):null}catch(e){}
    if(!dl)throw{code:"sem"};
    await dl.save({filename:nome,data:new Blob([JSON.stringify(obj,null,1)],{type:"application/json"})});
    try{await P.db.doc("config/backup").set({ultimo:now,pacientes:pac.length})}catch(e){}
-   st.textContent="Cópia pronta: "+nome+" ("+pac.length+(pac.length===1?" paciente":" pacientes")+"). Guarde no computador ou num pen drive.";st.className="ph ok";
+   st.textContent="Cópia pronta: "+nome+" ("+pac.length+(pac.length===1?" paciente":" pacientes")+(agenda.length?", "+agenda.length+(agenda.length===1?" consulta da agenda":" consultas da agenda"):"")+"). Guarde no computador ou num pen drive.";st.className="ph ok";
   }catch(e){st.textContent=e&&e.code==="sem"?"Não deu para baixar arquivos aqui. Tente pelo Chrome ou pelo Safari.":"A cópia não foi baixada. Tente de novo.";st.className="ph bad"}
   S.ocupado=false;render();
  }
@@ -5688,28 +5982,33 @@ const BKP=(()=>{
   const P=CAD.state;if(!P.ready){st.textContent="O cadastro ainda está carregando. Tente de novo em alguns segundos.";st.className="ph warn";return}
   const novos=o.pacientes.filter(p=>p&&p.id&&!P.map.has(p.id)),exist=o.pacientes.filter(p=>p&&p.id&&P.map.has(p.id));
   const dif=exist.filter(p=>canon(semId(p))!==canon(P.map.get(p.id)));
-  S.arq={o,novos,dif};st.textContent="";st.className="ph";
+  const agArq=Array.isArray(o.agenda)?o.agenda.filter(x=>x&&x.id):[];let agNovos=[],agDif=[];
+  if(agArq.length){const atual=new Map((await lerAgenda(P.db)).map(x=>[x.id,x]));agNovos=agArq.filter(x=>!atual.has(x.id));agDif=agArq.filter(x=>atual.has(x.id)&&canon(semId(x))!==canon(semId(atual.get(x.id))))}
+  S.arq={o,novos,dif,agNovos,agDif};st.textContent="";st.className="ph";
   box.innerHTML=`<div class="al"><b>Cópia de ${esc(dataBR(o.gerado)||"data desconhecida")}</b>: ${o.pacientes.length} ${o.pacientes.length===1?"paciente":"pacientes"}.
    ${novos.length?`<br>${novos.length} não ${novos.length===1?"está":"estão"} no site e ${novos.length===1?"vai voltar":"vão voltar"}.`:"<br>Todos os pacientes da cópia já estão no site."}
    ${dif.length?`<br>${dif.length} ${dif.length===1?"está diferente":"estão diferentes"} no site (${dif.length===1?"foi alterado":"foram alterados"} depois ou antes da cópia).`:""}
-   <div class="prow">${novos.length?`<button type="button" class="btn rbtn" id="bkp-r1">Restaurar só os que faltam</button>`:""}${dif.length?`<button type="button" class="btn sec rbtn" id="bkp-r2">Restaurar e substituir os diferentes</button>`:""}<button type="button" class="btn sec rbtn" id="bkp-rno">Cancelar</button></div>
+   ${agArq.length?`<br>Agenda: ${agArq.length} ${agArq.length===1?"consulta":"consultas"} na cópia${agNovos.length?`, ${agNovos.length} ${agNovos.length===1?"falta":"faltam"} no site`:", todas já estão no site"}.`:""}
+   <div class="prow">${(novos.length||agNovos.length)?`<button type="button" class="btn rbtn" id="bkp-r1">Restaurar só os que faltam</button>`:""}${(dif.length||agDif.length)?`<button type="button" class="btn sec rbtn" id="bkp-r2">Restaurar e substituir os diferentes</button>`:""}<button type="button" class="btn sec rbtn" id="bkp-rno">Cancelar</button></div>
    ${dif.length?`<p class="ph" style="margin:6px 0 0">Substituir troca o que está no site pela versão da cópia ${dif.length===1?"nesse paciente":"nesses "+dif.length+" pacientes"}. Use só se algo foi apagado ou estragado por engano.</p>`:""}</div>`;
   const on=(id,f2)=>{const e=g(id);if(e)e.onclick=f2};
   on("bkp-r1",()=>restaurar(false));on("bkp-r2",()=>restaurar(true));on("bkp-rno",()=>{S.arq=null;box.innerHTML="";g("bkp-file").value=""});
  }
  async function restaurar(subst){
   const A=S.arq,st=g("bkp-st"),P=CAD.state;if(!A||S.ocupado)return;S.ocupado=true;
-  const L=A.novos.concat(subst?A.dif:[]);let ok=0,erro=0;
+  const L=A.novos.concat(subst?A.dif:[]);let ok=0,erro=0,agOk=0;
   for(const p of L){
    st.textContent="Restaurando… "+(ok+erro+1)+" de "+L.length;st.className="ph";
    try{await CAD.gravarPaciente(p.id,semId(p));
     for(const e of p.evol||[]){const c=clone(e);delete c.id;try{await P.db.doc("pacientes/"+p.id+"/evol/"+e.id).set(c)}catch(x){}}
     ok++}catch(e){erro++}
   }
+  for(const x of (A.agNovos||[]).concat(subst?(A.agDif||[]):[])){st.textContent="Restaurando a agenda… "+(agOk+1);try{await P.db.doc("agenda/"+x.id).set(semId(x));agOk++}catch(e){erro++}}
   const c=A.o.config||{};
   for(const k of ["empresa","precos"]){if(c[k]&&(subst||!(k==="empresa"?P.cfg:P.precos))){try{await P.db.doc("config/"+k).set(c[k])}catch(e){}}}
+  for(const k of ["agenda","espera"]){if(c[k]){try{const s=await P.db.doc("config/"+k).get();if(subst||!s.exists)await P.db.doc("config/"+k).set(c[k])}catch(e){}}}
   S.ocupado=false;S.arq=null;g("bkp-imp").innerHTML="";g("bkp-file").value="";
-  st.textContent=(ok?(ok===1?"1 paciente restaurado.":ok+" pacientes restaurados."):"Nada foi restaurado.")+(erro?" "+erro+" não deram certo: tente de novo.":"");st.className="ph "+(erro?"bad":"ok");
+  st.textContent=[ok?(ok===1?"1 paciente restaurado.":ok+" pacientes restaurados."):agOk?"":"Nada foi restaurado.",agOk?(agOk===1?"1 consulta da agenda restaurada.":agOk+" consultas da agenda restauradas."):""].filter(Boolean).join(" ")+(erro?" "+erro+" não deram certo: tente de novo.":"");st.className="ph "+(erro?"bad":"ok");
  }
  /* ----- telas ----- */
  let ini=false;
@@ -5786,6 +6085,1406 @@ const ANM=(()=>{
  }
  return{show,render};
 })();
+/* ---------- Agenda (área administrativa) ----------
+   Banco: "agenda/<id>" = uma consulta {d:"2026-12-16",h:"14:00",min:60,dent:"Alexandre",pac:"<id do paciente>"|"",nome,tel,tipo,obs,st,ser,serN,serT,criado,atual}
+   st: ag agendado · ch chegou · at atendido · fa faltou · de desmarcou.
+   "config/agenda" {passo,grade:{Alexandre:{"1":[["08:00","12:00"],["14:00","18:00"]]}},tipos:[{id,nome,min,cor}],bloq:[{id,dent,di,df,hi,hf,mot}]}
+   "config/espera" {itens:[{id,pac,nome,tel,dent,tipo,obs,pref,desde}]}
+   Leitura por intervalo de datas (where d >= a e d <= b); se o banco não aceitar a consulta, assina a coleção toda e filtra aqui. */
+const AGE=(()=>{
+ const g=id=>document.getElementById(id);
+ const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+ const nid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+ const pad=n=>String(n).padStart(2,"0");
+ const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+ const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+ const soma=(s,n)=>{const d=pd(s)||pd(hojeISO());d.setDate(d.getDate()+n);return iso(d)};
+ const somaMes=(s,n)=>{const d=pd(s)||pd(hojeISO()),dia=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);const ult=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(dia,ult));return iso(d)};
+ const dow=s=>{const d=pd(s);return d?d.getDay():0};
+ const segunda=s=>{const d=pd(s)||pd(hojeISO());d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
+ const m2=h=>{const m=/^(\d{1,2}):(\d{2})/.exec(h||"");return m?+m[1]*60+ +m[2]:null};
+ const hm=m=>pad(Math.floor(m/60))+":"+pad(m%60);
+ const SEMANA=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+ const SEMC=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+ const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+ const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+ const dataLonga=s=>{const d=pd(s);return d?SEMANA[d.getDay()]+", "+d.getDate()+" de "+MESES[d.getMonth()]:""};
+ const dataCurta=s=>{const d=pd(s);return d?pad(d.getDate())+"/"+pad(d.getMonth()+1):""};
+ const durTxt=n=>n<60?n+" min":n%60?Math.floor(n/60)+"h"+pad(n%60):Math.floor(n/60)+(n>=120?" horas":" hora");
+ const fim=x=>hm(m2(x.h)+(+x.min||30));
+ const DUR=[15,20,30,40,45,50,60,75,90,105,120,150,180,240];
+ const ST={ag:"Agendado",ch:"Chegou",at:"Atendido",fa:"Faltou",de:"Desmarcou"};
+ const ATIVO=x=>x.st!=="de";
+
+ /* ----- ajustes padrão (valem até alguém salvar os da clínica) ----- */
+ const G0=()=>{const o={};[1,2,3,4,5].forEach(d=>{o[d]=[["08:00","12:00"],["14:00","18:00"]]});return o};
+ const TIPOS0=[
+  {id:"aval",nome:"Avaliação",min:30,cor:"#3d7690"},{id:"ret",nome:"Retorno",min:30,cor:"#5b8a63"},
+  {id:"prof",nome:"Limpeza",min:45,cor:"#2f8a8a"},{id:"rest",nome:"Restauração",min:60,cor:"#6e62a8"},
+  {id:"endo",nome:"Canal",min:90,cor:"#b04a43"},{id:"exo",nome:"Extração",min:60,cor:"#a8603f"},
+  {id:"cir",nome:"Cirurgia",min:90,cor:"#8a4768"},{id:"prot",nome:"Prótese",min:60,cor:"#8f7425"},
+  {id:"impl",nome:"Implante",min:90,cor:"#4f6c8f"},{id:"clar",nome:"Clareamento",min:60,cor:"#3a8f7d"},
+  {id:"orto",nome:"Ortodontia",min:30,cor:"#62853a"},{id:"urg",nome:"Urgência",min:30,cor:"#c2412f"},
+  {id:"out",nome:"Outro",min:30,cor:"#776f66"}];
+ const SIN={aval:["avaliacao","avaliar","primeira consulta","consulta inicial","orcamento"],ret:["retorno","revisao","reavaliacao","controle"],prof:["limpeza","profilaxia","tartarectomia","raspagem"],rest:["restauracao","restauracoes","obturacao","resina","restaurar"],endo:["tratamento de canal","canal","endodontia"],exo:["extracao","exodontia","tirar o dente","tirar dente","arrancar"],cir:["cirurgia","siso","terceiro molar","enxerto"],prot:["protese","coroa","ponte","dentadura","moldagem"],impl:["implante","implantes"],clar:["clareamento"],orto:["ortodontia","manutencao do aparelho","aparelho"],urg:["urgencia","emergencia","encaixe de urgencia"],out:["outro"]};
+ const CORES=["#3d7690","#5b8a63","#2f8a8a","#6e62a8","#b04a43","#a8603f","#8a4768","#8f7425","#4f6c8f","#3a8f7d","#62853a","#c2412f","#776f66"];
+ const P={cfg:null,cfgOk:false,esp:null,espOk:false,subs:{},modoQ:"q",todos:null,todosOk:false,todosUn:null,ini:false,err:"",atend:null,prox:{},ficha:null};
+ function cfg(){
+  const c=P.cfg||{};const grade={};
+  DENTS.forEach(d=>{grade[d]=(c.grade&&c.grade[d])||G0()});
+  return{passo:[15,20,30].includes(+c.passo)?+c.passo:30,grade,tipos:(Array.isArray(c.tipos)&&c.tipos.length?c.tipos:TIPOS0),bloq:Array.isArray(c.bloq)?c.bloq:[]};
+ }
+ const tipo=id=>cfg().tipos.find(t=>t.id===id)||TIPOS0.find(t=>t.id===id)||{id:id||"",nome:id?cap(String(id)):"Consulta",min:30,cor:"#776f66"};
+ const hex=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||"");const n=m?parseInt(m[1],16):0x776f66;return[n>>16&255,n>>8&255,n&255]};
+ const mix=(h,a,base)=>{const c=hex(h),b=base||[251,250,247];return"rgb("+c.map((v,i)=>Math.round(v*a+b[i]*(1-a))).join(",")+")"};
+ const intervalos=(dent,d)=>((cfg().grade[dent]||{})[dow(d)]||[]).map(([a,b])=>[m2(a),m2(b)]).filter(([a,b])=>a!=null&&b!=null&&b>a);
+ const bloqueios=(d,dent)=>cfg().bloq.filter(b=>(!b.dent||b.dent===dent)&&b.di<=d&&(b.df||b.di)>=d);
+ const pacDe=x=>x&&x.pac?CAD.state.map.get(x.pac)||null:null;
+ const nomeDe=x=>{const p=pacDe(x);return(p&&p.nome)||x.nome||"Sem nome"};
+ const telDe=x=>{const p=pacDe(x);return(p&&p.fone)||x.tel||""};
+ const alertasDe=x=>{const p=pacDe(x);return p?anamAlertas(p.anamnese):[]};
+ const db=()=>CAD.state.db;
+ function errMsg(e){return CAD.errMsg(e).replace("salvar pacientes","mexer na agenda")}
+
+ /* ----- leitura do banco ----- */
+ function iniciar(){
+  if(P.ini||!db())return;P.ini=true;
+  try{db().doc("config/agenda").onSnapshot(s=>{P.cfg=s.exists?s.data():null;P.cfgOk=true;muda()},()=>{P.cfgOk=true;muda()})}catch(e){P.cfgOk=true}
+  try{db().doc("config/espera").onSnapshot(s=>{P.esp=s.exists?s.data():null;P.espOk=true;muda()},()=>{P.espOk=true;muda()})}catch(e){P.espOk=true}
+  hoje();
+  Object.keys(P.subs).forEach(k=>{const S=P.subs[k];if(!S.un&&S.f){const f=S.f;S.key="";assinar(k,f)}});
+ }
+ function hoje(){const h=hojeISO();assinar("hoje",{a:h,b:h})}
+ function assinar(slot,f){
+  const key=JSON.stringify(f);const S=P.subs[slot]||(P.subs[slot]={key:"",un:null,map:new Map(),ok:false,f:null});
+  if(S.key===key&&(S.un||P.modoQ==="todos"||!db()))return S;
+  if(S.un){try{S.un()}catch(e){}S.un=null}
+  S.key=key;S.f=f;S.map=new Map();S.ok=false;
+  if(!db())return S;
+  if(P.modoQ==="todos"){todos();return S}
+  try{
+   let q=db().collection("agenda");
+   q=f.pac?q.where("pac","==",f.pac):f.ser?q.where("ser","==",f.ser):q.where("d",">=",f.a).where("d","<=",f.b);
+   S.un=q.onSnapshot(sn=>{if(S.key!==key)return;S.map=new Map(sn.docs.filter(d=>d.exists).map(d=>[d.id,d.data()]));if(!(sn.metadata&&sn.metadata.fromCache)||sn.docs.length)S.ok=true;muda()},()=>{if(S.key===key)paraTodos()});
+  }catch(e){paraTodos()}
+  return S;
+ }
+ function paraTodos(){
+  if(P.modoQ==="todos")return;P.modoQ="todos";
+  Object.values(P.subs).forEach(S=>{if(S.un){try{S.un()}catch(e){}S.un=null}});
+  todos();
+ }
+ function todos(){
+  if(P.todosUn||!db())return;
+  try{P.todosUn=db().collection("agenda").onSnapshot(sn=>{P.todos=new Map(sn.docs.filter(d=>d.exists).map(d=>[d.id,d.data()]));P.todosOk=true;muda()},e=>{P.err=(e&&e.code)||"unavailable";muda()})}catch(e){P.err="unavailable"}
+ }
+ const casa=(f,x)=>f.pac?x.pac===f.pac:f.ser?x.ser===f.ser:x.d>=f.a&&x.d<=f.b;
+ function itens(slot){
+  const S=P.subs[slot];if(!S)return[];
+  if(P.modoQ==="todos"){if(!P.todos)return[];return[...P.todos].filter(([,x])=>casa(S.f||{},x)).map(([id,x])=>Object.assign({id},x))}
+  return[...S.map].map(([id,x])=>Object.assign({id},x));
+ }
+ const pronto=slot=>P.modoQ==="todos"?P.todosOk:!!(P.subs[slot]&&P.subs[slot].ok);
+ function conhecidos(){
+  const m=new Map();
+  if(P.modoQ==="todos"&&P.todos)P.todos.forEach((x,id)=>m.set(id,Object.assign({id},x)));
+  Object.keys(P.subs).forEach(k=>itens(k).forEach(x=>m.set(x.id,x)));
+  return m;
+ }
+ const porId=id=>conhecidos().get(id)||null;
+ const doDia=(d,dent)=>[...conhecidos().values()].filter(x=>x.d===d&&(!dent||x.dent===dent)).sort((a,b)=>String(a.h).localeCompare(String(b.h))||String(a.dent).localeCompare(String(b.dent)));
+ async function gravar(id,body){
+  const ref=db().doc("agenda/"+id);
+  try{await ref.set(body)}catch(e){if(e&&e.code==="unavailable"){await new Promise(r=>setTimeout(r,700));await ref.set(body)}else throw e}
+  if(body.pac)delete P.prox[body.pac];
+ }
+ async function mudaSt(id,st){
+  const x=porId(id);if(!x)throw{code:"not_found"};
+  const {id:_i,...b}=x;b.st=st;b.atual=new Date().toISOString();
+  await gravar(id,b);
+  return x;
+ }
+ let tmr=null;
+ function muda(){
+  clearTimeout(tmr);tmr=setTimeout(()=>{
+   try{if(P.subs.hoje&&P.subs.hoje.f.a!==hojeISO())hoje()}catch(e){}
+   if(g("agep")&&!g("agep").hidden)render();
+   if(g("homep")&&!g("homep").hidden)renderHome();
+   renderFicha();
+   if(V.sheet==="form")formAvisos();
+   if(V.sheet==="det")detalhe(V.detId,true);
+   try{VOZ.agendaMudou()}catch(e){}
+  },30);
+ }
+
+ /* ----- vista ----- */
+ const V={dia:hojeISO(),modo:"dia",dent:"ambos",desm:false,sheet:null,detId:null,ini:false};
+ try{const d=localStorage.getItem("age_dent");if(d==="ambos"||DENTS.includes(d))V.dent=d;if(localStorage.getItem("age_modo")==="semana")V.modo="semana";V.desm=localStorage.getItem("age_desm")==="1"}catch(e){}
+ const lembra=()=>{try{localStorage.setItem("age_dent",V.dent);localStorage.setItem("age_modo",V.modo);localStorage.setItem("age_desm",V.desm?"1":"")}catch(e){}};
+ const celular=()=>{try{return matchMedia("(max-width:699px)").matches}catch(e){return false}};
+ const dentsVis=()=>V.dent==="ambos"?DENTS.slice():[V.dent];
+ function faixa(){if(V.modo==="semana"){const a=segunda(V.dia);return{a,b:soma(a,6)}}return{a:V.dia,b:V.dia}}
+ function diasSemana(){
+  const a=segunda(V.dia),L=[0,1,2,3,4,5,6].map(i=>soma(a,i));
+  const tem=d=>dentsVis().some(dt=>intervalos(dt,d).length)||doDia(d).some(x=>dentsVis().includes(x.dent)&&(ATIVO(x)||V.desm));
+  return L.filter((d,i)=>i<5||tem(d));
+ }
+ function show(){
+  CAD.start();iniciar();
+  if(!V.ini){V.ini=true;ligarBarra();try{matchMedia("(max-width:699px)").addEventListener("change",()=>{if(!g("agep").hidden)render()})}catch(e){}}
+  render();
+ }
+ function sair(){if(V.sheet)fechaSheet()}
+ function irPara(d,modo,dent){
+  if(d)V.dia=d;if(modo)V.modo=modo;if(dent)V.dent=dent;lembra();
+  if(g("agep").hidden)showPage("age");else render();
+ }
+ function ligarBarra(){
+  g("age-prev").onclick=()=>{V.dia=V.modo==="semana"?soma(V.dia,-7):soma(V.dia,-1);render()};
+  g("age-next").onclick=()=>{V.dia=V.modo==="semana"?soma(V.dia,7):soma(V.dia,1);render()};
+  g("age-hoje").onclick=()=>{V.dia=hojeISO();render()};
+  g("age-dia").onchange=e=>{if(e.target.value){V.dia=e.target.value;render()}};
+  g("age-modo").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;V.modo=b.dataset.m;lembra();render()};
+  g("age-dent").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;V.dent=b.dataset.d;lembra();render()};
+  g("age-novo").onclick=()=>novo({});
+  g("age-grade").addEventListener("click",e=>{
+   const ev=e.target.closest(".agev,.agli");if(ev&&ev.dataset.id){detalhe(ev.dataset.id);return}
+   const fr=e.target.closest("[data-livre]");if(fr){const[d,dent,h]=fr.dataset.livre.split("|");novo({d,dent,h});return}
+   const dh=e.target.closest("[data-vdia]");if(dh){V.dia=dh.dataset.vdia;V.modo="dia";lembra();render();return}
+  });
+  g("age-side").addEventListener("click",ladoClique);
+ }
+ function render(){
+  if(!g("agep")||g("agep").hidden)return;
+  const {a,b}=faixa();assinar("vista",{a,b});
+  const cel=celular();
+  g("age-dia").value=V.dia;
+  const hj=hojeISO();
+  g("age-dt").textContent=V.modo==="semana"?(cel?"":"Semana de ")+dataCurta(a)+" a "+dataCurta(b):cel?SEMC[dow(V.dia)]+", "+pd(V.dia).getDate()+" de "+MESES[pd(V.dia).getMonth()].slice(0,3)+(V.dia===hj?" · hoje":""):cap(dataLonga(V.dia))+(V.dia===hj?" · hoje":"");
+  g("age-hoje").disabled=V.modo==="semana"?segunda(hj)===a:V.dia===hj;
+  g("age-modo").querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-checked",String(x.dataset.m===V.modo)));
+  g("age-dent").querySelectorAll("[data-d]").forEach(x=>x.setAttribute("aria-checked",String(x.dataset.d===V.dent)));
+  g("age-prev").setAttribute("aria-label",V.modo==="semana"?"Semana anterior":"Dia anterior");
+  g("age-next").setAttribute("aria-label",V.modo==="semana"?"Próxima semana":"Próximo dia");
+  const es=CAD.estado(),st=g("age-state");
+  if(es){st.hidden=false;st.className="al "+(es[0]||"ok");st.textContent=es[1].replace("O cadastro","A agenda").replace("Carregando o cadastro…","Carregando a agenda…")}
+  else if(P.err){st.hidden=false;st.className="al bad";st.textContent="Não consegui ler a agenda. Atualize a página para tentar de novo."}
+  else if(!pronto("vista")){st.hidden=false;st.className="al";st.textContent="Carregando a agenda…"}
+  else if(V.flash&&Date.now()<V.flash.ate){st.hidden=false;st.className="al ok";st.textContent=V.flash.t}
+  else st.hidden=true;
+  const L=itens("vista").filter(x=>dentsVis().includes(x.dent));
+  const nAt=L.filter(ATIVO).length;
+  g("age-sub").textContent=(V.modo==="semana"?"Na semana: ":V.dia===hj?"Hoje: ":"No dia: ")+(nAt===1?"1 consulta":nAt+" consultas")+(V.dent==="ambos"?"":" · "+dentNome(V.dent));
+  const box=g("age-grade");
+  if(V.modo==="semana"&&cel)box.innerHTML=listaSemana(L);
+  else box.innerHTML=grade(L);
+  if(V.dia===hj&&V.modo==="dia"&&!V.rolou){V.rolou=true;setTimeout(rolarAgora,60)}
+  lado();
+ }
+ function rolarAgora(){try{const n=g("age-grade").querySelector(".agnow");if(!n)return;const r=n.getBoundingClientRect();if(r.top>innerHeight*.8)window.scrollBy({top:r.top-innerHeight*.35,behavior:"smooth"})}catch(e){}}
+ /* grade de horários: dia (uma coluna por dentista) ou semana (dias × dentistas) */
+ function grade(L){
+  const c=cfg(),passo=c.passo,dias=V.modo==="semana"?diasSemana():[V.dia],dts=dentsVis();
+  const cols=[];dias.forEach(d=>dts.forEach(dent=>cols.push({d,dent})));
+  let t0=24*60,t1=0;
+  cols.forEach(({d,dent})=>{intervalos(dent,d).forEach(([x,y])=>{t0=Math.min(t0,x);t1=Math.max(t1,y)})});
+  L.filter(x=>ATIVO(x)||V.desm).forEach(x=>{const s=m2(x.h);if(s==null)return;t0=Math.min(t0,s);t1=Math.max(t1,s+(+x.min||30))});
+  if(t0>=t1){t0=8*60;t1=18*60}
+  t0=Math.max(0,Math.floor(t0/60)*60);t1=Math.min(24*60,Math.ceil(t1/60)*60);
+  const px=(celular()?46:42)/passo;
+  const H=(t1-t0)*px,hj=hojeISO(),agora=new Date(),nowM=agora.getHours()*60+agora.getMinutes();
+  const semana=V.modo==="semana",dois=dts.length>1,rows=(semana&&dois)?2:1;
+  let head=`<div class="agcorner" style="grid-row:span ${rows}"></div>`;
+  if(semana){dias.forEach(d=>{const n=doDia(d).filter(x=>dts.includes(x.dent)&&ATIVO(x)).length;head+=`<button type="button" class="agdh${d===hj?" hj":""}" data-vdia="${d}" style="grid-column:span ${dts.length}" aria-label="Abrir ${esc(dataLonga(d))}"><b>${SEMC[dow(d)]} ${pd(d).getDate()}</b><small>${n?(n===1?"1 consulta":n+" consultas"):"livre"}</small></button>`})}
+  if(!semana||dois){cols.forEach(({d,dent})=>{const n=doDia(d,dent).filter(ATIVO).length;head+=`<div class="agch${semana?" sm":""}"><span class="agdot" aria-hidden="true">${dent.charAt(0)}</span><b>${semana?esc(dent):esc(dentNome(dent))}</b>${semana?"":`<small>${n===1?"1 consulta":n+" consultas"}</small>`}</div>`})}
+  let horas=`<div class="aghrs" style="height:${H}px">`;
+  for(let m=t0;m<t1;m+=60)horas+=`<span style="top:${(m-t0)*px}px">${hm(m)}</span>`;
+  horas+=`</div>`;
+  let corpo="";
+  cols.forEach(({d,dent})=>{corpo+=coluna(d,dent,L.filter(x=>x.d===d&&x.dent===dent),t0,t1,px,passo,d===hj?nowM:null)});
+  return`<div class="agscroll${semana?" sem":""}"><div class="aggrid${semana?" sem":""}${semana&&dois?" dois":""}" style="--n:${cols.length}">${head}${horas}${corpo}</div></div>`;
+ }
+ function coluna(d,dent,lista,t0,t1,px,passo,nowM){
+  const iv=intervalos(dent,d),bl=bloqueios(d,dent);
+  let h=`<div class="agcol${pd(d).getDay()===0||!iv.length?" folga":""}" style="height:${(t1-t0)*px}px;--hr:${60*px}px">`;
+  iv.forEach(([a,b])=>{h+=`<div class="agwk" style="top:${(a-t0)*px}px;height:${(b-a)*px}px"></div>`});
+  const blq=bl.map(b=>({a:b.hi?m2(b.hi):0,b:b.hf?m2(b.hf):24*60,mot:b.mot||"Bloqueado"}));
+  blq.forEach(b=>{const a=Math.max(b.a,t0),z=Math.min(b.b,t1);if(z>a)h+=`<div class="agblq" style="top:${(a-t0)*px}px;height:${(z-a)*px}px"><span>${esc(b.mot)}</span></div>`});
+  const at=lista.filter(ATIVO);
+  const ocupado=(s,e)=>at.some(x=>{const a=m2(x.h),b=a+(+x.min||30);return a<e&&b>s})||blq.some(b=>b.a<e&&b.b>s);
+  if(d>=hojeISO()){
+   for(let s=t0;s<t1;s+=passo){const e=s+passo;if(!iv.some(([a,b])=>s>=a&&e<=b))continue;if(ocupado(s,e))continue;
+    if(nowM!=null&&e<=nowM)continue;
+    h+=`<button type="button" class="agfree" data-livre="${d}|${esc(dent)}|${hm(s)}" style="top:${(s-t0)*px}px;height:${passo*px}px" aria-label="Marcar ${esc(dataLonga(d))} às ${hm(s)} com ${esc(dentNome(dent))}"><span>+ ${hm(s)}</span></button>`}
+  }
+  const vis=lista.filter(x=>ATIVO(x)||V.desm).filter(x=>m2(x.h)!=null).sort((a,b)=>m2(a.h)-m2(b.h)||(+b.min||30)-(+a.min||30));
+  /* faixas para consultas que se sobrepõem */
+  let grupo=[],fimG=-1;const lanes=new Map();
+  const fecha=()=>{const n=Math.max(1,...grupo.map(x=>lanes.get(x.id).l+1));grupo.forEach(x=>{lanes.get(x.id).n=n});grupo=[]};
+  vis.forEach(x=>{const a=m2(x.h),b=a+(+x.min||30);if(a>=fimG&&grupo.length)fecha();
+   const usados=grupo.filter(y=>{const ya=m2(y.h),yb=ya+(+y.min||30);return ya<b&&yb>a}).map(y=>lanes.get(y.id).l);
+   let l=0;while(usados.includes(l))l++;lanes.set(x.id,{l,n:1});grupo.push(x);fimG=Math.max(fimG,b)});
+  if(grupo.length)fecha();
+  vis.forEach(x=>{const a=m2(x.h),dur=+x.min||30,{l,n}=lanes.get(x.id);
+   const top=(Math.max(a,t0)-t0)*px,hg=Math.max(22,Math.min(dur*px,(t1-Math.max(a,t0))*px)-2);
+   h+=evento(x,top,hg,l*100/n,100/n)});
+  if(nowM!=null&&nowM>=t0&&nowM<=t1)h+=`<div class="agnow" style="top:${(nowM-t0)*px}px" aria-hidden="true"></div>`;
+  return h+`</div>`;
+ }
+ const curto=n=>{const p=String(n||"").split(/\s+/).filter(w=>w&&!CON.includes(norm(w)));return p.length>1?p[0]+" "+p[p.length-1].charAt(0)+".":p[0]||""};
+ function evento(x,top,hg,left,w){
+  const t=tipo(x.tipo),al=alertasDe(x).length,st=x.st||"ag";
+  const lbl=`${x.h} a ${fim(x)}, ${nomeDe(x)}, ${t.nome}, ${dentNome(x.dent)}${st!=="ag"?", "+ST[st]:""}${al?", tem alerta de saúde":""}`;
+  return`<button type="button" class="agev st-${st}${hg<40?" curto":""}" data-id="${esc(x.id)}" style="top:${top}px;height:${hg}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px);--c:${t.cor};--cbg:${mix(t.cor,.16)};--ct:${mix(t.cor,.9,[30,26,22])}" aria-label="${esc(lbl)}">
+   <span class="agl1"><span class="agh">${esc(x.h)}</span>${al?`<svg class="i agal" aria-hidden="true"><use href="#i-alert"/></svg>`:""}<b>${esc(V.modo==="semana"?curto(nomeDe(x)):nomeDe(x))}</b></span>
+   <span class="agl2">${esc(t.nome)}${x.obs?" · "+esc(x.obs):""}</span>${st!=="ag"?`<span class="agst">${ST[st]}</span>`:""}</button>`;
+ }
+ /* celular, semana: lista por dia */
+ function listaSemana(L){
+  const hj=hojeISO();let h=`<div class="agls">`;
+  diasSemana().forEach(d=>{
+   const it=L.filter(x=>x.d===d&&(ATIVO(x)||V.desm)).sort((a,b)=>String(a.h).localeCompare(String(b.h)));
+   h+=`<section class="agld${d===hj?" hj":""}"><button type="button" class="agldh" data-vdia="${d}"><b>${esc(cap(dataLonga(d)))}</b><small>${it.filter(ATIVO).length?(it.filter(ATIVO).length===1?"1 consulta":it.filter(ATIVO).length+" consultas"):"Nenhuma consulta"}</small><svg class="i" aria-hidden="true"><use href="#i-go"/></svg></button>`;
+   h+=it.map(x=>{const t=tipo(x.tipo),st=x.st||"ag";return`<button type="button" class="agli st-${st}" data-id="${esc(x.id)}" style="--c:${t.cor};--cbg:${mix(t.cor,.16)}"><span class="agt">${esc(x.h)}<small>${esc(fim(x))}</small></span><span class="agn"><b>${alertasDe(x).length?`<svg class="i agal" aria-hidden="true"><use href="#i-alert"/></svg>`:""}${esc(nomeDe(x))}</b><small>${esc(t.nome)}${V.dent==="ambos"?" · "+esc(dentNome(x.dent)):""}</small></span>${st!=="ag"?`<span class="agst">${ST[st]}</span>`:""}</button>`}).join("");
+   h+=`</section>`;
+  });
+  return h+`</div>`;
+ }
+ /* coluna lateral: lista de espera, retornos, ajustes, PDF, legenda */
+ function lado(){
+  const el=g("age-side");if(!el)return;
+  const esp=(P.esp&&Array.isArray(P.esp.itens)?P.esp.itens:[]);
+  const ret=retornos();
+  const tps=cfg().tipos;
+  el.innerHTML=`<section class="card agcard"><div class="odh"><h2>Lista de espera</h2><button type="button" class="btn sec rbtn" data-a="espnovo">Adicionar</button></div>
+   ${esp.length?esp.map(x=>`<div class="agesp"><span><b>${esc(x.nome||"Sem nome")}</b><small>${esc([x.dent?dentNome(x.dent):"",x.tipo?tipo(x.tipo).nome:"",x.pref||"",x.tel||""].filter(Boolean).join(" · "))}</small>${x.desde?`<small>Desde ${esc(dataCurta(x.desde))}</small>`:""}</span><span class="agespb"><button type="button" class="btn rbtn" data-a="espmarc" data-id="${esc(x.id)}">Marcar</button><button type="button" class="xbtn" data-a="esptira" data-id="${esc(x.id)}" aria-label="Tirar ${esc(x.nome||"")} da lista"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></span></div>`).join(""):`<p class="hint" style="margin:0">Ninguém esperando encaixe.</p>`}
+  </section>
+  <section class="card agcard"><div class="odh"><h2>Retornos para marcar</h2></div>
+   ${ret.length?ret.map(({id,p,dias,prox})=>`<div class="agesp"><span><b>${esc(p.nome||"Sem nome")}</b><small class="${dias<0?"late":""}">${esc(RET.rotulo(p.retorno))}${p.retMotivo?" · "+esc(p.retMotivo):""}</small>${prox?`<small class="okt">Marcado: ${esc(dataCurta(prox.d))} às ${esc(prox.h)}</small>`:""}</span>${prox?"":`<span class="agespb"><button type="button" class="btn sec rbtn" data-a="retmarc" data-id="${esc(id)}">Marcar</button></span>`}</div>`).join(""):`<p class="hint" style="margin:0">Nenhum retorno vencido ou nos próximos 14 dias.</p>`}
+  </section>
+  <section class="card agcard"><h2>Ferramentas</h2>
+   <div class="agtools"><button type="button" class="btn sec" data-a="pdf"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>PDF da agenda do dia</button><button type="button" class="btn sec" data-a="ajustes"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg>Horários, tipos e bloqueios</button></div>
+   <label class="chk" style="margin-top:12px"><input type="checkbox" id="age-desm" ${V.desm?"checked":""}> Mostrar consultas desmarcadas</label>
+   <p class="ph" id="age-pdfst" role="status"></p>
+   <div class="agleg">${tps.map(t=>`<span><i style="background:${esc(t.cor)}"></i>${esc(t.nome)}</span>`).join("")}</div>
+  </section>`;
+  const dm=g("age-desm");if(dm)dm.onchange=()=>{V.desm=dm.checked;lembra();render()};
+ }
+ function retornos(){
+  const P2=CAD.state;if(!P2.ok)return[];
+  const hj=hojeISO();
+  const L=[...P2.map].filter(([,p])=>p.retorno&&RET.dias(p.retorno)!=null&&RET.dias(p.retorno)<=14).map(([id,p])=>({id,p,dias:RET.dias(p.retorno)})).sort((a,b)=>a.dias-b.dias).slice(0,8);
+  L.forEach(x=>{x.prox=proxDe(x.id,hj)});
+  return L;
+ }
+ /* próxima consulta de um paciente (consulta pequena por paciente, guardada por 2 minutos) */
+ function proxDe(pid,hj){
+  const known=[...conhecidos().values()].filter(x=>x.pac===pid&&x.d>=hj&&(x.st==="ag"||x.st==="ch")).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h))[0];
+  const c=P.prox[pid];
+  if(c&&Date.now()-c.t<120000){const r=c.x;if(known&&(!r||(known.d+known.h)<(r.d+r.h)))return known;return r}
+  if(!c||Date.now()-c.t>=120000){P.prox[pid]={t:Date.now(),x:known||null};
+   if(db()&&P.modoQ!=="todos"){try{db().collection("agenda").where("pac","==",pid).get().then(sn=>{const r=sn.docs.map(d=>Object.assign({id:d.id},d.data())).filter(x=>x.d>=hj&&(x.st==="ag"||x.st==="ch")).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h))[0]||null;P.prox[pid]={t:Date.now(),x:r};if(!g("agep").hidden)lado()}).catch(()=>{})}catch(e){}}
+   else if(P.modoQ==="todos"&&P.todos){const r=[...P.todos].map(([id,x])=>Object.assign({id},x)).filter(x=>x.pac===pid&&x.d>=hj&&(x.st==="ag"||x.st==="ch")).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h))[0]||null;P.prox[pid]={t:Date.now(),x:r}}
+  }
+  return(P.prox[pid]&&P.prox[pid].x)||known||null;
+ }
+ function ladoClique(e){
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+  if(a==="espnovo")espForm({});
+  else if(a==="espmarc"){const x=espItens().find(i=>i.id===id);if(x)novo({pac:x.pac,nome:x.nome,tel:x.tel,dent:x.dent,tipo:x.tipo,obs:x.obs,esp:x.id})}
+  else if(a==="esptira")espTira(id);
+  else if(a==="retmarc"){const p=CAD.state.map.get(id);if(p)novo({pac:id,tipo:"ret",dent:p.dentista||"",obs:p.retMotivo||"",d:p.retorno>=hojeISO()?p.retorno:""})}
+  else if(a==="ajustes")ajustes("hor");
+  else if(a==="pdf")pdfDia();
+ }
+
+ /* ----- janela (detalhe, formulário, lista de espera, ajustes) ----- */
+ let SHlast=null;
+ function abreSheet(tipoS,html,larga){
+  const s=g("age-sheet");V.sheet=tipoS;
+  g("age-shc").innerHTML=html;g("age-shp").classList.toggle("larga",!!larga);
+  if(s.hidden){SHlast=document.activeElement;s.hidden=false;document.documentElement.classList.add("shopen")}
+  setTimeout(()=>{const f=s.querySelector("[data-foco]")||s.querySelector(".shx");try{f&&f.focus({preventScroll:true})}catch(e){}},40);
+ }
+ function fechaSheet(){
+  const s=g("age-sheet");if(!s)return;s.hidden=true;g("age-shc").innerHTML="";document.documentElement.classList.remove("shopen");
+  V.sheet=null;V.detId=null;F=null;
+  try{if(SHlast&&document.body.contains(SHlast))SHlast.focus({preventScroll:true})}catch(e){}
+ }
+ function ligarSheet(){
+  const s=g("age-sheet");
+  s.addEventListener("click",e=>{if(e.target.classList.contains("shbg")){if(V.sheet==="form"&&F&&F.sujo)return;fechaSheet()}if(e.target.closest(".shx"))fechaSheet()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&V.sheet&&!s.hidden){fechaSheet()}});
+ }
+ const cabSheet=(t,sub,cor)=>`<div class="shh"${cor?` style="--c:${cor}"`:""}><div><h2 id="age-sht" tabindex="-1" data-foco="1">${t}</h2>${sub?`<p>${sub}</p>`:""}</div><button type="button" class="xbtn shx" aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>`;
+
+ /* detalhe de uma consulta */
+ function detalhe(id,refresh){
+  const x=porId(id);
+  if(!x){if(refresh&&V.sheet==="det"){g("age-shc").innerHTML=cabSheet("Consulta não encontrada","Ela pode ter sido excluída em outro aparelho.")}return}
+  if(!refresh||V.detId!==id)V.detConf="";
+  V.detId=id;
+  const t=tipo(x.tipo),p=pacDe(x),al=alertasDe(x),st=x.st||"ag";
+  const html=cabSheet(esc(nomeDe(x)),esc(cap(dataLonga(x.d)))+" · "+esc(x.h)+" às "+esc(fim(x))+" ("+esc(durTxt(+x.min||30))+")",t.cor)+
+  `<div class="shb">
+   <div class="agdet"><span class="agtp" style="--c:${t.cor};--cbg:${mix(t.cor,.16)}">${esc(t.nome)}</span><span class="tgd">${esc(dentNome(x.dent))}</span>${x.ser?`<span class="tg">Repete · ${esc(String(x.serN||""))} de ${esc(String(x.serT||""))}</span>`:""}</div>
+   ${telDe(x)?`<p class="agtel">Telefone: <b>${esc(telDe(x))}</b></p>`:""}
+   ${x.obs?`<p class="agobs">${esc(x.obs)}</p>`:""}
+   ${al.length?`<div class="anal"><b>Alertas da anamnese</b><ul>${al.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>`:""}
+   ${p?"":`<div class="al warn" style="margin-top:10px">Paciente sem cadastro. <button type="button" class="lnk2" data-a="ligar">Ligar a um paciente salvo</button> ou <button type="button" class="lnk2" data-a="cadastrar">cadastrar agora</button>.</div><div id="ad-lig" hidden></div>`}
+   <h3 style="margin-top:16px">Situação</h3>
+   <div class="agsts" role="radiogroup" aria-label="Situação da consulta">${Object.keys(ST).map(k=>`<button type="button" role="radio" class="ags-${k}" data-st="${k}" aria-checked="${st===k}">${ST[k]}</button>`).join("")}</div>
+   <p class="ph" id="ad-st" role="status"></p>
+   <div class="prow agdbt">
+    <button type="button" class="btn" data-a="atender"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg>Atender</button>
+    ${p?`<button type="button" class="btn sec" data-a="ficha"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Abrir ficha</button>`:""}
+    <button type="button" class="btn sec" data-a="editar">Editar ou remarcar</button>
+    <button type="button" class="btn sec dang" data-a="excluir">Excluir</button>
+   </div>
+   <div id="ad-conf"></div>
+   <p class="ph">Atender abre o Novo atendimento com os dados do paciente. Ao salvar lá, a consulta fica como atendida.</p>
+  </div>`;
+  if(!(refresh&&V.sheet==="det"&&g("ad-lig")&&!g("ad-lig").hidden))abreSheet("det",html);
+  else return;
+  const c=g("age-shc");
+  c.querySelector(".agsts").onclick=async e=>{const b=e.target.closest("[data-st]");if(!b)return;const s=g("ad-st");s.textContent="Salvando…";s.className="ph";
+   try{await mudaSt(id,b.dataset.st);s.textContent="Situação: "+ST[b.dataset.st]+".";s.className="ph ok"}catch(err){s.textContent=errMsg(err);s.className="ph bad"}};
+  c.querySelector(".agdbt").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+   if(a==="atender")atender(id);else if(a==="ficha"){fechaSheet();CAD.ui.open=x.pac;showPage("cad")}
+   else if(a==="editar")editar(id);else if(a==="excluir")confExcluir(x)};
+  const w=c.querySelector(".al.warn");if(w)w.onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;
+   if(b.dataset.a==="ligar")ligarBusca(x);else if(b.dataset.a==="cadastrar"){b.disabled=true;cadastrarDe(x)}};
+  if(V.detConf===id)confExcluir(x);
+ }
+ function confExcluir(x){
+  const el=g("ad-conf");V.detConf=x.id;
+  el.innerHTML=`<div class="al bad" style="margin-top:12px"><b>Excluir esta consulta?</b> Para guardar o histórico, prefira marcar como Desmarcou ou Faltou.<div class="prow"><button type="button" class="btn dangf rbtn" data-x="1">Excluir só esta</button>${x.ser?`<button type="button" class="btn dangf rbtn" data-x="serie">Esta e as próximas da série</button>`:""}<button type="button" class="btn sec rbtn" data-x="0">Cancelar</button></div></div>`;
+  el.onclick=async e=>{const b=e.target.closest("[data-x]");if(!b)return;if(b.dataset.x==="0"){el.innerHTML="";V.detConf="";return}
+   const s=g("ad-st");s.textContent="Excluindo…";s.className="ph";
+   try{
+    if(b.dataset.x==="serie"){const L=await daSerie(x.ser);for(const y of L.filter(y=>(+y.serN||0)>=(+x.serN||0)))await db().doc("agenda/"+y.id).delete()}
+    else await db().doc("agenda/"+x.id).delete();
+    if(x.pac)delete P.prox[x.pac];
+    fechaSheet();
+   }catch(err){s.textContent=errMsg(err);s.className="ph bad"}};
+ }
+ async function daSerie(ser){
+  if(P.modoQ==="todos"&&P.todos)return[...P.todos].map(([id,x])=>Object.assign({id},x)).filter(x=>x.ser===ser);
+  const sn=await db().collection("agenda").where("ser","==",ser).get();
+  return sn.docs.map(d=>Object.assign({id:d.id},d.data()));
+ }
+ function ligarBusca(x){
+  const el=g("ad-lig");el.hidden=false;
+  el.innerHTML=`<label class="srch" style="margin-top:8px"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="ad-q" placeholder="Buscar paciente salvo" autocomplete="off" aria-label="Buscar paciente salvo" value="${esc(x.nome||"")}"></label><div class="obres" id="ad-res"></div>`;
+  const q=g("ad-q"),res=g("ad-res");
+  const lista=()=>{const L=achaPacs(q.value).slice(0,6);res.innerHTML=L.length?L.map(([pid,p])=>`<button type="button" data-pid="${esc(pid)}"><span><b>${esc(p.nome||"Sem nome")}</b><small>${esc([p.cpf?"CPF "+p.cpf:"",p.fone||""].filter(Boolean).join(" · ")||"Sem CPF")}</small></span><svg class="i" aria-hidden="true"><use href="#i-go"/></svg></button>`).join(""):`<p class="hint" style="margin:6px 0 0">Nenhum paciente salvo com esse nome.</p>`};
+  q.oninput=lista;lista();q.focus();
+  res.onclick=async e=>{const b=e.target.closest("[data-pid]");if(!b)return;const {id:_i,...body}=x;body.pac=b.dataset.pid;body.atual=new Date().toISOString();
+   try{await gravar(x.id,body);V.detConf="";detalhe(x.id)}catch(err){g("ad-st").textContent=errMsg(err);g("ad-st").className="ph bad"}};
+ }
+ async function cadastrarDe(x){
+  const s=g("ad-st");s.textContent="Cadastrando…";s.className="ph";
+  try{const now=new Date().toISOString(),ref=db().collection("pacientes").doc();
+   await CAD.gravarPaciente(ref.id,{nome:PAC.nomeProprio(x.nome||"Sem nome"),cpf:"",cpfd:"",endereco:"",fone:x.tel?PAC.fmtFone(x.tel):"",dentista:x.dent||"",atend:[],criado:now,atual:now});
+   const {id:_i,...body}=x;body.pac=ref.id;body.atual=now;await gravar(x.id,body);
+   s.textContent="Paciente cadastrado. Complete a ficha quando puder.";s.className="ph ok";setTimeout(()=>detalhe(x.id),400);
+  }catch(err){s.textContent=errMsg(err);s.className="ph bad"}
+ }
+ /* busca de pacientes salvos por nome, CPF ou telefone */
+ function achaPacs(t){
+  const n=norm(t).replace(/[^a-z0-9 ]/g," ").trim(),dg=String(t||"").replace(/\D/g,"");if(!n&&dg.length<3)return[];
+  const toks=n.split(/\s+/).filter(w=>w&&!["da","de","do","das","dos","e"].includes(w));
+  return[...CAD.state.map].map(([id,p])=>{const pn=norm(p.nome).split(/\s+/);let sc=0;
+    if(toks.length&&toks.every(w=>pn.some(x=>x.startsWith(w))))sc=2+toks.filter(w=>pn.includes(w)).length+(pn[0]&&toks[0]&&pn[0].startsWith(toks[0])?1:0);
+    if(dg.length>=3&&(String(p.cpfd||"").includes(dg)||String(p.fone||"").replace(/\D/g,"").includes(dg)))sc=Math.max(sc,3);
+    return{id,p,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc||String(a.p.nome||"").localeCompare(String(b.p.nome||""),"pt-BR")).map(x=>[x.id,x.p]);
+ }
+
+ /* ----- formulário: novo horário ou editar ----- */
+ let F=null;
+ function novo(pre){
+  pre=pre||{};
+  const p=pre.pac&&CAD.state.map.get(pre.pac);
+  const dent=pre.dent||(p&&p.dentista)||(V.dent!=="ambos"?V.dent:"")||DENT_ULT||"";
+  const tp=pre.tipo||"aval";
+  F={id:null,pac:pre.pac||"",nome:pre.nome||(p&&p.nome)||"",tel:pre.tel||(p&&p.fone)||"",dent,d:pre.d||(V.dia>=hojeISO()?V.dia:hojeISO()),h:pre.h||"",min:pre.min||tipo(tp).min,minAuto:!pre.min,tipo:tp,obs:pre.obs||"",rep:"",n:6,esp:pre.esp||"",sujo:false,voz:!!pre.voz};
+  if(!F.h)F.h=sugereHora(F.d,F.dent,F.min)||"";
+  abreForm();
+  return F;
+ }
+ function editar(id){
+  const x=porId(id);if(!x)return;
+  F={id:x.id,pac:x.pac||"",nome:x.nome||"",tel:x.tel||"",dent:x.dent||"",d:x.d,h:x.h,min:+x.min||30,minAuto:false,tipo:x.tipo||"out",obs:x.obs||"",rep:"",n:6,ser:x.ser||"",serN:x.serN||0,aplSerie:false,st:x.st||"ag",criado:x.criado||"",sujo:false};
+  abreForm();
+ }
+ /* primeiro horário livre do dia para o dentista (a partir de agora, se for hoje) */
+ function sugereHora(d,dent,min){
+  if(!dent||!d)return"";const c=cfg(),iv=intervalos(dent,d),L=doDia(d,dent).filter(ATIVO);
+  const agora=new Date(),nowM=d===hojeISO()?agora.getHours()*60+agora.getMinutes():-1;
+  const blq=bloqueios(d,dent).map(b=>[b.hi?m2(b.hi):0,b.hf?m2(b.hf):1440]);
+  for(const[a,b]of iv)for(let s=a;s+min<=b;s+=c.passo){if(s<nowM)continue;const e=s+min;
+   if(L.some(x=>{const xa=m2(x.h),xb=xa+(+x.min||30);return xa<e&&xb>s}))continue;if(blq.some(([ba,bb])=>ba<e&&bb>s))continue;return hm(s)}
+  return"";
+ }
+ function abreForm(){
+  const ed=!!F.id,c=cfg();
+  const html=cabSheet(ed?"Editar consulta":"Novo horário",ed?"Mude o que precisar e salve.":"Escolha o paciente, o dentista e o horário.")+
+  `<div class="shb agf">
+   <label class="plab" for="af-q">Paciente</label>
+   <div id="af-pacw"></div>
+   <div class="pf">
+    <div class="full"><span class="plab">Dentista</span><div class="seg agseg" id="af-dent" role="radiogroup" aria-label="Dentista">${DENTS.map(d=>`<button type="button" role="radio" data-d="${esc(d)}" aria-checked="${F.dent===d}">${esc(dentNome(d))}</button>`).join("")}</div></div>
+    <div><label for="af-d">Data</label><input type="date" id="af-d" value="${esc(F.d)}"></div>
+    <div><label for="af-h">Hora</label><input type="time" id="af-h" step="300" value="${esc(F.h)}"></div>
+    <div><label for="af-tipo">Tipo</label><select id="af-tipo">${c.tipos.map(t=>`<option value="${esc(t.id)}" ${t.id===F.tipo?"selected":""}>${esc(t.nome)}</option>`).join("")}${c.tipos.some(t=>t.id===F.tipo)?"":`<option value="${esc(F.tipo)}" selected>${esc(tipo(F.tipo).nome)}</option>`}</select></div>
+    <div><label for="af-min">Duração</label><select id="af-min">${[...new Set(DUR.concat([F.min]))].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===F.min?"selected":""}>${esc(durTxt(n))}</option>`).join("")}</select></div>
+    <div class="full"><label for="af-obs">Observação (opcional)</label><input type="text" id="af-obs" autocomplete="off" value="${esc(F.obs)}" placeholder="Ex.: trazer a radiografia"></div>
+    ${ed?(F.ser?`<div class="full"><label class="chk"><input type="checkbox" id="af-apl"> Mudar também as próximas consultas desta série (hora, duração, tipo, dentista e observação)</label></div>`:""):`<div><label for="af-rep">Repetir</label><select id="af-rep"><option value="">Não repete</option><option value="7">Toda semana</option><option value="14">A cada 2 semanas</option><option value="m">Todo mês</option></select></div>
+    <div id="af-nw" hidden><label for="af-n">Quantas vezes, contando esta</label><input type="number" id="af-n" min="2" max="52" value="${F.n}" inputmode="numeric"></div>`}
+   </div>
+   <div id="af-av" aria-live="polite"></div>
+   <div class="prow"><button type="button" class="btn" id="af-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>${ed?"Salvar":"Marcar"}</span></button><button type="button" class="btn sec" id="af-no">Cancelar</button><button type="button" class="btn sec" id="af-mic" hidden><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>Ditar</span></button></div>
+   <p class="ph" id="af-st" role="status"></p>
+   <p class="ph" id="af-dica">${ed?"":"Dica: toque em Ditar e fale, por exemplo, “Maria Silva, quinta às 14 horas, com o Matheus, canal, uma hora”."}</p>
+  </div>`;
+  abreSheet("form",html);
+  pacUI();
+  const marca=()=>{F.sujo=true};
+  g("af-dent").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;F.dent=b.dataset.d;marca();g("af-dent").querySelectorAll("[data-d]").forEach(x=>x.setAttribute("aria-checked",String(x.dataset.d===F.dent)));if(!F.h)F.h=sugereHora(F.d,F.dent,F.min),g("af-h").value=F.h;formAvisos()};
+  g("af-d").onchange=()=>{F.d=g("af-d").value;marca();formAvisos()};
+  g("af-h").oninput=()=>{F.h=g("af-h").value;marca();formAvisos()};
+  g("af-tipo").onchange=()=>{F.tipo=g("af-tipo").value;marca();if(F.minAuto){F.min=tipo(F.tipo).min;const s=g("af-min");if(![...s.options].some(o=>+o.value===F.min))s.insertAdjacentHTML("beforeend",`<option value="${F.min}">${esc(durTxt(F.min))}</option>`);s.value=String(F.min)}formAvisos()};
+  g("af-min").onchange=()=>{F.min=+g("af-min").value;F.minAuto=false;marca();formAvisos()};
+  g("af-obs").oninput=()=>{F.obs=g("af-obs").value;marca()};
+  if(g("af-rep")){g("af-rep").onchange=()=>{F.rep=g("af-rep").value;g("af-nw").hidden=!F.rep;if(F.rep==="m"&&F.n===6){F.n=12;g("af-n").value=12}marca();formAvisos()};g("af-n").oninput=()=>{F.n=Math.max(2,Math.min(52,+g("af-n").value||2));marca();formAvisos()}}
+  if(g("af-apl"))g("af-apl").onchange=()=>{F.aplSerie=g("af-apl").checked};
+  g("af-ok").onclick=()=>salvarForm(false);
+  g("af-no").onclick=fechaSheet;
+  /* ditado dentro do formulário */
+  const mic=g("af-mic");
+  const ALVO={final:t=>{aplicarFala(t);g("af-st").textContent="Entendi: "+t;g("af-st").className="ph"},partial:t=>{g("af-st").textContent=t?"… "+t:"";g("af-st").className="ph"}};
+  PAC.onDic(s=>{const m=g("af-mic");if(!m)return;m.hidden=!s.ok||(typeof VOZ!=="undefined"&&VOZ.ligado());const on=s.ouvindo&&s.alvo===ALVO;m.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-${on?"stop":"mic"}"/></svg><span>${on?"Parar":"Ditar"}</span>`;m.classList.toggle("rec",on)});
+  mic.onclick=()=>PAC.ouvir(ALVO);
+  F.alvo=ALVO;
+  assinar("form",{a:F.d,b:F.d});
+  formAvisos();
+ }
+ function pacUI(){
+  const w=g("af-pacw");if(!w)return;const p=F.pac&&CAD.state.map.get(F.pac);
+  if(p){w.innerHTML=`<div class="agpac"><span><b>${esc(p.nome||"Sem nome")}</b><small>${esc([p.cpf?"CPF "+p.cpf:"",p.fone||"",p.dentista?dentNome(p.dentista):""].filter(Boolean).join(" · ")||"Paciente salvo")}</small>${anamAlertas(p.anamnese).length?`<small class="cural">Anamnese: ${esc(anamAlertas(p.anamnese).join(" · "))}</small>`:""}</span><button type="button" class="btn sec rbtn" id="af-troca">Trocar</button></div>`;
+   g("af-troca").onclick=()=>{F.pac="";F.nome="";F.tel="";F.sujo=true;pacUI();formAvisos();g("af-q").focus()};return}
+  w.innerHTML=`<div class="curp"><input type="search" id="af-q" placeholder="Buscar paciente salvo ou digitar o nome" autocomplete="off" value="${esc(F.nome)}"><span class="curres" id="af-res" hidden></span></div>
+   <div class="pf"><div class="full"><label for="af-tel">Telefone (paciente novo)</label><input type="tel" id="af-tel" inputmode="tel" autocomplete="off" value="${esc(F.tel)}" placeholder="(11) 91234-5678"></div></div>
+   <p class="ph" id="af-pnote">${F.nome?"Paciente novo, sem cadastro. Basta o nome e o telefone; a ficha fica para depois.":"Comece a digitar: aparecem os pacientes salvos."}</p>`;
+  const q=g("af-q"),r=g("af-res");
+  const lista=()=>{const L=achaPacs(q.value).slice(0,6);if(!q.value.trim()){r.hidden=true;return}r.hidden=false;
+   r.innerHTML=(L.length?L.map(([id,pp])=>`<button type="button" data-id="${esc(id)}"><b>${esc(pp.nome||"Sem nome")}</b><small>${esc([pp.cpf?"CPF "+pp.cpf:"",pp.fone||""].filter(Boolean).join(" · ")||"Sem CPF")}</small></button>`).join(""):"")+`<button type="button" data-novo="1"><b>Usar “${esc(q.value.trim())}” como paciente novo</b><small>Sem cadastro por enquanto</small></button>`;
+   r.querySelectorAll("button").forEach(b=>b.onmousedown=e=>{e.preventDefault();if(b.dataset.id)escolhe(b.dataset.id);else{r.hidden=true;F.nome=PAC.nomeProprio(q.value.trim());q.value=F.nome;g("af-pnote").textContent="Paciente novo, sem cadastro. Basta o nome e o telefone; a ficha fica para depois.";g("af-tel").focus();formAvisos()}})};
+  q.oninput=()=>{F.nome=q.value;F.sujo=true;lista();g("af-pnote").textContent=F.nome.trim()?"Paciente novo, sem cadastro. Basta o nome e o telefone; a ficha fica para depois.":"Comece a digitar: aparecem os pacientes salvos.";formAvisos()};
+  q.onfocus=lista;q.onblur=()=>setTimeout(()=>{r.hidden=true},180);
+  q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const L=achaPacs(q.value);if(L.length===1)escolhe(L[0][0]);else r.hidden=true}};
+  g("af-tel").oninput=()=>{F.tel=g("af-tel").value;F.sujo=true};
+ }
+ function escolhe(id){const p=CAD.state.map.get(id);if(!p)return;F.pac=id;F.nome=p.nome||"";F.tel=p.fone||"";F.sujo=true;
+  if(!F.dent&&p.dentista){F.dent=p.dentista;g("af-dent").querySelectorAll("[data-d]").forEach(x=>x.setAttribute("aria-checked",String(x.dataset.d===F.dent)))}
+  pacUI();formAvisos()}
+ /* avisos: choque de horário, mesmo paciente no dia, fora do horário, bloqueio, data passada */
+ function avisos(f){
+  const out=[];if(!f||!f.d||!f.h||!f.dent)return out;
+  const a=m2(f.h),b=a+(+f.min||30);if(a==null)return out;
+  const L=[...conhecidos().values()].filter(x=>x.id!==f.id&&x.d===f.d&&ATIVO(x));
+  L.filter(x=>x.dent===f.dent&&m2(x.h)<b&&m2(x.h)+(+x.min||30)>a).forEach(x=>out.push({k:"choque",t:"Choca com "+nomeDe(x)+", das "+x.h+" às "+fim(x)+".",x}));
+  L.filter(x=>(f.pac&&x.pac===f.pac)||(!f.pac&&f.nome&&norm(x.nome)===norm(f.nome))).forEach(x=>out.push({k:"pac",t:(nomeDe(x).split(" ")[0])+" já tem consulta neste dia, às "+x.h+(x.dent!==f.dent?" com "+dentNome(x.dent):"")+".",x}));
+  const iv=intervalos(f.dent,f.d);
+  if(!iv.length)out.push({k:"fora",t:dentNome(f.dent)+" não atende "+(dow(f.d)===0?"aos domingos":dow(f.d)===6?"aos sábados":"neste dia da semana")+"."});
+  else if(!iv.some(([s,e])=>a>=s&&b<=e))out.push({k:"fora",t:"Fora do horário de "+dentNome(f.dent)+" ("+iv.map(([s,e])=>hm(s)+" às "+hm(e)).join(" e ")+")."});
+  bloqueios(f.d,f.dent).filter(bl=>{const x=bl.hi?m2(bl.hi):0,y=bl.hf?m2(bl.hf):1440;return x<b&&y>a}).forEach(bl=>out.push({k:"bloq",t:"Horário bloqueado: "+(bl.mot||"bloqueio")+"."}));
+  if(f.d<hojeISO()&&!f.id)out.push({k:"passado",t:"Esta data já passou."});
+  return out;
+ }
+ function formAvisos(){
+  if(!F||V.sheet!=="form")return;const el=g("af-av");if(!el)return;
+  if(F.d)assinar("form",{a:F.d,b:F.d});
+  const L=avisos(F),serio=L.some(x=>x.k==="choque"||x.k==="bloq"||x.k==="fora");
+  el.innerHTML=L.length?`<div class="al ${serio?"bad":"warn"}">${L.map(x=>esc(x.t)).join("<br>")}</div>`:"";
+  const b=g("af-ok");if(b)b.querySelector("span").textContent=serio?(F.id?"Salvar mesmo assim":"Marcar mesmo assim"):(F.id?"Salvar":"Marcar");
+ }
+ function datasSerie(f){
+  const L=[f.d];let d=f.d;const iv=dt=>intervalos(f.dent,dt).length>0;
+  for(let i=1;i<f.n;i++){
+   if(f.rep==="m"){d=somaMes(f.d,i);let k=0;while(!iv(d)&&k<6){d=soma(d,1);k++}}else d=soma(d,+f.rep);
+   L.push(d);
+  }
+  return L;
+ }
+ async function salvarForm(daVoz){
+  if(!F)return false;const s=g("af-st");
+  const nome=PAC.nomeProprio(String(F.nome||"").trim());
+  if(!F.pac&&!nome){s.textContent="Escolha o paciente ou digite o nome.";s.className="ph bad";return false}
+  if(!F.dent){s.textContent="Escolha o dentista.";s.className="ph bad";return false}
+  if(!F.d){s.textContent="Escolha a data.";s.className="ph bad";return false}
+  if(m2(F.h)==null){s.textContent="Escolha a hora.";s.className="ph bad";return false}
+  if(!db()){s.textContent="A agenda não está ligada ao banco de dados agora.";s.className="ph bad";return false}
+  /* paciente novo com nome igual a um salvo: liga sozinho se houver só um */
+  if(!F.pac&&nome){const iguais=[...CAD.state.map].filter(([,p])=>norm(p.nome)===norm(nome));if(iguais.length===1)F.pac=iguais[0][0]}
+  const now=new Date().toISOString(),p=F.pac&&CAD.state.map.get(F.pac);
+  const base={d:F.d,h:m2(F.h)!=null?hm(m2(F.h)):F.h,min:+F.min||30,dent:F.dent,pac:F.pac||"",nome:(p&&p.nome)||nome,tel:F.pac?((p&&p.fone)||F.tel||""):(F.tel?PAC.fmtFone(F.tel):""),tipo:F.tipo,obs:String(F.obs||"").trim(),atual:now};
+  s.textContent="Salvando…";s.className="ph";g("af-ok").disabled=true;
+  try{
+   if(F.id){
+    const old=porId(F.id)||{};
+    const body=Object.assign({},old,base,{st:old.st||F.st||"ag",criado:old.criado||F.criado||now});delete body.id;
+    await gravar(F.id,body);
+    if(F.ser&&F.aplSerie){const L=await daSerie(F.ser);for(const y of L.filter(y=>(+y.serN||0)>(+F.serN||0))){const {id:yid,...yb}=y;Object.assign(yb,{h:base.h,min:base.min,tipo:base.tipo,dent:base.dent,obs:base.obs,atual:now});await gravar(yid,yb)}}
+    const fid=F.id;fechaSheet();V.dia=base.d;if(!g("agep").hidden)render();
+    setTimeout(()=>{try{detalhe(fid)}catch(e){}},daVoz?0:300);
+    return true;
+   }
+   const datas=F.rep?datasSerie(F):[F.d],ser=F.rep?nid():"",pulou=[];
+   let n=0,primeiro="";
+   for(let i=0;i<datas.length;i++){
+    const d=datas[i];
+    if(F.rep&&i>0&&bloqueios(d,F.dent).some(b=>!b.hi&&!b.hf)){pulou.push(d);continue}
+    const id=nid(),body=Object.assign({},base,{d,st:"ag",criado:now});
+    if(ser)Object.assign(body,{ser,serN:i+1,serT:datas.length});
+    await gravar(id,body);n++;if(!primeiro)primeiro=id;
+   }
+   if(F.esp)await espTira(F.esp,true);
+   dentLembra(F.dent);
+   const msg=n>1?n+" consultas marcadas"+(pulou.length?"; "+pulou.length+" caíram em dias bloqueados ("+pulou.map(dataCurta).join(", ")+") e ficaram de fora":"")+".":"Consulta marcada.";
+   fechaSheet();V.dia=base.d;if(V.modo!=="semana"&&datas.length>1)V.modo="dia";
+   if(!g("agep").hidden)render();aviso(msg);
+   return true;
+  }catch(e){s.textContent=errMsg(e);s.className="ph bad";const b=g("af-ok");if(b)b.disabled=false;return false}
+ }
+ function aviso(t){V.flash={t,ate:Date.now()+6000};const st=g("age-state");if(st&&!g("agep").hidden){st.hidden=false;st.className="al ok";st.textContent=t}clearTimeout(aviso.t);aviso.t=setTimeout(()=>{if(!g("agep").hidden)render()},6100)}
+
+ /* ----- lista de espera ----- */
+ const espItens=()=>(P.esp&&Array.isArray(P.esp.itens)?P.esp.itens:[]).slice();
+ async function espGrava(L){await db().doc("config/espera").set({itens:L,atual:new Date().toISOString()})}
+ async function espTira(id,quieto){try{await espGrava(espItens().filter(x=>x.id!==id));if(!quieto)aviso("Tirado da lista de espera.")}catch(e){if(!quieto)aviso(errMsg(e))}}
+ function espForm(pre){
+  const E={pac:pre.pac||"",nome:pre.nome||"",tel:pre.tel||"",dent:pre.dent||(V.dent!=="ambos"?V.dent:""),tipo:pre.tipo||"",pref:pre.pref||"",obs:pre.obs||""};
+  abreSheet("esp",cabSheet("Lista de espera","Quem quer encaixe se abrir um horário.")+`<div class="shb">
+   <div class="pf"><div class="full"><label for="ae-nome">Paciente</label><div class="curp"><input type="search" id="ae-nome" autocomplete="off" value="${esc(E.nome)}" placeholder="Nome do paciente" data-foco="1"><span class="curres" id="ae-res" hidden></span></div></div>
+    <div><label for="ae-tel">Telefone</label><input type="tel" id="ae-tel" inputmode="tel" autocomplete="off" value="${esc(E.tel)}"></div>
+    <div><label for="ae-dent">Dentista</label>${dentSel("ae-dent",E.dent,"Qualquer um")}</div>
+    <div><label for="ae-tipo">Tipo</label><select id="ae-tipo"><option value="">Não definido</option>${cfg().tipos.map(t=>`<option value="${esc(t.id)}" ${t.id===E.tipo?"selected":""}>${esc(t.nome)}</option>`).join("")}</select></div>
+    <div><label for="ae-pref">Preferência</label><input type="text" id="ae-pref" autocomplete="off" value="${esc(E.pref)}" placeholder="Ex.: manhãs, segundas"></div>
+    <div class="full"><label for="ae-obs">Observação</label><input type="text" id="ae-obs" autocomplete="off" value="${esc(E.obs)}"></div></div>
+   <div class="prow"><button type="button" class="btn" id="ae-ok">Pôr na lista</button><button type="button" class="btn sec" id="ae-no">Cancelar</button></div><p class="ph" id="ae-st" role="status"></p></div>`);
+  const q=g("ae-nome"),r=g("ae-res");
+  q.oninput=()=>{E.nome=q.value;E.pac="";const L=achaPacs(q.value).slice(0,5);r.hidden=!L.length;r.innerHTML=L.map(([id,p])=>`<button type="button" data-id="${esc(id)}"><b>${esc(p.nome||"")}</b><small>${esc(p.fone||"")}</small></button>`).join("");
+   r.querySelectorAll("button").forEach(b=>b.onmousedown=e=>{e.preventDefault();const p=CAD.state.map.get(b.dataset.id);E.pac=b.dataset.id;E.nome=p.nome||"";q.value=E.nome;g("ae-tel").value=p.fone||"";if(p.dentista)g("ae-dent").value=p.dentista;r.hidden=true})};
+  q.onblur=()=>setTimeout(()=>{r.hidden=true},180);
+  g("ae-no").onclick=fechaSheet;
+  g("ae-ok").onclick=async()=>{const st=g("ae-st");const nome=PAC.nomeProprio(q.value.trim());if(!nome){st.textContent="Digite o nome.";st.className="ph bad";return}
+   const it={id:nid(),pac:E.pac,nome,tel:g("ae-tel").value.trim(),dent:g("ae-dent").value,tipo:g("ae-tipo").value,pref:g("ae-pref").value.trim(),obs:g("ae-obs").value.trim(),desde:hojeISO()};
+   st.textContent="Salvando…";st.className="ph";
+   try{await espGrava(espItens().concat([it]));fechaSheet();aviso(nome+" entrou na lista de espera.")}catch(e){st.textContent=errMsg(e);st.className="ph bad"}};
+ }
+
+ /* ----- ajustes: horários de cada dentista, tipos de consulta, bloqueios ----- */
+ function ajustes(aba,dent){
+  const c=cfg();dent=dent||(V.dent!=="ambos"?V.dent:DENTS[0]);
+  const tabs=[["hor","Horários"],["tip","Tipos de consulta"],["blq","Bloqueios"]];
+  let corpo="";
+  if(aba==="hor"){
+   const G=c.grade[dent]||{};
+   corpo=`<div class="seg agseg" id="aj-dent" role="radiogroup" aria-label="Dentista">${DENTS.map(d=>`<button type="button" role="radio" data-d="${esc(d)}" aria-checked="${d===dent}">${esc(dentNome(d))}</button>`).join("")}</div>
+   <div class="ajh">${[1,2,3,4,5,6,0].map(w=>{const L=G[w]||[],m=L[0]||["08:00","12:00"],t=L[1]||["14:00","18:00"],on=L.length>0;return`<div class="ajr" data-w="${w}"><label class="chk"><input type="checkbox" data-k="on" ${on?"checked":""}> ${SEMANA[w].replace("-feira","")}</label>
+    <span class="ajt"><input type="time" data-k="m0" value="${esc(L.length?m[0]:"08:00")}" aria-label="${SEMANA[w]}, início da manhã"><span>às</span><input type="time" data-k="m1" value="${esc(L.length?m[1]:"12:00")}" aria-label="${SEMANA[w]}, fim da manhã"></span>
+    <span class="ajt"><label class="chk sm"><input type="checkbox" data-k="ton" ${!on||L.length>1?"checked":""}> tarde</label><input type="time" data-k="t0" value="${esc(t[0])}" aria-label="${SEMANA[w]}, início da tarde"><span>às</span><input type="time" data-k="t1" value="${esc(t[1])}" aria-label="${SEMANA[w]}, fim da tarde"></span></div>`}).join("")}</div>
+   <div class="pf" style="margin-top:6px"><div><label for="aj-passo">Intervalo da grade</label><select id="aj-passo">${[15,20,30].map(n=>`<option value="${n}" ${n===c.passo?"selected":""}>${n} minutos</option>`).join("")}</select></div></div>
+   <div class="prow"><button type="button" class="btn" id="aj-sv">Salvar horários de ${esc(dentNome(dent))}</button></div>`;
+  }else if(aba==="tip"){
+   corpo=`<p class="hint">A duração entra sozinha ao escolher o tipo. A cor aparece na agenda.</p><div id="aj-tps">${c.tipos.map(t=>linhaTipo(t)).join("")}</div>
+   <div class="prow"><button type="button" class="btn sec" id="aj-tadd">Adicionar tipo</button><button type="button" class="btn" id="aj-sv">Salvar tipos</button></div>`;
+  }else{
+   const fut=c.bloq.filter(b=>(b.df||b.di)>=hojeISO()).sort((a,b)=>a.di.localeCompare(b.di));
+   corpo=`<p class="hint">Férias, feriados, cursos ou um horário de folga. Na agenda, o período fica riscado e não aparece como livre.</p>
+   <div class="ajbl">${fut.length?fut.map(b=>`<div class="agesp"><span><b>${esc(b.mot||"Bloqueio")}</b><small>${esc(b.dent?dentNome(b.dent):"Os dois dentistas")} · ${esc(dataCurta(b.di))}${b.df&&b.df!==b.di?" a "+esc(dataCurta(b.df)):""}${b.hi?" · "+esc(b.hi)+" às "+esc(b.hf||""):" · dia inteiro"}</small></span><button type="button" class="xbtn" data-rmb="${esc(b.id)}" aria-label="Apagar bloqueio"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>`).join(""):`<p class="hint" style="margin:0 0 8px">Nenhum bloqueio daqui para a frente.</p>`}</div>
+   <h3 style="margin-top:14px">Novo bloqueio</h3>
+   <div class="pf"><div><label for="ab-dent">Quem</label>${dentSel("ab-dent","","Os dois dentistas")}</div>
+    <div><label for="ab-mot">Motivo</label><input type="text" id="ab-mot" list="ab-mots" autocomplete="off" placeholder="Ex.: Férias"><datalist id="ab-mots"><option value="Férias"><option value="Feriado"><option value="Curso"><option value="Folga"><option value="Compromisso"></datalist></div>
+    <div><label for="ab-di">De</label><input type="date" id="ab-di" value="${esc(V.dia)}"></div><div><label for="ab-df">Até</label><input type="date" id="ab-df" value="${esc(V.dia)}"></div>
+    <div class="full"><label class="chk"><input type="checkbox" id="ab-int" checked> Dia inteiro</label></div>
+    <div class="abh" hidden><label for="ab-hi">Das</label><input type="time" id="ab-hi" value="12:00"></div><div class="abh" hidden><label for="ab-hf">Às</label><input type="time" id="ab-hf" value="13:00"></div></div>
+   <div class="prow"><button type="button" class="btn" id="aj-sv">Adicionar bloqueio</button></div>`;
+  }
+  abreSheet("aj",cabSheet("Ajustes da agenda","Valem para todos os aparelhos.")+`<div class="shb"><div class="ptabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" data-aj="${k}" aria-selected="${k===aba}">${l}</button>`).join("")}</div>${corpo}<p class="ph" id="aj-st" role="status"></p></div>`,true);
+  const c2=g("age-shc"),st=g("aj-st");
+  c2.querySelector(".ptabs").onclick=e=>{const b=e.target.closest("[data-aj]");if(b)ajustes(b.dataset.aj,dent)};
+  const ok=t=>{st.textContent=t;st.className="ph ok"},ruim=e=>{st.textContent=typeof e==="string"?e:errMsg(e);st.className="ph bad"};
+  if(aba==="hor"){
+   g("aj-dent").onclick=e=>{const b=e.target.closest("[data-d]");if(b)ajustes("hor",b.dataset.d)};
+   g("aj-sv").onclick=async()=>{
+    const G={};let erro="";
+    c2.querySelectorAll(".ajr").forEach(r=>{const w=r.dataset.w,v=k=>r.querySelector(`[data-k="${k}"]`),on=v("on").checked;if(!on)return;
+     const L=[[v("m0").value,v("m1").value]];if(v("ton").checked)L.push([v("t0").value,v("t1").value]);
+     L.forEach(([a,b])=>{if(m2(a)==null||m2(b)==null||m2(b)<=m2(a))erro="Confira os horários de "+SEMANA[w]+": o fim precisa ser depois do início."});G[w]=L});
+    if(erro)return ruim(erro);
+    const grade=Object.assign({},(P.cfg&&P.cfg.grade)||{},{[dent]:G});
+    st.textContent="Salvando…";st.className="ph";
+    try{await gravaCfg({grade,passo:+g("aj-passo").value});ok("Horários salvos.")}catch(e){ruim(e)}};
+  }else if(aba==="tip"){
+   const box=g("aj-tps");
+   g("aj-tadd").onclick=()=>{box.insertAdjacentHTML("beforeend",linhaTipo({id:"t"+nid().slice(0,5),nome:"",min:30,cor:CORES[box.children.length%CORES.length]}));box.lastElementChild.querySelector('[data-k="nome"]').focus()};
+   box.onclick=e=>{const b=e.target.closest("[data-rmt]");if(b)b.closest(".ajtp").remove()};
+   g("aj-sv").onclick=async()=>{const L=[...box.querySelectorAll(".ajtp")].map(r=>({id:r.dataset.id,nome:r.querySelector('[data-k="nome"]').value.trim(),min:+r.querySelector('[data-k="min"]').value||30,cor:r.querySelector('[data-k="cor"]').value||"#776f66"})).filter(t=>t.nome);
+    if(!L.length)return ruim("Deixe pelo menos um tipo.");
+    st.textContent="Salvando…";st.className="ph";try{await gravaCfg({tipos:L});ok("Tipos salvos.")}catch(e){ruim(e)}};
+  }else{
+   const int=g("ab-int");int.onchange=()=>c2.querySelectorAll(".abh").forEach(x=>x.hidden=int.checked);
+   c2.querySelector(".ajbl").onclick=async e=>{const b=e.target.closest("[data-rmb]");if(!b)return;try{await gravaCfg({bloq:cfg().bloq.filter(x=>x.id!==b.dataset.rmb)});ajustes("blq",dent)}catch(err){ruim(err)}};
+   g("aj-sv").onclick=async()=>{const di=g("ab-di").value,df=g("ab-df").value||di;
+    if(!di)return ruim("Escolha a data.");if(df<di)return ruim("A data final precisa ser depois da inicial.");
+    const b={id:nid(),dent:g("ab-dent").value,di,df,hi:int.checked?"":g("ab-hi").value,hf:int.checked?"":g("ab-hf").value,mot:g("ab-mot").value.trim()||"Bloqueio"};
+    if(!int.checked&&(m2(b.hi)==null||m2(b.hf)==null||m2(b.hf)<=m2(b.hi)))return ruim("Confira o horário do bloqueio.");
+    st.textContent="Salvando…";st.className="ph";
+    try{await gravaCfg({bloq:cfg().bloq.filter(x=>(x.df||x.di)>=soma(hojeISO(),-60)).concat([b])});ajustes("blq",dent);setTimeout(()=>{const s2=g("aj-st");if(s2){s2.textContent="Bloqueio adicionado.";s2.className="ph ok"}},60)}catch(e){ruim(e)}};
+  }
+ }
+ const linhaTipo=t=>`<div class="ajtp" data-id="${esc(t.id)}"><input type="color" data-k="cor" value="${esc(t.cor)}" aria-label="Cor"><input type="text" data-k="nome" value="${esc(t.nome)}" placeholder="Nome do tipo" aria-label="Nome do tipo" autocomplete="off"><select data-k="min" aria-label="Duração">${DUR.map(n=>`<option value="${n}" ${n===+t.min?"selected":""}>${esc(durTxt(n))}</option>`).join("")}</select><button type="button" class="xbtn" data-rmt="1" aria-label="Apagar tipo"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>`;
+ async function gravaCfg(patch){
+  if(!db())throw{code:"not_granted"};
+  const c=Object.assign({},P.cfg||{},patch,{atual:new Date().toISOString()});
+  await db().doc("config/agenda").set(c);P.cfg=c;
+ }
+
+ /* ----- atender: abre o Novo atendimento com os dados da consulta ----- */
+ function atender(id){
+  const x=porId(id);if(!x)return;
+  let pid=x.pac||"";
+  if(!pid){const L=[...CAD.state.map].filter(([,p])=>norm(p.nome)===norm(x.nome)||(x.tel&&String(p.fone||"").replace(/\D/g,"")&&String(p.fone||"").replace(/\D/g,"")===String(x.tel).replace(/\D/g,"")));if(L.length===1)pid=L[0][0]}
+  fechaSheet();
+  showPage("pac");
+  PAC.limpar();
+  P.atend={id:x.id,pac:pid,nome:nomeDe(x),h:x.h,dent:x.dent};
+  if((x.st||"ag")==="ag"&&x.d===hojeISO())mudaSt(x.id,"ch").catch(()=>{});
+  const p=pid&&CAD.state.map.get(pid);
+  PAC.atender({nome:(p&&p.nome)||x.nome||"",cpf:p&&p.cpf,endereco:p&&p.endereco,fone:(p&&p.fone)||x.tel||"",tratamento:tipo(x.tipo).nome+(x.obs?" – "+x.obs:""),dent:x.dent});
+  CAD.ui.savedId=pid||"";CAD.ui.savedAid="";CAD.ui.lastSig="";
+  try{document.getElementById("pa-nome").dispatchEvent(new Event("input",{bubbles:true}))}catch(e){}
+  bannerAtend();
+ }
+ function bannerAtend(){
+  const b=g("pa-age");if(!b)return;const a=P.atend;
+  if(!a){b.hidden=true;return}
+  b.hidden=false;b.className="al ok";
+  b.innerHTML=`<b>Atendendo ${esc(a.nome)}</b>, consulta das ${esc(a.h)} com ${esc(dentNome(a.dent))}. ${a.pac?"Ao salvar, o atendimento entra no cadastro e a consulta fica como atendida.":"Paciente ainda sem cadastro: ao salvar, ele é cadastrado e a consulta fica como atendida."} <button type="button" class="lnk2" id="pa-agx">Não é atendimento da agenda</button>`;
+  g("pa-agx").onclick=()=>{P.atend=null;CAD.ui.savedId="";bannerAtend()};
+ }
+ async function salvouPaciente(pid){
+  const a=P.atend;if(!a)return;
+  const x=porId(a.id);P.atend=null;
+  const b=g("pa-age");
+  try{if(x){const {id:_i,...body}=x;body.st="at";if(!body.pac)body.pac=pid;body.atual=new Date().toISOString();await gravar(a.id,body)}
+   if(b){b.hidden=false;b.className="al ok";b.textContent="Consulta da agenda marcada como atendida."}}
+  catch(e){if(b){b.hidden=false;b.className="al warn";b.textContent="O paciente foi salvo, mas não consegui marcar a consulta como atendida. Faça isso na agenda."}}
+ }
+ function limpouAnotador(){if(P.atend){P.atend=null}bannerAtend()}
+
+ /* ----- ficha do paciente: consultas e faltas ----- */
+ function ficha(pid,el){P.ficha={pid,el};assinar("pac",{pac:pid});renderFicha()}
+ function renderFicha(){
+  const f=P.ficha;if(!f||!f.el||!document.body.contains(f.el))return;
+  const L=itens("pac").filter(x=>x.pac===f.pid).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h)),hj=hojeISO();
+  const fut=L.filter(x=>x.d>=hj&&(x.st==="ag"||x.st==="ch")),pas=L.filter(x=>!fut.includes(x)).reverse();
+  const nf=L.filter(x=>x.st==="fa").length,nd=L.filter(x=>x.st==="de").length;
+  const linha=x=>{const t=tipo(x.tipo);return`<button type="button" class="agesp agfl" data-id="${esc(x.id)}"><span><b>${esc(cap(dataLonga(x.d)))} · ${esc(x.h)}</b><small>${esc(t.nome)} · ${esc(dentNome(x.dent))}</small></span><span class="agstt st-${x.st||"ag"}">${ST[x.st||"ag"]}</span></button>`};
+  f.el.innerHTML=`<div class="odh"><h2 style="margin:0">Consultas</h2><button type="button" class="btn sec rbtn" id="fa-marc"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Marcar consulta</button></div>
+   ${!pronto("pac")?`<p class="hint">Carregando…</p>`:""}
+   ${(nf||nd)?`<p class="agfal">${nf?`<span class="tga">${nf===1?"1 falta":nf+" faltas"}</span>`:""}${nd?`<span class="tg">${nd===1?"1 desmarcada":nd+" desmarcadas"}</span>`:""}</p>`:""}
+   ${fut.length?`<h3>Próximas</h3>${fut.map(linha).join("")}`:pronto("pac")?`<p class="hint" style="margin:6px 0 0">Nenhuma consulta marcada.</p>`:""}
+   ${pas.length?`<details class="rdet"><summary>Anteriores (${pas.length})</summary>${pas.slice(0,30).map(linha).join("")}</details>`:""}`;
+  g("fa-marc").onclick=()=>{const p=CAD.state.map.get(f.pid)||{};showPage("age");novo({pac:f.pid,dent:p.dentista||""})};
+  f.el.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{const x=porId(b.dataset.id);if(!x)return;V.dia=x.d;showPage("age");detalhe(x.id)});
+ }
+
+ /* ----- início: agenda de hoje ----- */
+ function renderHome(){
+  const box=g("hage");if(!box)return;
+  const P2=CAD.state;
+  if(!P2.ok||P2.denied){box.hidden=true;return}
+  if(P2.db)iniciar();
+  box.hidden=false;
+  const hj=hojeISO(),L=itens("hoje").filter(x=>x.d===hj&&ATIVO(x)).sort((a,b)=>String(a.h).localeCompare(String(b.h)));
+  const agora=new Date(),nowM=agora.getHours()*60+agora.getMinutes();
+  const linhas=DENTS.map(dent=>{const it=L.filter(x=>x.dent===dent),ch=it.filter(x=>x.st==="ch"),prox=it.filter(x=>(x.st||"ag")==="ag"&&m2(x.h)+(+x.min||30)>nowM)[0];
+   return`<button type="button" class="hagr" data-dent="${esc(dent)}"><span class="agdot" aria-hidden="true">${dent.charAt(0)}</span><span class="hagt"><b>${esc(dentNome(dent))}</b><small>${it.length?(it.length===1?"1 consulta":it.length+" consultas"):"Nenhuma consulta hoje"}${ch.length?" · na sala de espera: "+esc(ch.map(nomeDe).join(", ")):""}</small></span><span class="hagp">${prox?`<small>Próxima</small><b>${esc(prox.h)} · ${esc(nomeDe(prox).split(" ").slice(0,2).join(" "))}</b>`:it.length?`<small>Próxima</small><b>Nenhuma</b>`:""}</span><svg class="i" aria-hidden="true"><use href="#i-go"/></svg></button>`}).join("");
+  box.innerHTML=`<div class="hreth"><h2>Agenda de hoje</h2><button type="button" class="btn sec rbtn" id="hage-ab"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Abrir agenda</button></div>${!pronto("hoje")&&P.modoQ!=="todos"?`<p class="hint" style="margin:0">Carregando…</p>`:linhas}`;
+  g("hage-ab").onclick=()=>irPara(hojeISO(),"dia");
+  box.querySelectorAll("[data-dent]").forEach(b=>b.onclick=()=>irPara(hojeISO(),"dia",b.dataset.dent));
+ }
+
+ /* ----- PDF da agenda do dia ----- */
+ let jsp=null;
+ function carregaPDF(){
+  if(window.jspdf&&window.jspdf.jsPDF)return Promise.resolve(window.jspdf.jsPDF);if(jsp)return jsp;
+  jsp=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=()=>window.jspdf&&window.jspdf.jsPDF?ok(window.jspdf.jsPDF):no(new Error("pdf"));s.onerror=()=>{jsp=null;no(new Error("pdf"))};document.head.appendChild(s)});
+  return jsp;
+ }
+ function montaPDF(JS,d,dts){
+  const doc=new JS({unit:"mm",format:"a4"}),W=210,M=14,HMAX=297-16;let y=M;
+  const fonte=(t,sz)=>{doc.setFont("helvetica",t);doc.setFontSize(sz)};
+  const cor=(r,g2,b)=>doc.setTextColor(r,g2,b);
+  const agora=new Date();
+  fonte("bold",15);cor(46,43,39);doc.text("Centro Odontológico Piassi",M,y+5);
+  fonte("normal",9);cor(110,104,96);doc.text("Emitido em "+dataCurta(hojeISO())+"/"+agora.getFullYear()+" às "+hm(agora.getHours()*60+agora.getMinutes()),W-M,y+5,{align:"right"});
+  y+=9;doc.setDrawColor(168,96,63);doc.setLineWidth(0.6);doc.line(M,y,W-M,y);y+=8;
+  fonte("bold",13);cor(46,43,39);doc.text("Agenda · "+cap(dataLonga(d))+" de "+d.slice(0,4),M,y);y+=4;
+  const X=[M,M+24,M+82,M+114,M+146],WID=[22,56,30,30,36];
+  dts.forEach(dent=>{
+   const L=doDia(d,dent).filter(x=>ATIVO(x)||V.desm);
+   if(y+20>HMAX){doc.addPage();y=M}
+   y+=7;fonte("bold",11.5);cor(47,95,110);doc.text(dentNome(dent)+" · "+(L.filter(ATIVO).length===1?"1 consulta":L.filter(ATIVO).length+" consultas"),M,y);y+=2;
+   doc.setDrawColor(214,208,198);doc.setLineWidth(0.3);doc.line(M,y,W-M,y);y+=5;
+   fonte("bold",8.5);cor(110,104,96);["Horário","Paciente","Telefone","Tipo","Observação / situação"].forEach((h,i)=>doc.text(h,X[i],y));y+=4;
+   if(!L.length){fonte("normal",10);cor(110,104,96);doc.text("Nenhuma consulta.",M,y+2);y+=6;return}
+   L.forEach(x=>{
+    fonte("normal",10);
+    const nome=doc.splitTextToSize(nomeDe(x),WID[1]),obs=doc.splitTextToSize([x.obs||"",x.st&&x.st!=="ag"?ST[x.st]:""].filter(Boolean).join(" · "),WID[4]);
+    const hh=Math.max(nome.length,obs.length||1)*4.4+2.4;
+    if(y+hh>HMAX){doc.addPage();y=M+4}
+    cor(46,43,39);fonte("bold",10);doc.text(x.h+"–"+fim(x),X[0],y+3.4);
+    fonte("normal",10);doc.text(nome,X[1],y+3.4);doc.text(telDe(x)||"—",X[2],y+3.4);doc.text(doc.splitTextToSize(tipo(x.tipo).nome,WID[3]),X[3],y+3.4);
+    if(obs.length&&obs[0])doc.text(obs,X[4],y+3.4);
+    y+=hh;doc.setDrawColor(232,227,219);doc.line(M,y-0.8,W-M,y-0.8);
+   });
+  });
+  const np=doc.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);fonte("normal",7.5);cor(110,104,96);doc.text("Agenda de "+dataCurta(d)+" · página "+i+" de "+np,W-M,297-8,{align:"right"})}
+  return doc;
+ }
+ async function pdfDia(d){
+  d=d||V.dia;const s=g("age-pdfst");const st=(t,c)=>{if(s){s.textContent=t;s.className="ph"+(c?" "+c:"")}};
+  st("Preparando o PDF…");
+  let dl=null;try{dl=window.claude&&claude.use?await claude.use("downloads"):null}catch(e){}
+  try{
+   assinar("vista",V.modo==="semana"?faixa():{a:d,b:d});
+   const JS=await carregaPDF(),doc=montaPDF(JS,d,dentsVis()),nome="agenda-"+d+(V.dent==="ambos"?"":"-"+norm(V.dent))+".pdf";
+   if(!dl)throw{code:"sem"};
+   await dl.save({filename:nome,data:doc.output("blob")});
+   st("PDF pronto: "+nome+". Abra e mande imprimir.","ok");return true;
+  }catch(e){st(e&&e.code==="sem"?"Não deu para baixar arquivos aqui.":e&&e.message==="pdf"?"Não consegui carregar o gerador de PDF. Confira a internet.":"O PDF não foi baixado. Tente de novo.","bad");return false}
+ }
+
+ /* ----- entender uma fala: “Maria Silva, quinta às 14 horas, com o Matheus, canal, uma hora” ----- */
+ const NUM={zero:0,um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,catorze:14,quatorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50};
+ function numerar(t){const w=t.split(" "),out=[];
+  for(let i=0;i<w.length;i++){const x=w[i];if(x in NUM){let v=NUM[x];if(v>=20&&w[i+1]==="e"&&(w[i+2] in NUM)&&NUM[w[i+2]]>0&&NUM[w[i+2]]<10){v+=NUM[w[i+2]];i+=2}out.push(String(v));continue}out.push(x)}
+  return out.join(" ")}
+ const limpa=s=>" "+numerar(norm(s).replace(/(\d)\s*h\s*(\d{2})\b/g,"$1h$2").replace(/[“”"«»()]/g," ").replace(/[,;!?]+/g," ").replace(/\.(?!\d)/g," ").replace(/-/g," ").replace(/\s+/g," ").trim())+" ";
+ const MESN=MESES.map(norm);
+ const DSN={domingo:0,segunda:1,terca:2,quarta:3,quinta:4,sexta:5,sabado:6};
+ function lerData(t,base){
+  let m,d=null,span=null;
+  const ach=(re,f)=>{if(d)return;const r=re.exec(t);if(r){const v=f(r);if(v){d=v;span=[r.index,r.index+r[0].length]}}};
+  ach(/ depois de amanha /,()=>soma(base,2));
+  ach(/ amanha /,()=>soma(base,1));
+  ach(/ hoje /,()=>base);
+  ach(/ (?:(?:na|no|nesta|neste|nessa|nesse|esta|este|essa|esse|(proxim[ao])|dia de)\s+)?(domingo|segunda|terca|quarta|quinta|sexta|sabado)(?:\s*feira)?( que vem| da semana que vem| da proxima semana)? /,r=>{
+   const w=DSN[r[2]];let diff=(w-dow(base)+7)%7;if(diff===0)diff=7;let dd=soma(base,diff);
+   if((r[1]||r[3])&&dd<soma(segunda(base),7))dd=soma(dd,7);return dd});
+  const mk=(dia,mes,ano)=>{const b=pd(base);let a=ano?(+ano<100?2000+ +ano:+ano):b.getFullYear();
+   if(mes==null){mes=b.getMonth();if(dia<b.getDate())mes++}
+   const x=new Date(a,mes,dia);if(x.getDate()!==dia)return null;
+   if(!ano&&iso(x)<soma(base,-7))x.setFullYear(x.getFullYear()+1);return iso(x)};
+  ach(/ (?:dia )?(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))? /,r=>mk(+r[1],+r[2]-1,r[3]));
+  ach(new RegExp(" (?:dia )?(\\d{1,2})(?: de| do)? ("+MESN.join("|")+")(?: de (\\d{4}))? "),r=>mk(+r[1],MESN.indexOf(r[2]),r[3]));
+  ach(/ dia (\d{1,2})(?: do (\d{1,2}))? /,r=>mk(+r[1],r[2]?+r[2]-1:null));
+  return d?{d,span}:null;
+ }
+ function lerHora(t){
+  const per=(h,p)=>{h=+h;if(p==="tarde"||p==="noite"){if(h<12)h+=12}else if(!p&&h>=1&&h<=6)h+=12;return h};
+  const mm=x=>x==="meia"?30:x?+x:0;
+  const ok=(h,m)=>h>=0&&h<=23&&m>=0&&m<=59;
+  const tenta=(re,f)=>{const r=re.exec(t);if(!r)return null;const v=f(r);return v&&ok(v[0],v[1])?{h:hm(v[0]*60+v[1]),span:[r.index,r.index+r[0].length]}:null};
+  return tenta(/ (?:as|a|ao|pelo|para o|pro|pelas|por volta do|por volta das)?\s*meio dia(?: e (meia|\d{1,2}))? /,r=>[12,mm(r[1])])
+   ||tenta(/ (?:as|a|para as|pras|pelas|por volta das|la pelas|ate as) (\d{1,2})(?:(?::|h)(\d{2}))?(?:\s*(?:horas?|hrs?|h))?(?: e (meia|\d{1,2})(?: minutos?)?)?(?: (?:da|de) (manha|tarde|noite))? /,r=>[per(r[1],r[4]),r[2]?+r[2]:mm(r[3])])
+   ||tenta(/ (\d{1,2})(?::(\d{2})|h(\d{2})?|\s+horas?)(?: e (meia|\d{1,2})(?: minutos?)?)?(?: (?:da|de) (manha|tarde|noite))? /,r=>{const h=+r[1];if(h<7&&!r[5]&&!r[2]&&!r[3])return null;return[per(h,r[5]),r[2]?+r[2]:r[3]?+r[3]:mm(r[4])]})
+   ||tenta(/ (\d{1,2})(?: e (meia|\d{1,2}))? (?:da|de) (manha|tarde|noite) /,r=>[per(r[1],r[3]),mm(r[2])])
+   ||tenta(/ (\d{1,2}) e (meia|\d{2})(?! (?:minutos?|horas?|h)\b) /,r=>+r[1]>=1&&+r[1]<=12?[per(r[1],""),mm(r[2])]:null);
+ }
+ function lerDur(t){
+  const tenta=(re,f)=>{const r=re.exec(t);if(!r)return null;const v=f(r);return v>0&&v<=480?{min:v,span:[r.index,r.index+r[0].length]}:null};
+  return tenta(/ (?:por |durante |de )?(\d{1,3}) ?(?:min|mins|minutos?) /,r=>+r[1])
+   ||tenta(/ (?:por |durante |de )?meia hora /,()=>30)
+   ||tenta(/ (?:por |durante |de )?(\d)\s*(?:h|horas?) e meia /,r=>+r[1]*60+30)
+   ||tenta(/ (?:por |durante |de )?(\d)h(\d{2}) /,r=>+r[1]*60+ +r[2])
+   ||tenta(/ (?:por |durante |de )?(\d)\s*(?:h|horas?)(?: e (\d{1,2})(?: minutos?)?)? /,r=>+r[1]<=4?+r[1]*60+(r[2]?+r[2]:0):0);
+ }
+ function frasesTipo(){const L=[];cfg().tipos.forEach(t=>{L.push([norm(t.nome),t.id]);(SIN[t.id]||[]).forEach(s=>L.push([s,t.id]))});Object.keys(SIN).forEach(k=>{if(!L.some(x=>x[1]===k)&&cfg().tipos.some(t=>t.id===k))SIN[k].forEach(s=>L.push([s,k]))});return L.filter(x=>x[0]).sort((a,b)=>b[0].length-a[0].length)}
+ const CON=["da","de","do","das","dos","e"];
+ const STOP=new Set("marcar marca marque agendar agenda agende agendamento consulta consultas horario horarios para pra pro com o a os as de da do das dos e um uma no na nos nas em ao paciente pacientes nova novo novamente por favor ai entao tambem pode ser fazer coloca colocar coloque encaixar encaixa encaixe tem dia dias hora horas minuto minutos semana que vem proxima proximo dr doutor doutora dra remarcar remarca remarque mudar muda passar passa trocar troca transferir desmarcar desmarca cancelar cancela chegou chegada faltou falta atendido atendida atender agora isso ja fica ficar ela ele seu sua quero queria preciso precisa vou vamos tipo duracao durante por mais menos ok dona seu senhor senhora sr sra moca menino menina crianca filho filha".split(" "));
+ function lerFala(txt,base){
+  base=base||hojeISO();const R={};const orig=String(txt||"");
+  let t=limpa(orig);
+  const corta=sp=>{t=t.slice(0,sp[0])+" "+t.slice(sp[1]);t=" "+t.replace(/\s+/g," ").trim()+" "};
+  let m=/(?:^|\s)(?:obs|observa[cç][aã]o|observa[cç][oõ]es)\s*:?\s+(.+)$/i.exec(orig);
+  if(m){R.obs=m[1].trim();const k=/ (?:obs|observacao|observacoes) /.exec(t);if(k)t=t.slice(0,k.index)+" "}
+  m=/ (?:telefone|celular|whatsapp|whats|fone|zap) ((?:\d[ ]?){8,13}) /.exec(t);if(m){R.tel=m[1].replace(/\D/g,"");corta([m.index,m.index+m[0].length])}
+  {const re=/(?= )(?: (?:com|pro|pra|para|do|no|na))?(?: o| a)?(?: (?:dr|dra|doutor|doutora))? (alexandre|matheus|mateus)(?= )/g;let r,esc=null;
+   while((r=re.exec(t))){const fimR=r.index+r[0].length;const marcado=/^ (?:com|pro|pra|para|do|no|na|dr|dra|doutor|doutora)\b/.test(r[0])||/ (?:dr|dra|doutor|doutora) /.test(r[0]+" ")||fimR>=t.length-1;if(marcado){esc=r;break}if(re.lastIndex===r.index)re.lastIndex++}
+   if(esc){R.dent=esc[1]==="alexandre"?"Alexandre":"Matheus";corta([esc.index,esc.index+esc[0].length])}}
+  const dd=lerData(t,base);if(dd){R.d=dd.d;corta(dd.span)}
+  const hh=lerHora(t);if(hh){R.h=hh.h;corta(hh.span)}
+  const du=lerDur(t);if(du){R.min=du.min;corta(du.span)}
+  for(const[f,id]of frasesTipo()){const re=new RegExp(" "+f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+" ");const r=re.exec(t);if(r){R.tipo=id;corta([r.index,r.index+r[0].length]);break}}
+  /* nome: a primeira sequência de palavras que sobrou */
+  const toks=t.trim().split(" ").filter(Boolean);let run=[],best=[];
+  for(let i=0;i<toks.length;i++){const w=toks[i];
+   const nomeW=!STOP.has(w)&&!/\d/.test(w)&&w.length>1;
+   if(nomeW){run.push(w);continue}
+   if(CON.includes(w)&&run.length&&toks[i+1]&&!STOP.has(toks[i+1])&&!/\d/.test(toks[i+1])){run.push(w);continue}
+   if(run.length){if(!best.length)best=run;run=[]}
+  }
+  if(run.length&&!best.length)best=run;
+  if(best.length){
+   const ot=orig.replace(/[,;.!?:()“”"]/g," ").split(/\s+/).filter(Boolean);let k=0;
+   const nm=best.map(w=>{for(let j=k;j<ot.length;j++){if(norm(ot[j])===w){k=j+1;return ot[j]}}return w});
+   R.nome=PAC.nomeProprio(nm.join(" "));
+   const L=achaPacs(R.nome);
+   if(L.length===1)R.pac=L[0][0];
+   else if(L.length>1){const ex=L.filter(([,p])=>norm(p.nome)===norm(R.nome));if(ex.length===1)R.pac=ex[0][0];else R.cands=L.slice(0,5).map(x=>x[0])}
+  }
+  return R;
+ }
+ /* aplica a fala no formulário aberto (ditado do formulário ou comando de voz) */
+ function aplicarFala(txt,R){
+  if(!F)return null;R=R||lerFala(txt,F.d||hojeISO());
+  if(R.pac&&R.pac!==F.pac){F.pac=R.pac;const p=CAD.state.map.get(R.pac);F.nome=p.nome||"";F.tel=p.fone||"";if(!R.dent&&p.dentista&&!F.dentDito)F.dent=p.dentista}
+  else if(R.nome&&!R.pac&&!R.cands&&norm(R.nome)!==norm(F.nome)){F.pac="";F.nome=R.nome}
+  else if(R.cands&&R.cands.length&&!F.pac){F.nome=R.nome}
+  if(R.tel)F.tel=R.tel;
+  if(R.dent){F.dent=R.dent;F.dentDito=true}
+  if(R.d)F.d=R.d;
+  if(R.tipo){F.tipo=R.tipo;if(!R.min&&F.minAuto)F.min=tipo(R.tipo).min}
+  if(R.min){F.min=R.min;F.minAuto=false}
+  if(R.h)F.h=R.h;else if(!F.h&&(R.d||R.dent))F.h=sugereHora(F.d,F.dent,F.min);
+  if(R.obs)F.obs=R.obs;
+  F.sujo=true;
+  if(V.sheet==="form"){const keep=F;abreForm();F=keep}
+  return R;
+ }
+ const falaH=h=>{const m=m2(h);if(m==null)return h;const H=Math.floor(m/60),M=m%60;if(H===12&&!M)return"meio-dia";if(H===12&&M===30)return"meio-dia e meia";if(H===0)return"meia-noite"+(M?" e "+M:"");return H+(M?" e "+(M===30?"meia":M):(H===1?" hora":" horas"))};
+ const durFala=n=>{n=+n||30;if(n<60)return n+" minutos";const h=Math.floor(n/60),m=n%60;return(h===1?"1 hora":h+" horas")+(m?" e "+(m===30?"meia":m+" minutos"):"")};
+ function resumoForm(){
+  if(!F)return"";const p=F.pac&&CAD.state.map.get(F.pac);
+  return[(p&&p.nome)||F.nome||"sem nome",F.d?dataLonga(F.d):"sem data",F.h?"às "+falaH(F.h):"sem horário",F.dent?"com o "+dentNome(F.dent).replace("Dr.","doutor"):"sem dentista",tipo(F.tipo).nome.toLowerCase(),durFala(F.min)].join(", ");
+ }
+ /* ----- ajudantes para o comando de voz ----- */
+ function falaDia(d,dent){
+  const L=doDia(d,dent).filter(ATIVO);
+  const quando=d===hojeISO()?"Hoje":d===soma(hojeISO(),1)?"Amanhã":cap(dataLonga(d));
+  if(!L.length)return quando+(dent?", o "+dentNome(dent).replace("Dr.","doutor"):"")+" não tem consultas.";
+  const por=dent?[dent]:DENTS.filter(x=>L.some(y=>y.dent===x));
+  return quando+": "+por.map(dt=>{const it=L.filter(x=>x.dent===dt);return dentNome(dt).replace("Dr.","doutor")+", "+(it.length===1?"1 consulta":it.length+" consultas")+". "+it.slice(0,8).map(x=>falaH(x.h)+", "+nomeDe(x)+", "+tipo(x.tipo).nome.toLowerCase()+(x.st==="ch"?", já chegou":x.st==="at"?", atendido":x.st==="fa"?", faltou":"")).join(". ")+(it.length>8?". E mais "+(it.length-8)+".":"")}).join(". ")+".";
+ }
+ function proximo(dent){
+  const hj=hojeISO(),a=new Date(),nowM=a.getHours()*60+a.getMinutes();
+  const L=doDia(hj,dent).filter(x=>(x.st==="ag"||x.st==="ch")&&m2(x.h)+(+x.min||30)>nowM);
+  const ch=L.filter(x=>x.st==="ch");
+  return ch[0]||L[0]||null;
+ }
+ function livres(d,dent){
+  const c=cfg(),iv=intervalos(dent,d),L=doDia(d,dent).filter(ATIVO),a=new Date(),nowM=d===hojeISO()?a.getHours()*60+a.getMinutes():-1;
+  const blq=bloqueios(d,dent).map(b=>[b.hi?m2(b.hi):0,b.hf?m2(b.hf):1440]);
+  const out=[];
+  iv.forEach(([s0,e0])=>{for(let s=s0;s+c.passo<=e0;s+=c.passo){const e=s+c.passo;if(s<nowM)continue;if(L.some(x=>{const xa=m2(x.h),xb=xa+(+x.min||30);return xa<e&&xb>s}))continue;if(blq.some(([x,y])=>x<e&&y>s))continue;
+   const u=out[out.length-1];if(u&&u[1]===s)u[1]=e;else out.push([s,e])}});
+  return out;
+ }
+ function achaConsultas(nome,dia){
+  const toks=norm(nome).split(/\s+/).filter(w=>w&&!CON.includes(w));if(!toks.length)return[];
+  const hj=hojeISO();
+  return[...conhecidos().values()].filter(x=>{const n=norm(nomeDe(x)).split(/\s+/);return toks.every(w=>n.some(y=>y.startsWith(w)))}).filter(x=>dia?x.d===dia:x.d>=hj).filter(ATIVO).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
+ }
+
+ ligarSheet();
+ /* a cada minuto: virada do dia e a linha do "agora" */
+ setInterval(()=>{try{if(P.ini&&P.subs.hoje&&P.subs.hoje.f.a!==hojeISO())hoje();
+  if(g("agep")&&!g("agep").hidden&&V.modo==="dia"&&V.dia===hojeISO()&&!V.sheet)render();
+  if(g("homep")&&!g("homep").hidden)renderHome()}catch(e){}},60000);
+ return{consultasPac:pid=>itens("pac").filter(x=>x.pac===pid),cadMudou:muda,show,sair,render,iniciar,irPara,novo,editar,detalhe,fechaSheet,atender,salvouPaciente,limpouAnotador,ficha,renderHome,mudaSt,porId,doDia,lerFala,aplicarFala,resumoForm,avisosForm:()=>avisos(F).map(x=>x.t),form:()=>F,salvarForm,falaDia,proximo,livres,durFala,achaConsultas,falaH,dataLonga,dentsVis,tipo,nomeDe,alertasDe,pdfDia,vista:()=>V,assinar,soma,segunda,dow,hm,m2,cfg,espForm,ajustes,
+  espAdd:async it=>{await espGrava(espItens().concat([Object.assign({id:nid(),desde:hojeISO()},it)]))},_P:P};
+})();
+/* ---------- Comando de voz: navegar e operar o site falando, com uma voz que responde ----------
+   Usa o mesmo microfone do resto do site (PAC.garantir/parar). Enquanto a voz fala, o microfone pausa,
+   para não ouvir a própria resposta; depois volta a ouvir sozinho. Nada do que é dito fica salvo. */
+const VOZ=(()=>{
+ const g=id=>document.getElementById(id);
+ const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+ const SY=("speechSynthesis" in window)?window.speechSynthesis:null;
+ const S={on:false,fase:"off",narr:true,vel:1,pend:null,esc:null,ultRes:"",idle:null,voz:null,falando:false,gen:0,tt:null,semMic:false,checa:null,dicOk:false,ultOuvido:""};
+ try{S.narr=localStorage.getItem("voz_narr")!=="0";const v=+localStorage.getItem("voz_vel");if(v>=0.6&&v<=1.6)S.vel=v}catch(e){}
+ const ALVO={final:t=>ouviu(t),partial:t=>parcial(t)};
+
+ /* ----- voz que responde (síntese do navegador, em português do Brasil) ----- */
+ function vozPt(){
+  if(!SY)return null;let L=[];try{L=SY.getVoices()||[]}catch(e){}
+  const pt=L.filter(v=>/^pt[-_]?br/i.test(v.lang)||/portugu[eê]s.*brasil/i.test(v.name));
+  for(const p of["Luciana","Google português do Brasil","Francisca","Thalita","Fernanda","Vitória","Antonio","Daniel","Felipe"]){const v=pt.find(x=>x.name.includes(p));if(v)return v}
+  return pt[0]||L.find(v=>/^pt/i.test(v.lang))||null;
+ }
+ if(SY){try{S.voz=vozPt();SY.addEventListener?SY.addEventListener("voiceschanged",()=>{S.voz=vozPt()}):(SY.onvoiceschanged=()=>{S.voz=vozPt()})}catch(e){}}
+ const paraFala=t=>String(t||"").replace(/\bDra\./g,"doutora").replace(/\bDr\./g,"doutor").replace(/R\$\s*([\d.]+),00/g,"$1 reais").replace(/R\$\s*([\d.]+),(\d{2})/g,"$1 reais e $2 centavos").replace(/·/g,",").replace(/\s+–\s+/g,", ").replace(/(\d{1,2})\/(\d{1,2})(?!\/)/g,"$1 do $2");
+ function pedacos(t){const out=[];String(t).split(/(?<=[.!?;])\s+/).forEach(f=>{while(f.length>200){const i=f.lastIndexOf(",",200);const k=i>60?i+1:200;out.push(f.slice(0,k));f=f.slice(k).trim()}if(f.trim())out.push(f.trim())});return out}
+ function falar(texto,depois){
+  mostra(texto);S.ultRes=texto;
+  if(!S.narr||!SY||!S.on){if(typeof depois==="function")depois();return}
+  const gen=++S.gen;S.falando=true;fase("falando");
+  PAC.parar(ALVO);
+  try{SY.cancel()}catch(e){}
+  const ps=pedacos(paraFala(texto));let i=0;
+  const acabou=()=>{if(gen!==S.gen)return;clearTimeout(S.tt);S.falando=false;if(S.on){fase("ouvindo");setTimeout(()=>{if(gen===S.gen&&S.on&&!S.falando)ouvir()},250)}if(typeof depois==="function")depois()};
+  const prox=()=>{if(gen!==S.gen)return;if(i>=ps.length){acabou();return}
+   const txt=ps[i++];let u;try{u=new SpeechSynthesisUtterance(txt)}catch(e){acabou();return}
+   u.lang="pt-BR";if(S.voz)u.voice=S.voz;u.rate=S.vel;u.pitch=1;
+   u.onend=()=>{if(gen===S.gen)prox()};u.onerror=()=>{if(gen===S.gen)prox()};
+   clearTimeout(S.tt);S.tt=setTimeout(()=>{if(gen!==S.gen)return;try{SY.cancel()}catch(e){}prox()},2500+txt.length*110/S.vel);
+   try{SY.speak(u)}catch(e){acabou()}};
+  prox();
+ }
+ function calar(){S.gen++;clearTimeout(S.tt);try{SY&&SY.cancel()}catch(e){}if(S.falando){S.falando=false;if(S.on){fase("ouvindo");ouvir()}}}
+
+ /* ----- microfone ----- */
+ function ouvir(){
+  if(!S.on)return;
+  if(!PAC.garantir(ALVO)){fase("semmic");return}
+  clearTimeout(S.checa);S.checa=setTimeout(()=>{if(!S.on||S.falando)return;const d=PAC.dic();if(!(d.ouvindo&&d.alvo===ALVO))fase("pausado")},4000);
+  idle();
+ }
+ function idle(){clearTimeout(S.idle);S.idle=setTimeout(()=>{if(S.on&&!S.falando){PAC.parar(ALVO);fase("pausado");mostra("Pausei o microfone porque ficou um tempo sem fala. Toque no microfone para continuar.")}},240000)}
+ function parcial(t){if(S.falando)return;const o=g("vz-ouv");if(o){o.textContent=t?"… "+t:"";o.classList.toggle("parc",!!t)}}
+ function ouviu(t){
+  t=String(t||"").trim();if(!t||!S.on)return;
+  if(S.falando)return;
+  /* alguns celulares entregam a mesma frase duas vezes seguidas */
+  const nt=norm(t),agora=Date.now();if(nt===S.ultN&&agora-S.ultT<2500)return;S.ultN=nt;S.ultT=agora;
+  idle();
+  const o=g("vz-ouv");if(o){o.textContent="“"+t+"”";o.classList.remove("parc")}
+  S.ultOuvido=t;
+  try{processar(t)}catch(e){console.error(e);falar("Algo deu errado com esse comando. Tente de novo.")}
+ }
+
+ /* ----- painel ----- */
+ function fase(f){
+  S.fase=f;const st=g("vz-st"),tx=g("vz-stt"),mic=g("vz-mic");if(!st)return;
+  st.className="vzst "+f;
+  tx.textContent={off:"Desligado",ouvindo:"Ouvindo… pode falar",falando:"Respondendo…",pausado:"Microfone pausado",semmic:"Sem microfone neste navegador"}[f]||"";
+  if(mic){const ativo=f==="ouvindo"||f==="falando";mic.classList.toggle("on",ativo);mic.setAttribute("aria-label",ativo?"Pausar o microfone":"Ligar o microfone");mic.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-${ativo?"stop":"mic"}"/></svg>`}
+  const fab=g("vz-fab");if(fab)fab.classList.toggle("on",S.on);
+ }
+ function mostra(t){const r=g("vz-res");if(r)r.textContent=t||""}
+ function opcoes(L){
+  const box=g("vz-ops");if(!box)return;
+  if(!L||!L.length){box.innerHTML="";box.hidden=true;return}
+  box.hidden=false;box.innerHTML=L.map((o,i)=>`<button type="button" class="btn sec rbtn" data-i="${i}"><b>${i+1}</b> ${esc(o.rot)}</button>`).join("");
+  box.onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const o=S.esc&&S.esc.L[+b.dataset.i];if(o){const fn=S.esc.fn;S.esc=null;opcoes(null);fn(o)}};
+ }
+ function abrirPainel(){
+  const p=g("vz-p");p.hidden=false;g("vz-fab").setAttribute("aria-expanded","true");document.body.classList.add("vzaberto");
+  ajustaEspaco();
+ }
+ function ajustaEspaco(){const p=g("vz-p");if(!p||p.hidden){document.body.style.removeProperty("--vzh");return}document.body.style.setProperty("--vzh",(p.offsetHeight+24)+"px")}
+ function ligar(){
+  S.on=true;abrirPainel();PAC.init();
+  const d=PAC.dic();S.dicOk=d.ok;
+  if(!d.ok){
+   fase("semmic");
+   /* o microfone do site ainda pode estar carregando: tenta de novo em instantes */
+   setTimeout(()=>{if(!S.on)return;const d2=PAC.dic();if(d2.ok){S.dicOk=true;fase("ouvindo");ouvir()}else mostra(SY?"Este navegador não deixa o site ouvir. Use o Chrome (Android ou computador) ou o Safari no iPhone. Enquanto isso, dá para digitar os comandos aqui embaixo.":"Este navegador não tem voz. Use o Chrome ou o Safari. Dá para digitar os comandos aqui embaixo.")},1800);
+  }else fase("ouvindo");
+  const primeira=!S.jaFalou;S.jaFalou=true;
+  falar(primeira?"Comando de voz ligado. Pode falar. Diga ajuda para ouvir o que eu entendo.":"Pode falar.",()=>{if(!S.narr||!SY)ouvir()});
+  if(!S.narr||!SY)ouvir();
+ }
+ function desligar(fala){
+  const fim=()=>{S.on=false;S.pend=null;S.esc=null;opcoes(null);clearTimeout(S.idle);clearTimeout(S.checa);PAC.parar(ALVO);fase("off");
+   const p=g("vz-p");if(p)p.hidden=true;g("vz-fab").setAttribute("aria-expanded","false");document.body.classList.remove("vzaberto");ajustaEspaco();try{g("vz-fab").focus({preventScroll:true})}catch(e){}};
+  if(fala&&S.narr&&SY){S.gen++;PAC.parar(ALVO);try{SY.cancel()}catch(e){}const u=new SpeechSynthesisUtterance(paraFala(fala));u.lang="pt-BR";if(S.voz)u.voice=S.voz;u.rate=S.vel;try{SY.speak(u)}catch(e){}}
+  fim();
+ }
+ function init(){
+  if(!g("vz-fab"))return;
+  g("vz-fab").onclick=()=>{if(S.on&&!g("vz-p").hidden){desligar();return}ligar()};
+  g("vz-x").onclick=()=>desligar();
+  g("vz-mic").onclick=()=>{if(S.falando){calar();return}const d=PAC.dic();if(S.fase==="ouvindo"&&d.ouvindo&&d.alvo===ALVO){PAC.parar(ALVO);fase("pausado");return}S.on=true;const d2=PAC.dic();if(!d2.ok){fase("semmic");mostra("Este navegador não deixa o site ouvir. Digite o comando aqui embaixo.");return}fase("ouvindo");ouvir()};
+  g("vz-narr").onclick=()=>{S.narr=!S.narr;try{localStorage.setItem("voz_narr",S.narr?"1":"0")}catch(e){}narrUI();if(!S.narr){calar()}else falar("Voz ligada.")};
+  g("vz-aj").onclick=()=>{const a=g("vz-ajuda");a.hidden=!a.hidden;g("vz-aj").setAttribute("aria-expanded",String(!a.hidden));ajustaEspaco()};
+  g("vz-form").onsubmit=e=>{e.preventDefault();const i=g("vz-txt"),t=i.value.trim();if(!t)return;i.value="";if(!S.on){S.on=true;abrirPainel();if(S.fase==="off")fase(PAC.dic().ok?"pausado":"semmic")}const o=g("vz-ouv");o.textContent="“"+t+"”";o.classList.remove("parc");try{processar(t)}catch(err){console.error(err);mostra("Algo deu errado com esse comando.")}};
+  g("vz-ajuda").innerHTML=AJUDA.map(([t,L])=>`<div><b>${t}</b><ul>${L.map(x=>`<li>“${esc(x)}”</li>`).join("")}</ul></div>`).join("");
+  narrUI();
+  PAC.onDic(s=>{
+   if(!S.on)return;
+   if(s.ouvindo&&s.alvo&&s.alvo!==ALVO&&!S.falando){fase("pausado");mostra("O microfone passou para outra parte da página. Toque no microfone daqui para voltar ao comando de voz.")}
+  });
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.on){calar();PAC.parar(ALVO);fase("pausado")}});
+  window.addEventListener("resize",ajustaEspaco);
+  if(!SY)g("vz-narr").hidden=true;
+ }
+ function narrUI(){const b=g("vz-narr");if(!b)return;b.setAttribute("aria-pressed",String(S.narr));b.setAttribute("aria-label",S.narr?"Voz que responde: ligada. Toque para desligar":"Voz que responde: desligada. Toque para ligar");b.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-${S.narr?"vol":"volx"}"/></svg>`}
+
+ /* ----- entender o que foi dito ----- */
+ const limpa=t=>norm(t).replace(/[“”"«»()!?.,;:]+/g," ").replace(/-/g," ").replace(/\s+/g," ").trim()
+  .replace(/^(?:(?:ok|ei|oi|ola|claude|computador|site|por favor|agora|entao|e|bom|beleza|tudo bem)\s+)+/,"").replace(/\s+(?:por favor|obrigado|obrigada)$/,"").trim();
+ const pagina=()=>document.body.dataset.page||"home";
+ const fichaAberta=()=>pagina()==="cad"&&CAD.ui.open&&!g("cad-ed").hidden?CAD.ui.open:null;
+ const dr=d=>d?"o doutor "+d:"";
+ const NUMS={um:1,uma:1,primeiro:1,primeira:1,dois:2,duas:2,segundo:2,segunda:2,tres:3,terceiro:3,terceira:3,quatro:4,quarto:4,quarta:4,cinco:5,quinto:5,quinta:5};
+ function numEscolha(n){const m=/(?:^|\b)(?:o |a |numero |opcao )?(\d|um|uma|primeir[oa]|dois|duas|segund[oa]|tres|terceir[oa]|quatro|quart[oa]|cinco|quint[oa])(?:\b|$)/.exec(n);if(!m)return 0;return /^\d$/.test(m[1])?+m[1]:NUMS[m[1]]||0}
+ const SIM=/^(sim|isso|isso mesmo|pode|pode ser|pode marcar|pode salvar|pode confirmar|confirma|confirmar|confirmo|ok|certo|correto|claro|exato|salva|salvar|marca|marcar|manda|positivo|beleza|perfeito|fechado|pode sim|sim pode)$/;
+ const NAO=/^(nao|cancela|cancelar|cancelado|deixa|deixa pra la|esquece|negativo|nao obrigado|para|pare)$/;
+
+ function processar(t){
+  const n=limpa(t);if(!n)return;
+  /* 1. controle do próprio comando de voz */
+  if(/^(parar|pare|desligar|desliga|sair|encerrar|fechar|tchau|ate logo|desligar o microfone|desligar comando de voz|parar de ouvir|fechar comando de voz)( (o )?(comando|comando de voz|microfone|voz))?$/.test(n)&&!(S.pend&&/^(para|pare)$/.test(n))){desligar("Comando de voz desligado.");return}
+  if(/^(ajuda|socorro|comandos|o que (eu )?posso (falar|dizer|pedir)|o que voce (faz|entende|sabe fazer)|como funciona)$/.test(n)){const a=g("vz-ajuda");a.hidden=false;g("vz-aj").setAttribute("aria-expanded","true");ajustaEspaco();falar("Você pode dizer, por exemplo: agenda de hoje; agenda do Matheus amanhã; marcar Maria Silva quinta às 14 horas com o Alexandre; próximo paciente; Maria chegou; abrir a ficha da Maria; odontograma; prescrição; voltar; ou parar. A lista completa está na tela.");return}
+  if(/^(repete|repetir|repita|o que voce disse|nao entendi|fala de novo|de novo)$/.test(n)){falar(S.ultRes||"Ainda não falei nada.");return}
+  if(/^(fala|fale|falar|voce pode falar) (mais )?devagar$|^mais devagar$/.test(n)){S.vel=Math.max(0.6,+(S.vel-0.15).toFixed(2));try{localStorage.setItem("voz_vel",S.vel)}catch(e){}falar("Certo, vou falar mais devagar.");return}
+  if(/^(fala|fale|falar) (mais )?rapido$|^mais rapido$/.test(n)){S.vel=Math.min(1.6,+(S.vel+0.15).toFixed(2));try{localStorage.setItem("voz_vel",S.vel)}catch(e){}falar("Certo, vou falar mais rápido.");return}
+  if(/^(sem voz|desligar (a )?(voz|narracao|resposta)|nao precisa falar|modo silencioso|silencio|fica quieto|so escuta)$/.test(n)){S.narr=false;try{localStorage.setItem("voz_narr","0")}catch(e){}narrUI();mostra("Voz desligada. Eu continuo ouvindo e respondo só aqui na tela.");return}
+  if(/^(com voz|ligar (a )?(voz|narracao|resposta)|pode falar comigo|fala comigo|responde falando)$/.test(n)){S.narr=true;try{localStorage.setItem("voz_narr","1")}catch(e){}narrUI();falar("Voz ligada.");return}
+  /* 2. escolha pendente (número ou nome) */
+  if(S.esc){
+   const k=numEscolha(n);let o=k?S.esc.L[k-1]:null;
+   if(!o&&!NAO.test(n)){const toks=n.split(" ").filter(w=>w.length>2);const L=S.esc.L.filter(x=>toks.length&&toks.every(w=>norm(x.rot).includes(w)));if(L.length===1)o=L[0]}
+   if(o){const fn=S.esc.fn;S.esc=null;opcoes(null);fn(o);return}
+   if(NAO.test(n)){S.esc=null;opcoes(null);falar("Tudo bem, deixei para lá.");return}
+   if(S.esc.extra&&S.esc.extra(n,t))return;
+  }
+  /* 3. confirmação pendente */
+  if(S.pend){
+   if(SIM.test(n)){const p=S.pend;S.pend=null;p.sim();return}
+   if(NAO.test(n)){const p=S.pend;S.pend=null;p.nao();return}
+   if(S.pend.outro&&S.pend.outro(n,t))return;
+  }
+  /* anotador por partes: próximo, voltar e apagar mexem nos campos */
+  if(pagina()==="pac"&&PAC.modo()==="partes"&&/^(proximo|seguinte|avancar|voltar|volta|anterior|apagar|apague|limpar)$/.test(n)){const a=(g("pa-pplab")||{}).textContent;PAC.ditar(t);const b=(g("pa-pplab")||{}).textContent;falar(b!==a?b+".":"Pronto.");return}
+  /* 4. comandos do site */
+  for(const[re,fn]of CMDS){const m=re.exec(n);if(m){if(fn(m,n,t)!==false)return}}
+  /* 5. o que foi dito vale para a página aberta */
+  if(contexto(t,n))return;
+  falar("Não entendi “"+t+"”. Diga ajuda para ouvir os comandos.");
+ }
+
+ /* ----- ações ----- */
+ function go(pg,fala){
+  if(CAD.ui.open&&CAD.ui.dirty&&pagina()==="cad"&&pg!=="cad"){falar("A ficha aberta tem alterações não salvas. Salve ou descarte antes de sair.");return}
+  showPage(pg);if(fala)falar(fala);
+ }
+ function hojeResumo(){
+  try{const L=AGE.doDia(hojeISO()).filter(x=>x.st!=="de");if(!L.length)return" Hoje não há consultas na agenda.";
+   return" Hoje: "+DENTS.map(d=>{const n=L.filter(x=>x.dent===d).length;return n?"doutor "+d+", "+(n===1?"1 consulta":n+" consultas"):""}).filter(Boolean).join("; ")+"."}catch(e){return""}
+ }
+ function inicio(){const adm=document.body.dataset.area==="adm";go(adm?"adm":"home",(adm?"Início do consultório.":"Início do atendimento clínico.")+hojeResumo())}
+ function pacientesLista(){
+  if(CAD.ui.dirty&&fichaAberta()){falar("A ficha aberta tem alterações não salvas. Salve ou descarte antes.");return}
+  CAD.ui.open=null;showPage("cad");const n=CAD.state.map.size;falar("Pacientes salvos: "+n+". Para abrir uma ficha, diga abrir a ficha e o nome.");
+ }
+ function abaFicha(aba,nome){
+  if(fichaAberta()){if(PRT.aba(aba)){falar(nome+".");return true}}
+  if(pagina()==="odo"&&PRS.aba(aba)){falar(nome+".");return true}
+  return false;
+ }
+ function odonto(){if(abaFicha("odo","Odontograma"))return;go("odo","Odontograma. Diga o dente e o que marcar, por exemplo: 16 cárie oclusal.")}
+ function anamnese(){if(abaFicha("anam","Anamnese"))return;go("anm","Anamnese. Diga o nome do paciente para abrir a ficha dele.")}
+ /* pacientes pelo nome */
+ function achaPac(nome){
+  const n=norm(nome).replace(/[^a-z0-9 ]/g," ").trim();const toks=n.split(/\s+/).filter(w=>w&&!["da","de","do","das","dos","e","a","o"].includes(w));if(!toks.length)return[];
+  const L=[...CAD.state.map].filter(([,p])=>{const pn=norm(p.nome).split(/\s+/);return toks.every(w=>pn.some(x=>x.startsWith(w)))});
+  const ex=L.filter(([,p])=>norm(p.nome)===n);return ex.length===1?ex:L.sort((a,b)=>String(a[1].nome||"").localeCompare(String(b[1].nome||""),"pt-BR"));
+ }
+ function escolha(fala,L,fn,extra){S.esc={L,fn,extra};opcoes(L);falar(fala+" "+L.slice(0,5).map((o,i)=>(i+1)+", "+o.rot).join("; ")+". Diga o número.")}
+ function abrirFicha(id){
+  if(CAD.ui.dirty&&fichaAberta()&&fichaAberta()!==id){falar("A ficha aberta tem alterações não salvas. Salve ou descarte antes.");return}
+  const p=CAD.state.map.get(id);if(!p)return;
+  CAD.ui.open=id;if(pagina()==="cad")CAD.show();else showPage("cad");
+  const al=anamAlertas(p.anamnese);
+  falar("Ficha de "+(p.nome||"paciente sem nome")+"."+(p.dentista?" Paciente do doutor "+p.dentista+".":"")+(al.length?" Atenção: tem "+(al.length===1?"um alerta":al.length+" alertas")+" na anamnese. Diga alertas para ouvir.":""));
+ }
+ function fichaPorNome(nome){
+  nome=String(nome||"").trim();if(!nome){falar("De qual paciente?");return}
+  if(!CAD.state.ready&&!CAD.state.map.size){falar("O cadastro ainda está carregando. Tente de novo em instantes.");return}
+  const L=achaPac(nome);
+  if(!L.length){falar("Não encontrei paciente com o nome "+nome+".");return}
+  if(L.length===1){abrirFicha(L[0][0]);return}
+  escolha("Encontrei "+L.length+" pacientes.",L.slice(0,5).map(([id,p])=>({rot:p.nome||"Sem nome",id})),o=>abrirFicha(o.id));
+ }
+ function pacContexto(){
+  const f=fichaAberta();if(f)return f;
+  try{const V=AGE.vista();if(V.sheet==="det"&&V.detId){const x=AGE.porId(V.detId);if(x&&x.pac)return x.pac}}catch(e){}
+  if(pagina()==="odo"&&PRS.state.id)return PRS.state.id;
+  try{const c=CUR.atual();if(c)return c.id}catch(e){}
+  return null;
+ }
+ function alertas(){
+  const id=pacContexto();if(!id){falar("Abra a ficha de um paciente primeiro, ou diga abrir a ficha e o nome.");return}
+  const p=CAD.state.map.get(id)||{},L=anamAlertas(p.anamnese);
+  falar(L.length?(p.nome||"O paciente")+": "+L.join("; ")+".":(p.nome||"O paciente")+" não tem alertas na anamnese."+(p.anamnese?"":" A anamnese ainda não foi preenchida."));
+ }
+ /* agenda */
+ const nomeD=d=>"doutor "+d;
+ function falaSemana(a,dent){
+  const L=[0,1,2,3,4,5,6].map(i=>AGE.soma(a,i));
+  const tot=L.reduce((s,d)=>s+AGE.doDia(d,dent).filter(x=>x.st!=="de").length,0);
+  const SEMN=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  const det=L.map(d=>{const k=AGE.doDia(d,dent).filter(x=>x.st!=="de").length;return k?SEMN[AGE.dow(d)]+", "+k:""}).filter(Boolean).join("; ");
+  return"Semana de "+AGE.dataLonga(a).split(", ")[1]+(dent?", "+nomeD(dent):"")+": "+(tot===1?"1 consulta":tot+" consultas")+"."+(det?" "+det.charAt(0).toUpperCase()+det.slice(1)+".":"");
+ }
+ function agenda(n,t){
+  const R=AGE.lerFala(t);
+  if((R.nome||R.pac)&&R.h&&!/^(ler|le|leia|como|quem|quantos|quantas|quais)\b/.test(n))return marcar(n,t);
+  const V=AGE.vista();
+  let dent=R.dent||(/\b(os dois|dos dois|ambos|completa|toda|as duas)\b/.test(n)?"ambos":"");
+  const semana=/\bsemana\b/.test(n);
+  let d=R.d||(semana?null:null);
+  if(semana){let a=AGE.segunda(d||hojeISO());if(/\b(que vem|proxima|seguinte)\b/.test(n)&&!R.d)a=AGE.soma(AGE.segunda(hojeISO()),7);if(/\b(passada|anterior)\b/.test(n))a=AGE.soma(AGE.segunda(hojeISO()),-7);
+   AGE.irPara(a,"semana",dent||undefined);setTimeout(()=>falar(falaSemana(a,dent&&dent!=="ambos"?dent:(V.dent!=="ambos"?V.dent:""))),500);return}
+  d=d||(/\bontem\b/.test(n)?AGE.soma(hojeISO(),-1):null)||(pagina()==="age"&&V.modo==="dia"&&!/\bhoje\b/.test(n)&&!R.dent&&!/^(ler|quem|como|quantos|quantas)/.test(n)?V.dia:hojeISO());
+  AGE.irPara(d,"dia",dent||undefined);
+  const df=dent&&dent!=="ambos"?dent:(AGE.vista().dent!=="ambos"?AGE.vista().dent:"");
+  setTimeout(()=>falar(AGE.falaDia(d,df)),500);
+ }
+ function proximoPac(n,t){
+  const R=AGE.lerFala(t);const V=AGE.vista();const dent=R.dent||(V.dent!=="ambos"&&pagina()==="age"?V.dent:"");
+  const x=AGE.proximo(dent);
+  if(!x){falar("Não há mais consultas hoje"+(dent?" para o "+nomeD(dent):"")+".");return}
+  const al=AGE.alertasDe(x).length;
+  falar((x.st==="ch"?"Na sala de espera: ":"O próximo é ")+AGE.nomeDe(x)+", às "+AGE.falaH(x.h)+", "+AGE.tipo(x.tipo).nome.toLowerCase()+(dent?"":", com o "+nomeD(x.dent))+"."+(x.st==="ch"?" Já chegou.":"")+(al?" Tem alerta na anamnese.":"")+" Para começar, diga atender.");
+  S.ultCons=x.id;
+ }
+ function livresFala(n,t){
+  const R=AGE.lerFala(t),d=R.d||hojeISO(),V=AGE.vista();
+  const L=R.dent?[R.dent]:(V.dent!=="ambos"?[V.dent]:DENTS);
+  const q=d===hojeISO()?"Hoje":d===AGE.soma(hojeISO(),1)?"Amanhã":AGE.dataLonga(d);
+  const de=m=>m===720?"do meio-dia":"das "+AGE.falaH(AGE.hm(m)).replace(/ horas?$/,""),ate=m=>m===720?"ao meio-dia":"às "+AGE.falaH(AGE.hm(m));
+  falar(q+": "+L.map(dt=>{const f=AGE.livres(d,dt);return nomeD(dt)+(f.length?", livre "+f.map(([a,b])=>de(a)+" "+ate(b)).join(", e "):", sem horário livre")}).join(". ")+".");
+ }
+ /* marcar por voz: abre o formulário preenchido e pede confirmação */
+ function marcar(n,t){
+  const R=AGE.lerFala(t);
+  if(!R.nome&&!R.pac){falar("Para quem é a consulta? Diga o nome do paciente, o dia e o horário.");S.pend={sim:()=>falar("Diga o nome do paciente."),nao:()=>falar("Tudo bem."),outro:(n2,t2)=>{S.pend=null;marcar(n2,"marcar "+t2);return true}};return}
+  if(R.cands&&!R.pac){escolha("Qual paciente?",R.cands.map(id=>({rot:(CAD.state.map.get(id)||{}).nome||"Sem nome",id})).concat([{rot:"Paciente novo: "+R.nome,novo:true}]),o=>{if(o.novo){delete R.cands;abreMarcar(R)}else{R.pac=o.id;delete R.cands;abreMarcar(R)}});return}
+  abreMarcar(R);
+ }
+ function abreMarcar(R){
+  if(pagina()!=="age")showPage("age");
+  const p=R.pac&&CAD.state.map.get(R.pac);
+  AGE.novo({pac:R.pac||"",nome:p?p.nome:R.nome,tel:R.tel,dent:R.dent,d:R.d,h:R.h,min:R.min,tipo:R.tipo,obs:R.obs,voz:true});
+  confirmaForm();
+ }
+ function confirmaForm(){
+  const F=AGE.form();if(!F){falar("O formulário foi fechado.");return}
+  if(!F.dent){perguntaForm("Com qual dentista, Alexandre ou Matheus?");return}
+  if(!F.h){perguntaForm("Qual horário?");return}
+  const av=AGE.avisosForm();
+  falar((F.id?"Remarcar: ":"Vou marcar: ")+AGE.resumoForm()+"."+(av.length?" Atenção: "+av.join(" "):"")+" Confirma? Diga sim para salvar, ou diga o que mudar.");
+  S.pend={sim:async()=>{const ok=await AGE.salvarForm(true);falar(ok?(F.id?"Consulta remarcada.":"Consulta marcada."):"Não consegui salvar. "+(document.getElementById("af-st")?document.getElementById("af-st").textContent:""))},
+   nao:()=>{AGE.fechaSheet();falar("Cancelado. Não marquei nada.")},
+   outro:(n,t)=>{if(!AGE.form()){S.pend=null;return false}AGE.aplicarFala(t);confirmaForm();return true}};
+ }
+ function perguntaForm(q){falar(q);S.pend={sim:()=>falar(q),nao:()=>{AGE.fechaSheet();falar("Cancelado.")},outro:(n,t)=>{if(!AGE.form()){S.pend=null;return false}AGE.aplicarFala(/^(alexandre|matheus|mateus)$/.test(n)?"com o "+n:t);confirmaForm();return true}}}
+ /* consulta de um paciente pelo nome (hoje primeiro, depois as próximas) */
+ function achaConsulta(nome,cb,soHoje){
+  const hj=hojeISO();
+  const tenta=()=>{let L=AGE.achaConsultas(nome,hj);if(!L.length&&!soHoje)L=AGE.achaConsultas(nome);return L};
+  let L=tenta();
+  if(L.length){cb(L);return}
+  const P=achaPac(nome);
+  if(P.length===1){AGE.assinar("pac",{pac:P[0][0]});setTimeout(()=>cb(tenta()),700);return}
+  cb([]);
+ }
+ const rotCons=x=>AGE.nomeDe(x)+", "+(x.d===hojeISO()?"hoje":AGE.dataLonga(x.d))+" às "+AGE.falaH(x.h);
+ function situacao(nome,st,frase){
+  const alvo=nome?null:S.ultCons;
+  const faz=x=>AGE.mudaSt(x.id,st).then(()=>falar(frase.replace("{n}",AGE.nomeDe(x))+(st==="ch"&&AGE.alertasDe(x).length?" Atenção: tem alerta na anamnese.":""))).catch(()=>falar("Não consegui salvar agora."));
+  if(alvo){const x=AGE.porId(alvo);if(x){faz(x);return}}
+  if(!nome){falar("De qual paciente?");return}
+  achaConsulta(nome,L=>{
+   if(!L.length){falar("Não achei consulta de "+nome+(st==="ch"||st==="fa"?" hoje.":"."));return}
+   if(L.length===1){S.ultCons=L[0].id;faz(L[0]);return}
+   escolha("Achei "+L.length+" consultas.",L.slice(0,5).map(x=>({rot:rotCons(x),id:x.id})),o=>{S.ultCons=o.id;faz(AGE.porId(o.id))});
+  },st==="ch"||st==="fa"||st==="at");
+ }
+ function desmarcar(nome){
+  if(!nome){falar("A consulta de qual paciente?");return}
+  achaConsulta(nome,L=>{
+   if(!L.length){falar("Não achei consulta marcada de "+nome+".");return}
+   const conf=x=>{falar("Desmarcar a consulta de "+rotCons(x)+"? Diga sim para confirmar.");S.pend={sim:()=>AGE.mudaSt(x.id,"de").then(()=>falar("Consulta desmarcada.")).catch(()=>falar("Não consegui salvar agora.")),nao:()=>falar("Tudo bem, mantive a consulta.")}};
+   if(L.length===1){conf(L[0]);return}
+   escolha("Achei "+L.length+" consultas.",L.slice(0,5).map(x=>({rot:rotCons(x),id:x.id})),o=>conf(AGE.porId(o.id)));
+  });
+ }
+ function remarcar(n,t){
+  const R=AGE.lerFala(t);const nome=R.nome||"";
+  if(!nome){falar("A consulta de qual paciente? Diga, por exemplo: remarcar a Maria para sexta às 10.");return}
+  achaConsulta(nome,L=>{
+   if(!L.length){falar("Não achei consulta marcada de "+nome+".");return}
+   const vai=x=>{if(pagina()!=="age")showPage("age");AGE.irPara(x.d);AGE.editar(x.id);const pr=Object.assign({},R);delete pr.nome;delete pr.pac;delete pr.cands;AGE.aplicarFala("",pr);confirmaForm()};
+   if(L.length===1){vai(L[0]);return}
+   escolha("Achei "+L.length+" consultas.",L.slice(0,5).map(x=>({rot:rotCons(x),id:x.id})),o=>vai(AGE.porId(o.id)));
+  });
+ }
+ function atenderCmd(nome){
+  const vai=x=>{AGE.atender(x.id);setTimeout(()=>falar("Atendendo "+AGE.nomeDe(x)+". Pode ditar o atendimento."+(AGE.alertasDe(x).length?" Atenção: tem alerta na anamnese.":"")),300)};
+  if(!nome||/^(o |a )?(proximo|proxima|seguinte)( paciente)?$/.test(nome)){const x=(S.ultCons&&AGE.porId(S.ultCons))||AGE.proximo("");if(!x){falar("Não há consulta para atender agora.");return}vai(x);return}
+  achaConsulta(nome,L=>{if(!L.length){falar("Não achei consulta de "+nome+" hoje.");return}if(L.length===1){vai(L[0]);return}
+   escolha("Achei "+L.length+" consultas.",L.slice(0,5).map(x=>({rot:rotCons(x),id:x.id})),o=>vai(AGE.porId(o.id)))},true);
+ }
+ function espera(n,t){
+  const m=/^(?:colocar|coloca|coloque|por|poe|ponha|adicionar|adiciona|incluir|inclui|botar|bota)\s+(?:o |a )?(.+?)\s+(?:na|para a|pra)\s+lista de espera(.*)$/.exec(n);
+  if(m){const R=AGE.lerFala(t.replace(/lista de espera/i," "));const nome=R.nome||PAC.nomeProprio(m[1]);
+   falar("Pôr "+nome+" na lista de espera"+(R.dent?", para o "+nomeD(R.dent):"")+"? Diga sim para confirmar.");
+   S.pend={sim:()=>AGE.espAdd({pac:R.pac||"",nome,tel:R.tel||"",dent:R.dent||"",tipo:R.tipo||"",obs:"",pref:""}).then(()=>falar(nome+" entrou na lista de espera.")).catch(()=>falar("Não consegui salvar agora.")),nao:()=>falar("Tudo bem.")};return}
+  if(pagina()!=="age")showPage("age");
+  const L=((AGE._P.esp||{}).itens)||[];
+  falar(L.length?"Na lista de espera: "+L.map(x=>x.nome+(x.pref?", "+x.pref:"")).join("; ")+".":"A lista de espera está vazia.");
+ }
+ /* ----- tocar num botão ou opção pelo que está escrito nele ----- */
+ const PERIGO=/\b(excluir|apagar|remover|limpar|descartar|substituir|sair sem salvar)\b/;
+ function visiveis(){
+  const sel="button,a.btn,a.lnk2,[role=tab],[role=radio],label.chip,label.sit,label.chk,summary,.tile,.area,.cr,.drug>label";
+  return[...document.querySelectorAll(sel)].filter(e=>{if(e.closest("#vz-p")||e.closest("[hidden]")||e.disabled)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"});
+ }
+ const textoDe=e=>norm((e.getAttribute("aria-label")||"")+" "+(e.innerText||e.textContent||"")).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+ const primeiro=e=>{const b=e.querySelector("b");const t=(b?b.textContent:(e.innerText||e.textContent||"")).split("\n")[0].trim().replace(/^\d+\.\s+/,"");return t||e.getAttribute("aria-label")||""};
+ /* campos numéricos ou de texto pelo nome: “idade 45”, “peso 70”, “pressão sistólica 140” */
+ function preencher(n,t){
+  const m=/^(.+?)\s+(\d+(?:[.,]\d+)?)(?:\s*(?:anos|quilos|kg|mmhg))?$/.exec(n);if(!m)return false;
+  const nome=m[1].replace(/^(?:o |a |colocar |coloca |por |botar |preencher |preenche )/,"").trim();if(!nome)return false;
+  const L=[...document.querySelectorAll("label")].filter(l=>{if(l.closest("#vz-p")||l.closest("[hidden]"))return false;const r=l.getBoundingClientRect();return r.width>0&&r.height>0}).map(l=>{const inp=l.querySelector("input,textarea,select")||(l.htmlFor?document.getElementById(l.htmlFor):null);const bruto=((l.childNodes[0]&&l.childNodes[0].textContent)||l.textContent||"").trim();const tx=norm(bruto).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();return{inp,tx,bruto}}).filter(x=>x.inp&&!/^(checkbox|radio)$/.test(x.inp.type)&&x.tx.startsWith(nome));
+  if(L.length!==1)return false;
+  const inp=L[0].inp;inp.value=m[2].replace(",",".");inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("change",{bubbles:true}));
+  try{inp.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
+  falar("Preenchi "+(L[0].bruto||nome).toLowerCase()+": "+m[2]+".");return true;
+ }
+ /* botão visível com um destes textos (para assistentes de várias etapas) */
+ function botaoTexto(re){return visiveis().find(e=>e.tagName==="BUTTON"&&re.test(norm(primeiro(e))))||null}
+ function tocar(alvo,exato){
+  const n=norm(alvo).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();if(!n)return false;
+  const toks=n.split(" ").filter(w=>w.length>1&&!["o","a","em","no","na","de","do","da"].includes(w));if(!toks.length)return false;
+  const L=visiveis().map(e=>{const t=textoDe(e),p=norm(primeiro(e)).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();let sc=0;
+   if(p===n)sc=100;else if(exato)sc=0;else if(p.startsWith(n))sc=80;else if(toks.every(w=>t.split(" ").some(x=>x.startsWith(w))))sc=60-Math.min(40,t.split(" ").length);
+   return{e,sc,p:primeiro(e)}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc);
+  if(!L.length)return false;
+  const top=L.filter(x=>x.sc===L[0].sc);
+  const faz=x=>{const el=x.e;const go=()=>{try{el.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}const inp=el.matches("label")?el.querySelector("input"):null;if(inp)inp.click();else el.click();falar("Toquei em "+x.p+".")};
+   if(PERIGO.test(norm(x.p))){falar("Tocar em "+x.p+"? Diga sim para confirmar.");S.pend={sim:go,nao:()=>falar("Tudo bem, não toquei.")};return}go()};
+  if(top.length===1||top.every(x=>x.e===top[0].e)){faz(top[0]);return true}
+  const uniq=[];top.forEach(x=>{if(!uniq.some(y=>norm(y.p)===norm(x.p)))uniq.push(x)});
+  if(uniq.length===1){faz(uniq[0]);return true}
+  escolha("Achei "+uniq.length+" opções.",uniq.slice(0,5).map(x=>({rot:x.p,x})),o=>faz(o.x));return true;
+ }
+ /* ----- o que foi dito vale para a página aberta ----- */
+ function contexto(t,n){
+  const pg=pagina();
+  /* formulário da agenda aberto: o que for dito muda os campos */
+  try{const V=AGE.vista();if(pg==="age"&&V.sheet==="form"&&AGE.form()){AGE.aplicarFala(t);confirmaForm();return true}}catch(e){}
+  /* anotador */
+  if(pg==="pac"){
+   if(/^(preencher|preenche|preencha)$/.test(n)&&PAC.modo()==="tudo"){g("pa-simples").click();setTimeout(()=>falar("Preenchido. Confira os dados."),200);return true}
+   if(/^(salvar|salva|salvar paciente|salvar atendimento|gravar)$/.test(n)){const nome=g("pa-nome").value.trim();if(!nome){falar("Falta o nome do paciente.");return true}falar("Salvar o atendimento de "+nome+"? Diga sim para confirmar.");S.pend={sim:()=>{const b=g("pa-salvar");if(b.disabled){falar(g("pa-saveStatus").textContent||"Não dá para salvar agora.");return}b.click();setTimeout(()=>falar(g("pa-saveStatus").textContent||"Salvo."),700)},nao:()=>falar("Tudo bem, não salvei.")};return true}
+   if(/^(limpar tudo|apagar tudo|comecar de novo)$/.test(n)){falar("Limpar todos os campos do atendimento? Diga sim para confirmar.");S.pend={sim:()=>{PAC.limpar();falar("Limpo.")},nao:()=>falar("Tudo bem.")};return true}
+   const antes=(g("pa-pplab")||{}).textContent;
+   PAC.ditar(t);
+   const depois=(g("pa-pplab")||{}).textContent;
+   if(PAC.modo()==="partes"&&depois!==antes)falar(depois+".");else mostra("Anotado.");
+   return true;
+  }
+  /* odontograma (avulso ou na ficha) e evolução */
+  const naFicha=fichaAberta()&&["odo","evol"].includes(PRT.tab());
+  const noOdo=pg==="odo"&&PRS.tab()==="odo";
+  const M=naFicha?PRT:noOdo?PRS:null;
+  if(M){
+   if(/^(desfazer|desfaz|desfaca|voltar a ultima|apaga a ultima)$/.test(n)){M.desfazer();falar("Desfeito.");return true}
+   if(M.tab()==="evol"){
+    if(/^(adicionar|adiciona|salvar|salva|gravar|adicionar a evolucao|salvar registro|salvar evolucao|adicionar registro)$/.test(n)){M.evAdd();setTimeout(()=>falar((g("ev-st")||{}).textContent||"Pronto."),500);return true}
+    M.voz(t);mostra("Anotado na evolução. Quando terminar, diga adicionar.");return true;
+   }
+   const r=M.voz(t);
+   if(r&&r.acts){falar("Marquei: "+r.msgs.map(x=>"dente "+x).join("; ")+".");return true}
+   if(r){falar("Não entendi para o odontograma. Diga o dente e o que marcar, por exemplo: 16 cárie oclusal.");return true}
+  }
+  /* “idade 45”, “peso 70” */
+  if(preencher(n,t))return true;
+  /* o nome exato de um botão ou opção visível */
+  if(tocar(t,true))return true;
+  /* lista de pacientes: um nome abre a ficha */
+  if(pg==="cad"&&!fichaAberta()&&/^[a-z ]{3,}$/.test(n)&&achaPac(n).length){fichaPorNome(t);return true}
+  if(pg==="anm"&&/^[a-z ]{3,}$/.test(n)&&achaPac(n).length){const L=achaPac(n);if(L.length===1){CAD.ui.open=L[0][0];CAD.ui.tabIni="anam";showPage("cad");falar("Anamnese de "+L[0][1].nome+".")}else escolha("Encontrei "+L.length+" pacientes.",L.slice(0,5).map(([id,p])=>({rot:p.nome,id})),o=>{CAD.ui.open=o.id;CAD.ui.tabIni="anam";showPage("cad");falar("Anamnese de "+(CAD.state.map.get(o.id)||{}).nome+".")});return true}
+  return false;
+ }
+ /* ----- tabela de comandos (o primeiro que casar vale) ----- */
+ const VB="(?:abrir|abre|abra|ver|veja|mostrar|mostra|mostre|ir para|ir pra|vai para|vai pra|va para|va pra|vamos para|quero ver|me mostra|entrar em|entrar na|entrar no|abrir a|abrir o|ver a|ver o)";
+ const P=s=>new RegExp("^(?:"+VB+" )?(?:a |o |as |os |na |no |pra |para )?(?:"+s+")$");
+ const CMDS=[
+  [/^(?:clicar|clica|clique|tocar|toca|toque|apertar|aperta|aperte|escolher|escolhe|escolha|selecionar|seleciona|selecione|abrir opcao)\s+(?:em |no |na |o |a |os |as )?(.+)$/,(m,n,t)=>{if(!tocar(m[1]))falar("Não achei “"+m[1]+"” na tela.")}],
+  [/^(que horas sao|que hora e|horas)$/,()=>{const d=new Date();falar("São "+AGE.falaH(AGE.hm(d.getHours()*60+d.getMinutes()))+".")}],
+  [/^(que dia e hoje|qual (e )?a data( de hoje)?|data de hoje|que dia e)$/,()=>falar("Hoje é "+AGE.dataLonga(hojeISO())+".")],
+  [/^(proximo|proxima|avancar|avanca|continuar|continua|proxima etapa|seguir|segue)$/,()=>{if(document.body.dataset.area!=="cli"||pagina()==="home")return false;const nx=document.getElementById("nx");const b=(nx&&nx.offsetParent&&!nx.closest("[hidden]"))?nx:botaoTexto(/^(continuar|proximo|avancar|seguir)$/);if(!b)return false;b.click();setTimeout(()=>{const h=document.querySelector("#view h2");falar(h?h.textContent.replace(/[.?!]?$/,m=>m||"."):"Pronto.")},250)}],
+  [/^(voltar|volta|volte|etapa anterior)$/,()=>{if(document.body.dataset.area!=="cli"||pagina()==="home")return false;const b=botaoTexto(/^voltar$/);if(!b)return false;b.click();setTimeout(()=>{const h=document.querySelector("#view h2");falar(h?h.textContent.replace(/[.?!]?$/,m=>m||"."):"Voltei.")},250)}],
+  [/^(voltar|volta|volte|pagina anterior|tela anterior)$/,()=>{history.back();setTimeout(()=>falar("Voltei para "+nomePagina()+"."),350)}],
+  [/^(descer|desce|desca|rolar para baixo|rola para baixo|para baixo|mais para baixo|abaixo)$/,()=>{window.scrollBy({top:innerHeight*0.6,behavior:"smooth"});mostra("Desci a página.")}],
+  [/^(subir|sobe|suba|rolar para cima|rola para cima|para cima|mais para cima|acima)$/,()=>{window.scrollBy({top:-innerHeight*0.6,behavior:"smooth"});mostra("Subi a página.")}],
+  [/^(topo|inicio da pagina|comeco da pagina|voltar ao topo)$/,()=>{window.scrollTo({top:0,behavior:"smooth"});mostra("Topo da página.")}],
+  [/^(onde (eu )?estou|que (pagina|tela) e essa|qual (pagina|tela))$/,()=>falar("Você está em "+nomePagina()+".")],
+  /* agenda: marcar, remarcar, desmarcar, situação, próximo */
+  [/^(?:marcar|marca|marque|agendar|agende|encaixar|encaixa|encaixe|nova consulta|novo horario)\b/,(m,n,t)=>{marcar(n,t)}],
+  [/^(?:remarcar|remarca|remarque|mudar a consulta|muda a consulta|passar a consulta|passa a consulta|transferir|adiar|adia)\b/,(m,n,t)=>{remarcar(n,t)}],
+  [/^(?:desmarcar|desmarca|desmarque|cancelar a consulta|cancela a consulta|cancelar consulta|cancela consulta)(?: (?:a |o )?(?:consulta )?(?:d[aeo] )?(.+))?$/,m=>{desmarcar(m[1]?m[1].trim():"")}],
+  [/^(?:(?:o |a )?(.+?) )?(?:chegou|ja chegou|esta aqui|ta aqui|esta na recepcao|esta na sala de espera)$/,m=>{situacao(m[1]?m[1].trim():"","ch","Pronto: {n} chegou.")}],
+  [/^(?:chegou|chegada d[aeo]) (?:o |a )?(.+)$/,m=>{situacao(m[1].trim(),"ch","Pronto: {n} chegou.")}],
+  [/^(?:(?:o |a )?(.+?) )?(?:faltou|nao veio|nao compareceu)$/,m=>{situacao(m[1]?m[1].trim():"","fa","Anotei a falta de {n}.")}],
+  [/^(?:(?:o |a )?(.+?) )?(?:atendid[oa]|foi atendid[oa]|terminou|terminei|finalizad[oa]|concluid[oa])$/,m=>{situacao(m[1]?m[1].trim():"","at","{n} marcado como atendido.")}],
+  [/^(?:atender|atende|comecar o atendimento|iniciar o atendimento|comecar atendimento|iniciar atendimento)(?: (?:d[aeo] )?(.+))?$/,m=>{atenderCmd(m[1]?m[1].trim():"")}],
+  [/^(?:quem e |qual e |qual )?(?:o |a )?(?:proximo paciente|proxima paciente|proxima consulta|proximo|proxima|quem e o proximo|quem vem agora|quem e agora)(?: d[aeo] .+)?$/,(m,n,t)=>{proximoPac(n,t)}],
+  [/\b(?:horarios? (?:livres?|vagos?|disponive(?:l|is))|vagas?|tem horario|encaixe livre|quando tem horario)\b/,(m,n,t)=>{livresFala(n,t)}],
+  [/lista de espera/,(m,n,t)=>{espera(n,t)}],
+  [/^(?:baixar |gerar |fazer )?(?:o )?(?:pdf|imprimir|impressao)(?: d[ao])? agenda/,()=>{if(pagina()!=="age")showPage("age");AGE.pdfDia().then(ok=>falar(ok?"Baixei o PDF da agenda do dia.":"Não consegui gerar o PDF."))}],
+  [/^(?:novo horario|nova consulta)$/,()=>{if(pagina()!=="age")showPage("age");AGE.novo({voz:true});falar("Novo horário. Diga o nome do paciente, o dia e o horário.");S.pend={sim:()=>{},nao:()=>{AGE.fechaSheet();falar("Cancelado.")},outro:(n,t)=>{AGE.aplicarFala(t);confirmaForm();return true}}}],
+  [/^(?:ler |le |leia |como esta |como ta |quem vem |quem tem |quantos pacientes |quantas consultas |quais (?:sao )?(?:os )?pacientes |consultas )?(?:a |o )?(?:agenda|hoje|amanha|pacientes de hoje|consultas de hoje)\b/,(m,n,t)=>{if(/^(hoje|amanha)$/.test(n)&&pagina()!=="age")return agenda(n,t);if(/^(hoje|amanha)$/.test(n)){const V=AGE.vista();AGE.irPara(n==="hoje"?hojeISO():AGE.soma(hojeISO(),1),V.modo==="semana"?"dia":undefined);setTimeout(()=>falar(AGE.falaDia(AGE.vista().dia,V.dent!=="ambos"?V.dent:"")),400);return}agenda(n,t)}],
+  [/^(?:dia seguinte|proximo dia|amanha na agenda|avancar|avanca|seguinte)$/,()=>{if(pagina()!=="age")return false;const V=AGE.vista();const d=V.modo==="semana"?AGE.soma(V.dia,7):AGE.soma(V.dia,1);AGE.irPara(d);setTimeout(()=>falar(V.modo==="semana"?falaSemana(AGE.segunda(d),V.dent!=="ambos"?V.dent:""):AGE.falaDia(d,V.dent!=="ambos"?V.dent:"")),400)}],
+  [/^(?:dia anterior|voltar um dia|volta um dia|anterior)$/,()=>{if(pagina()!=="age")return false;const V=AGE.vista();const d=V.modo==="semana"?AGE.soma(V.dia,-7):AGE.soma(V.dia,-1);AGE.irPara(d);setTimeout(()=>falar(V.modo==="semana"?falaSemana(AGE.segunda(d),V.dent!=="ambos"?V.dent:""):AGE.falaDia(d,V.dent!=="ambos"?V.dent:"")),400)}],
+  [/^(?:semana|ver (?:a )?semana|visao (?:da )?semana)$/,(m,n,t)=>agenda("agenda semana","agenda da semana")],
+  [/^(?:dia|ver (?:o )?dia|visao (?:do )?dia)$/,()=>{const V=AGE.vista();AGE.irPara(V.dia,"dia");setTimeout(()=>falar(AGE.falaDia(V.dia,V.dent!=="ambos"?V.dent:"")),400)}],
+  /* pacientes */
+  [/^(?:abrir|abre|abra|ver|veja|mostrar|mostra|mostre|procurar|procura|buscar|busca|achar|acha|encontrar|encontra)?\s*(?:a |o )?(?:ficha|paciente|cadastro|prontuario)\s+(?:d[aeo]s?\s+)?(.+)$/,(m,n,t)=>{const r=String(t).replace(/^.*?\b(ficha|paciente|cadastro|prontu[aá]rio)\b\s*(d[aeo]s?\s+)?/i,"");fichaPorNome(r||m[1])}],
+  [/^(?:ler |quais |ler os |quais sao os )?(?:os |as )?(?:alertas?|alergias?)(?: d[aeo] paciente)?$/,()=>alertas()],
+  [/^(?:as |ler as |quais as )?(?:proximas )?consultas(?: d[aeo] paciente)?$/,()=>{const id=fichaAberta();if(!id)return false;const L=AGE.consultasPac(id).filter(x=>x.d>=hojeISO()&&(x.st==="ag"||x.st==="ch")).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));falar(L.length?"Próximas consultas: "+L.slice(0,4).map(x=>AGE.dataLonga(x.d)+" às "+AGE.falaH(x.h)+", "+AGE.tipo(x.tipo).nome.toLowerCase()).join("; ")+".":"Nenhuma consulta marcada para este paciente.")}],
+  [/^(?:marcar consulta|marca consulta)$/,()=>false],
+  /* páginas */
+  [P("inicio|tela inicial|pagina inicial|comeco|menu|menu principal"),()=>inicio()],
+  [P("area clinica|atendimento clinico|parte clinica|clinica|clinico"),()=>go("home","Atendimento clínico."+hojeResumo())],
+  [P("consultorio|area administrativa|administrativo|administracao|parte administrativa"),()=>go("adm","Consultório."+hojeResumo())],
+  [P("prescricao|receita|receitas|receituario|prescrever"),()=>go("rx","Prescrição. Escolha a situação na tela.")],
+  [P("pos operatorio|posoperatorio|pos op|orientacoes|orientacoes pos operatorias|orientacao"),()=>go("po","Pós-operatório.")],
+  [P("atestados?|termos?|atestados e termos|declaracao|declaracoes"),()=>go("at","Atestados e termos.")],
+  [P("interacoes|interacao|interacoes medicamentosas"),()=>go("ix","Interações.")],
+  [P("sedacao|benzodiazepinicos?"),()=>go("sd","Sedação.")],
+  [P("novo atendimento|anotador|anotar|atendimento|novo paciente"),()=>{go("pac",PAC.modo()==="partes"?"Novo atendimento. Pode ditar: "+((g("pa-pplab")||{}).textContent||"nome do paciente")+".":"Novo atendimento. Pode ditar tudo de uma vez e depois dizer preencher.")}],
+  [P("odontograma|odonto"),()=>odonto()],
+  [P("anamnese"),()=>anamnese()],
+  [P("pacientes|lista de pacientes|pacientes salvos|cadastros?|fichas"),()=>pacientesLista()],
+  [P("contador|nota fiscal|notas fiscais|notas"),()=>go("ctd","Contador.")],
+  [P("resumo|financeiro|faturamento|relatorio|recebimentos"),()=>go("res","Resumo dos recebimentos do mês.")],
+  [P("plano|plano de tratamento|orcamento"),()=>{if(!abaFicha("plano","Plano de tratamento"))falar("Abra a ficha de um paciente ou o odontograma primeiro.")}],
+  [P("evolucao|evolucao clinica"),()=>{if(!abaFicha("evol","Evolução. Pode ditar o que foi feito e depois dizer adicionar"))falar("Abra a ficha de um paciente primeiro.")}],
+  [P("dados|dados do paciente|atendimentos"),()=>{if(!abaFicha("dados","Dados e atendimentos"))return false}],
+  [P("agenda|agenda d[aeo] .+|agenda .+"),(m,n,t)=>agenda(n,t)],
+ ];
+ function nomePagina(){const pg=pagina();const N={home:"o início do atendimento clínico",adm:"o início do consultório",age:"a agenda",rx:"a prescrição",po:"o pós-operatório",at:"os atestados e termos",ix:"as interações",sd:"a sedação",pac:"o novo atendimento",odo:"o odontograma",anm:"a anamnese",cad:fichaAberta()?"a ficha de "+((CAD.state.map.get(fichaAberta())||{}).nome||"paciente"):"a lista de pacientes",res:"o resumo",ctd:"o contador"};return N[pg]||"o site"}
+ const AJUDA=[
+  ["Agenda",["agenda de hoje","agenda do Matheus amanhã","agenda da semana que vem","marcar Maria Silva quinta às 14 horas com o Alexandre, canal, uma hora","remarcar a Maria para sexta às 10","desmarcar a consulta da Maria","Maria chegou · Maria faltou","próximo paciente · atender","horários livres amanhã","pôr a Rita na lista de espera"]],
+  ["Pacientes",["abrir a ficha da Maria Silva","alertas · consultas","odontograma · plano · evolução · anamnese","16 cárie oclusal (no odontograma)","desfazer"]],
+  ["Na tela",["tocar em salvar alterações","escolher exodontia","o nome de qualquer botão ou opção que aparece"]],
+  ["Páginas",["início · consultório · área clínica","prescrição · pós-operatório · atestados","interações · sedação","novo atendimento · pacientes","contador · resumo","voltar · descer · subir"]],
+  ["Voz",["repetir · mais devagar · mais rápido","sem voz · com voz","ajuda · parar"]]
+ ];
+ return{init,ligar,desligar,ligado:()=>S.on,processar,falar,agendaMudou:()=>{},estado:()=>({on:S.on,fase:S.fase,narr:S.narr,pend:!!S.pend,esc:!!S.esc}),_S:S};
+})();
 
 /* ---------- Início ---------- */
 const MODS=[
@@ -5796,8 +7495,8 @@ const MODS=[
  {k:"sd",t:"Sedação",d:"Sedação mínima oral com benzodiazepínico: escolha, dose, horário, receita azul e checklist.",n:()=>`${SDD.length} remédios, por perfil`}
 ];
 const TILES={
- cli:[["rx","rx","Prescrição","Receita por procedimento"],["po","po","Pós-operatório","Orientações por cirurgia"],["at","at","Atestados e termos","Comparecimento, afastamento"],["ix","ix","Interações","Remédios que o paciente usa"],["sd","sd","Sedação","Benzodiazepínico oral"]],
- cons:[["pac","mic","Novo atendimento","Ditar e salvar"],["odo","tooth","Odontograma","Por voz ou toque"],["anm","anam","Anamnese","Saúde do paciente"],["cad","list","Pacientes","Ficha, plano, evolução"],["ctd","send","Contador","Dados da nota fiscal"],["res","chart","Resumo","Valores e cópia de segurança"]]};
+ cli:[["rx","rx","Prescrição","Receita por procedimento"],["po","po","Pós-operatório","Orientações por cirurgia"],["at","at","Atestados e termos","Comparecimento, afastamento"],["ix","ix","Interações","Remédios que o paciente usa"],["sd","sd","Sedação","Benzodiazepínico oral"],["voz","wave","Comando de voz","Fale e o site responde"]],
+ cons:[["age","cal","Agenda","Horários dos dentistas"],["pac","mic","Novo atendimento","Ditar e salvar"],["odo","tooth","Odontograma","Por voz ou toque"],["anm","anam","Anamnese","Saúde do paciente"],["cad","list","Pacientes","Ficha, plano, evolução"],["ctd","send","Contador","Dados da nota fiscal"],["res","chart","Resumo","Valores e cópia de segurança"],["voz","wave","Comando de voz","Fale e o site responde"]]};
 let AREA="cli";try{AREA=localStorage.getItem("home_area")==="cons"?"cons":"cli"}catch(e){}
 function renderHome(){
  const h=new Date().getHours(),nm=(PF&&PF.nome||"").trim();
@@ -5807,29 +7506,32 @@ function renderHome(){
  document.querySelectorAll(".areas .area").forEach(b=>{b.setAttribute("aria-selected",String(b.dataset.area===AREA));b.onclick=()=>showPage(b.dataset.area==="cons"?"adm":"home")});
  const t=$("tiles");t.className="tiles t-"+AREA;
  t.innerHTML=TILES[AREA].map(([pg,ic,ti,d])=>`<button type="button" class="tile" data-go="${pg}"><span class="tic"><svg class="i" aria-hidden="true"><use href="#i-${ic}"/></svg></span><b>${esc(ti)}</b><small>${esc(d)}</small></button>`).join("");
- t.querySelectorAll(".tile").forEach(b=>b.onclick=()=>showPage(b.dataset.go));
+ t.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(b.dataset.go==="voz"){try{VOZ.ligar()}catch(e){}return}showPage(b.dataset.go)});
 }
 
 /* ---------- Páginas ---------- */
-const PG_={home:{h:"inicio",el:"homep"},adm:{h:"consultorio",el:"homep"},rx:{h:"prescricao",el:"rxpage"},po:{h:"orientacoes",el:"po"},at:{h:"atestados",el:"atp"},ix:{h:"interacoes",el:"ixp"},sd:{h:"sedacao",el:"sdp"},pac:{h:"pacientes",el:"pacp"},odo:{h:"odontograma",el:"odop"},anm:{h:"anamnese",el:"anmp"},cad:{h:"cadastro",el:"cadp"},res:{h:"resumo",el:"resp"},ctd:{h:"contador",el:"ctdp"}};
+const PG_={home:{h:"inicio",el:"homep"},adm:{h:"consultorio",el:"homep"},rx:{h:"prescricao",el:"rxpage"},po:{h:"orientacoes",el:"po"},at:{h:"atestados",el:"atp"},ix:{h:"interacoes",el:"ixp"},sd:{h:"sedacao",el:"sdp"},pac:{h:"pacientes",el:"pacp"},odo:{h:"odontograma",el:"odop"},anm:{h:"anamnese",el:"anmp"},age:{h:"agenda",el:"agep"},cad:{h:"cadastro",el:"cadp"},res:{h:"resumo",el:"resp"},ctd:{h:"contador",el:"ctdp"}};
+const ADMP=["adm","age","pac","odo","anm","cad","res","ctd"];
 function showPage(n){
  if(!PG_[n])n="home";
  try{PRT.sair();PRS.sair()}catch(e){}
+ try{if(n!=="age")AGE.sair()}catch(e){}
  Object.keys(PG_).forEach(k=>{
   $(PG_[k].el).hidden=PG_[k].el!==PG_[n].el;
   const t=$("tab-"+k);if(!t)return;
   if(t.getAttribute("role")==="tab")t.setAttribute("aria-selected",k===n?"true":"false");
   else if(k===n)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current");
  });
- document.body.dataset.area=["adm","pac","odo","anm","cad","res","ctd"].includes(n)?"adm":"cli";
+ document.body.dataset.area=ADMP.includes(n)?"adm":"cli";
  document.querySelectorAll(".atabs [data-pg]").forEach(t=>t.setAttribute("aria-selected",t.dataset.pg===n?"true":"false"));
+ const mm=$("mais-menu");if(mm){mm.hidden=true;$("tab-mais").setAttribute("aria-expanded","false");$("tab-mais").setAttribute("aria-selected",String(["anm","ctd","res"].includes(n)));mm.querySelectorAll("[data-go]").forEach(b=>{if(b.dataset.go===n)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}
  document.body.dataset.page=n;
  const md=MODS.find(m=>m.k===n);if(md){$("ptt").textContent=md.t;$("pts").textContent=md.d}
  if(["rx","po","at","ix","sd"].includes(n)){CAD.start();CUR.render()}
- if(n==="home"||n==="adm"){AREA=n==="adm"?"cons":"cli";try{localStorage.setItem("home_area",AREA)}catch(e){}renderHome();CAD.start();RET.renderHome();BKP.renderHome();CAD.homeAprov()}else if(n==="po")renderPO();else if(n==="at"){if(!ATS.tpl)atSelect(ATS.id);renderAT()}else if(n==="ix")renderIX();else if(n==="sd")renderSD();else if(n==="pac"){PAC.init();CAD.initPac()}else if(n==="anm"){PAC.init();CAD.initPac();ANM.show()}else if(n==="odo"){PAC.init();CAD.initPac();ODO.show()}else if(n==="cad"){PAC.init();CAD.initPac();CAD.show()}else if(n==="res"){PAC.init();CAD.initPac();RES.show();BKP.render()}else if(n==="ctd"){PAC.init();CAD.initPac();CTD.show()}
+ if(n==="home"||n==="adm"){AREA=n==="adm"?"cons":"cli";try{localStorage.setItem("home_area",AREA)}catch(e){}renderHome();CAD.start();RET.renderHome();BKP.renderHome();CAD.homeAprov();AGE.renderHome()}else if(n==="age"){PAC.init();CAD.initPac();AGE.show()}else if(n==="po")renderPO();else if(n==="at"){if(!ATS.tpl)atSelect(ATS.id);renderAT()}else if(n==="ix")renderIX();else if(n==="sd")renderSD();else if(n==="pac"){PAC.init();CAD.initPac()}else if(n==="anm"){PAC.init();CAD.initPac();ANM.show()}else if(n==="odo"){PAC.init();CAD.initPac();ODO.show()}else if(n==="cad"){PAC.init();CAD.initPac();CAD.show()}else if(n==="res"){PAC.init();CAD.initPac();RES.show();BKP.render()}else if(n==="ctd"){PAC.init();CAD.initPac();CTD.show()}
  try{const h="#"+PG_[n].h;if(location.hash!==h)location.hash=PG_[n].h}catch(e){}
  window.scrollTo(0,0);
- try{const t=$("tab-"+n);if(t&&!["adm","pac","odo","anm","cad","res","ctd"].includes(n))t.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}
+ try{const t=$("tab-"+n)||(n==="pac"?$("atab-pac"):null);if(t&&t.offsetParent&&t.closest(".tabs").scrollWidth>t.closest(".tabs").clientWidth)t.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}
 }
 const pageFromHash=()=>Object.keys(PG_).find(k=>"#"+PG_[k].h===location.hash)||"home";
 Object.keys(PG_).forEach(k=>{const t=$("tab-"+k);if(t)t.onclick=()=>showPage(k)});
@@ -5838,6 +7540,15 @@ $("atab-pac").onclick=()=>showPage("pac");
 $("brand").onclick=e=>{e.preventDefault();showPage(document.body.dataset.area==="adm"?"adm":"home")};
 window.addEventListener("hashchange",()=>{const k=pageFromHash();const cur=document.body.dataset.page;if(k!==cur)showPage(k)});
 $("tab-pac").onclick=()=>showPage("adm");
+$("tab-mais").onclick=e=>{e.stopPropagation();const m=$("mais-menu");m.hidden=!m.hidden;$("tab-mais").setAttribute("aria-expanded",String(!m.hidden));if(!m.hidden){const f=m.querySelector("button");f&&f.focus()}};
+$("mais-menu").onclick=e=>{const b=e.target.closest("[data-go]");if(b)showPage(b.dataset.go)};
+document.addEventListener("click",e=>{const m=$("mais-menu");if(m&&!m.hidden&&!e.target.closest("#mais-menu")&&!e.target.closest("#tab-mais")){m.hidden=true;$("tab-mais").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{const m=$("mais-menu");if(e.key==="Escape"&&m&&!m.hidden){m.hidden=true;$("tab-mais").setAttribute("aria-expanded","false");$("tab-mais").focus()}});
+try{VOZ.init()}catch(e){console.error(e)}
+/* tamanho do texto (maior para quem prefere), lembrado neste aparelho */
+(()=>{const b=$("fsz");if(!b)return;const ap=on=>{document.documentElement.classList.toggle("grande",on);b.setAttribute("aria-pressed",String(on));b.title=on?"Voltar ao texto normal":"Aumentar o texto";b.setAttribute("aria-label",on?"Texto grande ligado. Toque para voltar ao normal":"Aumentar o texto")};
+ let on=false;try{on=localStorage.getItem("txt_grande")==="1"}catch(e){}ap(on);
+ b.onclick=()=>{on=!on;try{localStorage.setItem("txt_grande",on?"1":"")}catch(e){}ap(on)}})();
 
 render();
 showPage(pageFromHash());
