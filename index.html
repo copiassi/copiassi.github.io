@@ -1130,7 +1130,7 @@ html.grande body{zoom:1.15}
   <div class="admhead"><div><h1>Contador</h1><p>Dados dos atendimentos para a nota fiscal, um por um ou vários de uma vez.</p></div></div>
   <div id="ctd-state" class="al" role="status" hidden></div>
   <details class="card cfgd" id="ctd-cfgd"><summary><span><b>Empresa e contador</b><small id="ctd-cfgsum"></small></span></summary>
-   <p class="hint" style="margin-top:10px">Usados no recibo de pagamento e nas mensagens ao contador. Ficam salvos no banco de dados do site e valem em qualquer aparelho.</p>
+   <p class="hint" style="margin-top:10px">Usados nas mensagens ao contador. Ficam salvos no banco de dados do site e valem em qualquer aparelho.</p>
    <div class="pf" id="ctd-cfgf"></div>
    <div class="prow"><button type="button" class="btn" id="cf-save" disabled>Salvar dados</button></div>
    <p class="ph" id="cf-st" role="status"></p>
@@ -4067,7 +4067,7 @@ const PAC=(()=>{
    if(!d)return;
    D=d;micAll();ppHint();
    d.onPartial(({text})=>{if(ALVO){ALVO.partial&&ALVO.partial(text);return}q(modo==="partes"?"pplive":"live").textContent=text?("… "+text):""});
-   d.onFinal(({text})=>{if(ALVO){ALVO.final(text);return}q("live").textContent="";q("pplive").textContent="";
+   d.onFinal(({text})=>{text=termos(text);if(ALVO){ALVO.final(text);return}q("live").textContent="";q("pplive").textContent="";
     if(modo==="partes")ppFinal(text);else{const f=q("fala");f.value=(f.value?f.value.trim()+" ":"")+text}});
    d.onState(({state,reason})=>{ouvindo=state==="listening";iniciando=false;if(!ouvindo){ALVO=null;parando=false;if(retomar&&reason!=="not_granted"){const a=retomar;retomar=null;ALVO=a;iniciando=true;D.start().catch(e=>{iniciando=false;const c=e&&e.code||e;if(c==="not_granted")semMic()})}else retomar=null}micAll();
     if(!ouvindo&&reason==="not_granted")semMic()});
@@ -4088,6 +4088,8 @@ const PAC=(()=>{
   if(ouvindo){micAll();return true}
   D.start().catch(e=>{const c=e&&e.code||e;if(c==="not_granted")semMic()});micAll();return true;
  }
+ /* palavras que o reconhecimento de voz costuma errar: “exodontia” (fala-se équissodontia) */
+ function termos(t){return String(t||"").replace(/(^|[^a-zà-ú])(?:e|é|ê|i)?(?:x|qu?is+|cs|ks|kis+|z|s|is)[\s-]?[oó]?[\s-]?d[oóô]n[tcs]ias?(?![a-zà-ú])/gi,(m,pre)=>pre+(/ias$/i.test(m)?"exodontias":"exodontia")).replace(/(^|[^a-zà-ú])(?:e|é)?x[\s-]?o[\s-]?d[oô]n[tc]ia/gi,(m,pre)=>pre+"exodontia")}
  function parar(alvo){if(retomar&&(!alvo||retomar===alvo))retomar=null;if(ouvindo&&(!alvo||ALVO===alvo)){parando=true;D.stop().catch(()=>{})}}
  /* liga o microfone para um alvo sem alternar (usado pelo comando de voz); espera o desligamento terminar, se houver */
  function garantir(alvo){
@@ -4110,7 +4112,7 @@ const PAC=(()=>{
  function limpar(){q("limpar").click()}
  function onDic(f){DICUI.add(f);f({ok:!!D,ouvindo,alvo:ALVO})}
  const waLink=(fone,txt)=>{let f=soDigitos(fone);if(f&&f.length<=11)f="55"+f;return"https://wa.me/"+f+"?text="+encodeURIComponent(txt)};
- return{init,ouvir,parar,garantir,ditar,atender,limpar,modo:()=>modo,setModo,dic:()=>({ok:!!D,ouvindo,alvo:ALVO}),onDic,fmtFone,numExtenso,leituraSimples,fmtCPF,cpfValido,parseValor,fmtValor,soDigitos,montarMsg,montarMsgObj,waLink,nomeProprio,validarCPF,refazerMsg};
+ return{termos,init,ouvir,parar,garantir,ditar,atender,limpar,modo:()=>modo,setModo,dic:()=>({ok:!!D,ouvindo,alvo:ALVO}),onDic,fmtFone,numExtenso,leituraSimples,fmtCPF,cpfValido,parseValor,fmtValor,soDigitos,montarMsg,montarMsgObj,waLink,nomeProprio,validarCPF,refazerMsg};
 })();
 
 /* ---------- Recibo da empresa e dados para o contador (nota fiscal) ---------- */
@@ -4153,8 +4155,7 @@ const NF=(()=>{
  /* bloco de um atendimento, como vai para o contador */
  function bloco(p,a){
   const L=["*Paciente:* "+(p.nome||"—"),"*CPF:* "+(p.cpf||"não informado"),"*Endereço:* "+(p.endereco||"não informado"),"*Tratamento:* "+(a.tratamento||"não informado"),"*Valor:* "+(typeof a.valor==="number"?money(a.valor):"não informado")];
-  if(a.data)L.push("*Data do atendimento:* "+br(a.data));
-  const pg=a.pago||a.data;if(pg||a.forma)L.push("*Pagamento:* "+[br(pg),a.forma].filter(Boolean).join(", "));
+  if(a.forma)L.push("*Pagamento:* "+a.forma);
   if(a.pagador)L.push("*Quem pagou (tomador):* "+(a.pagador.nome||"—")+(a.pagador.cpf?", CPF "+a.pagador.cpf:""));
   return L.join("\n");
  }
@@ -4171,14 +4172,8 @@ const REC=(()=>{
  const FORMAS=["","Pix","Dinheiro","Cartão de débito","Cartão de crédito","Transferência bancária","Boleto"];
  const vazio=()=>({pago:"",forma:"",proprio:true,pagNome:"",pagCpf:"",env:"",nf:false});
  function html(pre,step){
-  return`<h2 class="stp">${step?`<i>${step}</i>`:""}Recibo e contador</h2>
-  <label class="chk"><input type="checkbox" id="${pre}-rpp" checked> Quem pagou foi o próprio paciente</label>
-  <div class="pf" id="${pre}-rpag" hidden>
-   <div><label for="${pre}-rpn">Nome de quem pagou</label><input type="text" id="${pre}-rpn" autocomplete="off"></div>
-   <div><label for="${pre}-rpc">CPF de quem pagou</label><input type="text" id="${pre}-rpc" inputmode="numeric" autocomplete="off"><div class="ph" id="${pre}-rpch"></div></div>
-  </div>
+  return`<h2 class="stp">${step?`<i>${step}</i>`:""}Pagamento e contador</h2>
   <div class="pf">
-   <div><label for="${pre}-rdt">Data do pagamento</label><input type="date" id="${pre}-rdt"></div>
    <div><label for="${pre}-rfp">Forma de pagamento</label><select id="${pre}-rfp">${FORMAS.map(f=>`<option value="${f}">${f||"Não informar"}</option>`).join("")}</select></div>
   </div>
   <h3 style="margin-top:18px">Para o contador (nota fiscal)</h3>
@@ -4186,13 +4181,7 @@ const REC=(()=>{
   <div class="ctx" id="${pre}-rctx"></div>
   <div class="prow"><a class="btn" id="${pre}-rwc" href="https://wa.me/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Mandar ao contador</a><button type="button" class="btn sec" id="${pre}-rcc"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copiar dados</button></div>
   <p class="ph" id="${pre}-rcok" role="status"></p>
-  <div class="chks"><label class="chk"><input type="checkbox" id="${pre}-renv"> Enviado ao contador<span class="ph" id="${pre}-renvd" style="margin:0 0 0 4px"></span></label><label class="chk"><input type="checkbox" id="${pre}-rnf"> Nota fiscal emitida</label></div>
-  <details class="rdet"><summary>Recibo de pagamento para o paciente</summary>
-   <p class="ph">Em nome da empresa, para mandar pelo WhatsApp ou imprimir. Não substitui a nota fiscal.</p>
-   <textarea id="${pre}-rtx" aria-label="Recibo de pagamento" spellcheck="false"></textarea>
-   <div class="prow"><button type="button" class="btn" id="${pre}-rcp"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button><a class="btn sec" id="${pre}-rwa" href="https://wa.me/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Mandar ao paciente</a><button type="button" class="btn sec" id="${pre}-rre">Refazer texto</button></div>
-   <p class="ph" id="${pre}-rok" role="status"></p>
-  </details>
+  <div class="chks"><label class="chk"><input type="checkbox" id="${pre}-renv"> Enviado ao contador</label><label class="chk"><input type="checkbox" id="${pre}-rnf"> Nota fiscal emitida</label></div>
   <p class="ph" id="${pre}-rcfg"></p>`;
  }
  function mount(pre,el,step,api){
@@ -4204,7 +4193,7 @@ const REC=(()=>{
   function atend(){
    const d=api.get(),e=ext();
    const a={data:d.data||"",tratamento:d.tratamento||"",valor:d.valor,pago:e.pago||d.data||"",forma:e.forma||""};
-   if(!e.proprio&&(e.pagNome||e.pagCpf)){const pc=PAC.soDigitos(PAC.fmtCPF(e.pagCpf||""));a.pagador={nome:e.pagNome?PAC.nomeProprio(e.pagNome):"",cpf:pc.length===11?PAC.fmtCPF(pc):(e.pagCpf||"")}}
+   if(false){const pc=PAC.soDigitos(PAC.fmtCPF(e.pagCpf||""));a.pagador={nome:e.pagNome?PAC.nomeProprio(e.pagNome):"",cpf:pc.length===11?PAC.fmtCPF(pc):(e.pagCpf||"")}}
    const cpf=PAC.soDigitos(PAC.fmtCPF(d.cpf||""));
    const p={nome:d.nome?PAC.nomeProprio(d.nome):"",cpf:cpf.length===11?PAC.fmtCPF(cpf):(d.cpf||""),endereco:d.endereco||"",fone:d.fone||""};
    return{p,a};
@@ -4228,40 +4217,24 @@ const REC=(()=>{
   }
   function draw(){
    const e=ext(),d=api.get(),c=NF.cfg(),{p,a}=atend();
-   g("rpp").checked=e.proprio;g("rpag").hidden=e.proprio;
-   if(document.activeElement!==g("rpn"))g("rpn").value=e.pagNome||"";
-   if(document.activeElement!==g("rpc"))g("rpc").value=e.pagCpf||"";
-   const pd=PAC.soDigitos(PAC.fmtCPF(g("rpc").value)),h=g("rpch");
-   if(!pd){h.textContent="";h.className="ph"}else if(pd.length<11){h.textContent="Faltam dígitos ("+pd.length+"/11)";h.className="ph warn"}else{const ok=PAC.cpfValido(pd);h.textContent=ok?"CPF válido":"CPF inválido";h.className="ph "+(ok?"ok":"bad")}
-   g("rdt").value=e.pago||d.data||"";
    g("rfp").value=FORMAS.includes(e.forma)?e.forma:"";
    const fal=NF.faltas(p,a),vz=!(d.nome||d.tratamento||typeof d.valor==="number");
    g("rctx").classList.toggle("vz",vz);
    g("rfal").innerHTML=vz?"":fal.length?`<div class="al warn">Falta para a nota fiscal: <b>${esc(fal.join(", "))}</b>. Dá para mandar assim mesmo, mas o contador vai precisar desses dados.</div>`:"";
    g("rctx").textContent=vz?"Os dados aparecem aqui conforme você preenche o atendimento.":NF.bloco(p,a);
    g("rwc").href=NF.waContador(NF.msgUm(p,a));
-   g("renv").checked=!!e.env;g("renvd").textContent=e.env?"em "+NF.br(e.env):"";
+   g("renv").checked=!!e.env;
    g("rnf").checked=!!e.nf;
-   if(!edited)g("rtx").value=texto();
-   g("rwa").href=PAC.waLink(d.fone||"",g("rtx").value);
-   const falt=[];if(!c.contFone)falt.push("o WhatsApp do contador");if(!c.cnpj||!c.razao)falt.push("a razão social e o CNPJ");if(!c.cidade)falt.push("a cidade");
+   const falt=[];if(!c.contFone)falt.push("o WhatsApp do contador");if(!c.cnpj||!c.razao)falt.push("a razão social e o CNPJ");
    g("rcfg").innerHTML=falt.length?`Falta preencher ${esc(falt.join(", "))}. <button type="button" class="lnk2" id="${pre}-rgo">Dados da empresa e do contador</button>`:"";
    if(g("rgo"))g("rgo").onclick=()=>showPage("ctd");
   }
   async function copiar(t,okEl){try{await navigator.clipboard.writeText(t);okEl.textContent="Copiado.";okEl.className="ph ok"}catch(e){okEl.textContent="Não consegui copiar sozinho. Selecione o texto e copie.";okEl.className="ph warn"}}
-  g("rpp").onchange=e=>put({proprio:e.target.checked});
-  g("rpn").oninput=e=>put({pagNome:e.target.value});
-  g("rpc").oninput=e=>put({pagCpf:e.target.value});
-  g("rpc").onblur=e=>{const v=e.target.value.trim();if(v){const f=PAC.fmtCPF(v);if(f!==v){e.target.value=f;put({pagCpf:f})}}};
-  g("rdt").onchange=e=>put({pago:e.target.value});
   g("rfp").onchange=e=>put({forma:e.target.value});
   g("renv").onchange=e=>put({env:e.target.checked?hojeISO():""});
   g("rnf").onchange=e=>put({nf:e.target.checked});
   g("rwc").addEventListener("click",()=>{if(!ext().env){put({env:hojeISO()});const o=g("rcok");o.textContent="Marquei como enviado ao contador. Desmarque se não chegou a mandar.";o.className="ph ok"}});
   g("rcc").onclick=()=>{const {p,a}=atend();copiar(NF.msgUm(p,a),g("rcok"))};
-  g("rtx").oninput=()=>{edited=true;g("rwa").href=PAC.waLink(api.get().fone||"",g("rtx").value)};
-  g("rre").onclick=()=>{edited=false;draw()};
-  g("rcp").onclick=()=>copiar(g("rtx").value,g("rok"));
   draw();
   return{refresh(){draw()},reset(){edited=false;draw()}};
  }
@@ -4461,7 +4434,7 @@ const CAD=(()=>{
   const ed=g("cad-ed");ed.innerHTML=`<button type="button" class="lnk3" id="ed-back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Todos os pacientes</button><div class="admhead"><div><h1 id="ed-h"></h1><p id="ed-meta"></p></div></div>`;
   PRT.open(id,ed);edRender();window.scrollTo(0,0)}
  function fechar(){PRT.close();S.open=null;S.form=null;S.dirty=false;g("cad-ed").hidden=true;g("cad-list").hidden=false;renderList()}
- function atRow(a){return`<div class="atr" data-aid="${esc(a.id)}"><label>Data<input type="date" data-k="data" value="${esc(a.data||"")}"></label><label class="w">Tratamento<input type="text" data-k="tratamento" value="${esc(a.tratamento||"")}" autocomplete="off"></label><label>Valor (R$)<input type="text" data-k="valor" inputmode="decimal" value="${esc(typeof a.valor==="number"?PAC.fmtValor(a.valor):(a.valor||""))}" autocomplete="off"></label><button type="button" class="xbtn" data-rm="${esc(a.id)}" aria-label="Remover este atendimento"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div class="atx"><span class="chks"><label class="chk"><input type="checkbox" data-k="env" ${S.ext[a.id]&&S.ext[a.id].env?"checked":""}> Enviado ao contador</label><label class="chk"><input type="checkbox" data-k="nf" ${S.ext[a.id]&&S.ext[a.id].nf?"checked":""}> Nota fiscal emitida</label></span><button type="button" class="btn sec rbtn" data-rec="${esc(a.id)}">Recibo e contador</button></div></div>`}
+ function atRow(a){return`<div class="atr" data-aid="${esc(a.id)}"><label>Data<input type="date" data-k="data" value="${esc(a.data||"")}"></label><label class="w">Tratamento<input type="text" data-k="tratamento" value="${esc(a.tratamento||"")}" autocomplete="off"></label><label>Valor (R$)<input type="text" data-k="valor" inputmode="decimal" value="${esc(typeof a.valor==="number"?PAC.fmtValor(a.valor):(a.valor||""))}" autocomplete="off"></label><button type="button" class="xbtn" data-rm="${esc(a.id)}" aria-label="Remover este atendimento"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div class="atx"><span class="chks"><label class="chk"><input type="checkbox" data-k="env" ${S.ext[a.id]&&S.ext[a.id].env?"checked":""}> Enviado ao contador</label><label class="chk"><input type="checkbox" data-k="nf" ${S.ext[a.id]&&S.ext[a.id].nf?"checked":""}> Nota fiscal emitida</label></span><button type="button" class="btn sec rbtn" data-rec="${esc(a.id)}">Pagamento e contador</button></div></div>`}
  function edRender(){
   const f=S.form,p=P.map.get(S.open)||{};
   S.ext={};(f.atend||[]).forEach(a=>{S.ext[a.id]=atToExt(a)});S.recAid="";S.edRec=null;
