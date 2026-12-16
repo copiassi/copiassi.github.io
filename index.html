@@ -1128,7 +1128,7 @@ html.grande body{zoom:1.15}
  <div id="ctdp" hidden>
   <div class="admhead"><div><h1>Contador</h1><p>Dados dos atendimentos para a nota fiscal, um por um ou vários de uma vez.</p></div></div>
   <div id="ctd-state" class="al" role="status" hidden></div>
-  <details class="card cfgd" id="ctd-cfgd"><summary><span><b>Empresa e contador</b><small id="ctd-cfgsum"></small></span></summary>
+  <details class="card cfgd" id="ctd-cfgd" hidden><summary><span><b>Empresa e contador</b><small id="ctd-cfgsum"></small></span></summary>
    <p class="hint" style="margin-top:10px">Usados nas mensagens ao contador. Ficam salvos no banco de dados do site e valem em qualquer aparelho.</p>
    <div class="pf" id="ctd-cfgf"></div>
    <div class="prow"><button type="button" class="btn" id="cf-save" disabled>Salvar dados</button></div>
@@ -4161,7 +4161,7 @@ const NF=(()=>{
  function msgUm(p,a){const c=cfg();return`Olá${c.contNome?", "+c.contNome.split(/\s+/)[0]:""}! Dados para a nota fiscal${c.fantasia?" ("+c.fantasia+")":""}:\n\n`+bloco(p,a)}
  function msgLote(items){
   const c=cfg(),tot=items.reduce((s,x)=>s+(typeof x.a.valor==="number"?x.a.valor:0),0);
-  return`Olá${c.contNome?", "+c.contNome.split(/\s+/)[0]:""}! Dados para as notas fiscais${c.fantasia?" do "+c.fantasia:""}: ${items.length===1?"1 atendimento":items.length+" atendimentos"}, total ${money(tot)}.\n\n`+items.map((x,i)=>`*${i+1}.*\n`+bloco(x.p,x.a)).join("\n\n");
+  return`Olá${c.contNome?", "+c.contNome.split(/\s+/)[0]:""}! Dados para as notas fiscais${c.fantasia?" do "+c.fantasia:""}: ${items.length===1?"1 atendimento":items.length+" atendimentos"}.\n\n`+items.map((x,i)=>`*${i+1}.*\n`+bloco(x.p,x.a)).join("\n\n");
  }
  const waContador=t=>PAC.waLink(cfg().contFone||"",t);
  return{extenso,cnpjValido,fmtCNPJ,cfg,CFG0,faltas,bloco,msgUm,msgLote,waContador,br,money};
@@ -4225,7 +4225,7 @@ const REC=(()=>{
    g("renv").checked=!!e.env;
    g("rnf").checked=!!e.nf;
    const falt=[];if(!c.contFone)falt.push("o WhatsApp do contador");if(!c.cnpj||!c.razao)falt.push("a razão social e o CNPJ");
-   g("rcfg").innerHTML=falt.length?`Falta preencher ${esc(falt.join(", "))}. <button type="button" class="lnk2" id="${pre}-rgo">Dados da empresa e do contador</button>`:"";
+   g("rcfg").innerHTML=false?`Falta preencher ${esc(falt.join(", "))}. <button type="button" class="lnk2" id="${pre}-rgo">Dados da empresa e do contador</button>`:"";
    if(g("rgo"))g("rgo").onclick=()=>showPage("ctd");
   }
   async function copiar(t,okEl){try{await navigator.clipboard.writeText(t);okEl.textContent="Copiado.";okEl.className="ph ok"}catch(e){okEl.textContent="Não consegui copiar sozinho. Selecione o texto e copie.";okEl.className="ph warn"}}
@@ -4718,7 +4718,7 @@ const CTD=(()=>{
   if(es){st.hidden=false;st.className="al "+(es[0]||"ok");st.textContent=es[1]}else st.hidden=true;
   const c=NF.cfg(),inc=!c.contFone||!c.razao||!c.cnpj;
   if(!C.cfgDirty&&!(document.activeElement&&g("ctd-cfgf").contains(document.activeElement))){CF.forEach(([k])=>{g("cf-"+k).value=c[k]||""});cnpjHint()}
-  if(inc&&!C.cfgOpened){g("ctd-cfgd").open=true;C.cfgOpened=true}
+  
   g("ctd-cfgsum").textContent=inc?"Preencha os dados da empresa e do contador":(c.contNome?"Contador: "+c.contNome+" · "+PAC.fmtFone(c.contFone):"Contador: "+PAC.fmtFone(c.contFone));
   const L=itens();
   if(C.auto&&CAD.state.ready){C.sel=new Set(L.map(K));C.auto=false}
@@ -4737,7 +4737,7 @@ const CTD=(()=>{
   const t=g("ctd-msg").value;
   g("ctd-wa").href=NF.waContador(t);
   ["ctd-wa","ctd-cp","ctd-xl","ctd-env","ctd-nf"].forEach(id=>{const e=g(id);if(e.tagName==="A"){e.classList.toggle("off",!S.length);e.setAttribute("aria-disabled",String(!S.length))}else e.disabled=!S.length});
-  const av=[];if(!c.contFone)av.push("Sem o WhatsApp do contador salvo, o WhatsApp abre para você escolher a conversa.");
+  const av=[];
   if(encodeURIComponent(t).length>6000)av.push("A mensagem ficou longa para abrir direto no WhatsApp. Se não abrir inteira, use Copiar mensagem e cole na conversa, ou mande a planilha.");
   const fal=S.filter(x=>NF.faltas(x.p,x.a).length).length;if(fal)av.push((fal===1?"1 atendimento selecionado está":fal+" atendimentos selecionados estão")+" sem dados que o contador precisa (marcados com Falta).");
   g("ctd-av").innerHTML=av.map(x=>`<p class="ph warn">${esc(x)}</p>`).join("");
