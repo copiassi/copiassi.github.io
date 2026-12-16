@@ -968,8 +968,8 @@ html.grande body{zoom:1.15}
   <div class="admbar">
    <div class="tabs atabs" role="tablist" aria-label="Área administrativa">
     <button type="button" role="tab" id="tab-adm" data-pg="adm" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span class="lg">Início</span><span class="sh">Início</span></button>
-    <button type="button" role="tab" id="tab-age" data-pg="age" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span class="lg">Agenda</span><span class="sh">Agenda</span></button>
     <button type="button" role="tab" id="atab-pac" data-pg="pac" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span class="lg">Novo atendimento</span><span class="sh">Atender</span></button>
+    <button type="button" role="tab" id="tab-age" data-pg="age" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span class="lg">Agenda</span><span class="sh">Agenda</span></button>
     <button type="button" role="tab" id="tab-odo" data-pg="odo" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-tooth"/></svg><span class="lg">Odontograma</span><span class="sh">Odonto</span></button>
     <button type="button" role="tab" id="tab-cad" data-pg="cad" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span class="lg">Pacientes salvos</span><span class="sh">Pacientes</span><span id="cadn"></span></button>
     <button type="button" role="tab" id="tab-ctd" data-pg="ctd" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg><span class="lg">Contador</span><span class="sh">Contador</span></button>
@@ -1083,8 +1083,7 @@ html.grande body{zoom:1.15}
     <section class="card" id="pa-rec"></section>
     <section class="card" id="pa-savecard">
      <h2 class="stp"><i>4</i>Salvar no cadastro</h2>
-     <h3>Retorno (opcional)</h3>
-     <div id="pa-retbox"></div>
+     <div id="pa-retbox" hidden></div>
      <div id="pa-dup" class="al warn" hidden></div>
      <div class="prow">
       <button type="button" id="pa-salvar" class="btn"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Salvar paciente</span></button>
@@ -4350,7 +4349,7 @@ const CAD=(()=>{
    const outro=porCPF(nb.cpfd,S.savedId);
    if(outro){st.textContent="Outro cadastro já usa este CPF ("+(outro[1].nome||"sem nome")+"). Corrija o CPF ou use Limpar tudo para começar outro atendimento.";st.className="ph bad";return}
    const id=S.savedId,now=new Date().toISOString(),body=JSON.parse(JSON.stringify(P.map.get(id)));
-   ["nome","cpf","cpfd","endereco","fone","dentista"].forEach(k=>{if(nb[k]||k==="cpf"||k==="cpfd")body[k]=nb[k]});body.retorno=nb.retorno;body.retMotivo=nb.retMotivo;
+   ["nome","cpf","cpfd","endereco","fone","dentista"].forEach(k=>{if(nb[k]||k==="cpf"||k==="cpfd")body[k]=nb[k]});if(nb.retorno){body.retorno=nb.retorno;body.retMotivo=nb.retMotivo}
    const novo=nb.atend[0];body.atend=body.atend||[];
    const i=body.atend.findIndex(a=>a.id===S.savedAid);
    if(novo){if(i>=0){novo.id=S.savedAid;body.atend[i]=novo}else{body.atend.push(novo);S.savedAid=novo.id}}else if(i>=0)body.atend.splice(i,1);
@@ -7469,7 +7468,7 @@ const MODS=[
 ];
 const TILES={
  cli:[["rx","rx","Prescrição","Receita por procedimento"],["po","po","Pós-operatório","Orientações por cirurgia"],["at","at","Atestados e termos","Comparecimento, afastamento"],["ix","ix","Interações","Remédios que o paciente usa"],["sd","sd","Sedação","Benzodiazepínico oral"],["voz","wave","Comando de voz","Fale e o site responde"]],
- cons:[["age","cal","Agenda","Horários dos dentistas"],["pac","mic","Novo atendimento","Ditar e salvar"],["odo","tooth","Odontograma","Por voz ou toque"],["anm","anam","Anamnese","Saúde do paciente"],["cad","list","Pacientes","Ficha, plano, evolução"],["ctd","send","Contador","Dados da nota fiscal"],["res","chart","Resumo","Valores e cópia de segurança"],["voz","wave","Comando de voz","Fale e o site responde"]]};
+ cons:[["pac","mic","Novo atendimento","Ditar e salvar"],["age","cal","Agenda","Horários dos dentistas"],["odo","tooth","Odontograma","Por voz ou toque"],["anm","anam","Anamnese","Saúde do paciente"],["cad","list","Pacientes","Ficha, plano, evolução"],["ctd","send","Contador","Dados da nota fiscal"],["res","chart","Resumo","Valores e cópia de segurança"],["voz","wave","Comando de voz","Fale e o site responde"]]};
 let AREA="cli";try{AREA=localStorage.getItem("home_area")==="cons"?"cons":"cli"}catch(e){}
 function renderHome(){
  const h=new Date().getHours(),nm=(PF&&PF.nome||"").trim();
